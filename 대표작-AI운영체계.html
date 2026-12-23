@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 에이전트 운영 체계 · 대표작 6</title>
-<meta name="description" content="개발과 업무를 루프 하나로 통합하고 권한표 · 게이트 · 확인 명령 · 교차 검토로 AI 에이전트 20여 개를 운영하는 체계의 시스템 설계서입니다. 구직 포트폴리오 대표작.">
+<title>AI 에이전트 운영 체계 · 대표작 8</title>
+<meta name="description" content="업무별 AI 에이전트 20여 개에 저장소 운영을 맡기고, 결과를 확인 명령으로 받는 체계입니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<!-- 직접 구현: 정적 공개 포트폴리오 쪽이라 런타임 의존성 없이 file:// · 정적 호스팅에서 열려야 한다. 탭은 ARIA tablist 패턴, 도면은 Mermaid 를 빌드 때 SVG 로 렌더해 인라인. -->
+<link rel="icon" href="data:,">
 <style>
 /* 토큰: archify explainer 다크 테마(2026-12-17 오너 지시). 강조 한 색 + 회색, 다크 고정. */
 :root{color-scheme:dark;--bg:#0c0d10;--face:#15171c;--line:#262a31;--ink:#f1f3f6;--sub:#a3aab6;--accent:#7aa2ff;--accent-soft:#18223a;--accent-ink:#a3bfff;--grey:#343943;
@@ -33,6 +33,7 @@ h1{font:700 clamp(30px,4vw,44px)/1.2 var(--sans);letter-spacing:-.02em;margin:0 
 .cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 .stats{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;margin:36px 0 8px}
+.stats.two{grid-template-columns:1.25fr 1fr}
 .stat{border:1px solid var(--line);border-radius:16px;padding:24px 26px;background:var(--bg)}
 .stat .v{font:700 clamp(40px,4.6vw,56px)/1.05 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .stat .v small{font-size:20px;font-weight:600;color:var(--sub);letter-spacing:0;margin-left:4px}
@@ -53,7 +54,6 @@ h2{font:700 26px/1.3 var(--sans);letter-spacing:-.015em;margin:0 0 16px}
 
 .tabbar{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;margin:0 0 20px}
 .tabbar::-webkit-scrollbar{display:none}
-.tabbar:has(.tab:nth-child(10)){flex-wrap:wrap;overflow:visible}
 .tab{flex:none;font:500 15px var(--sans);color:var(--sub);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 14px;cursor:pointer;white-space:nowrap}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
@@ -76,26 +76,13 @@ h2{font:700 26px/1.3 var(--sans);letter-spacing:-.015em;margin:0 0 16px}
 .steps-m{display:none}
 .dg-m,.dg-hint{display:none}
 /* 시스템 구성 구조도(손으로 짠 HTML): 네 묶음 가로, 사람 단계는 끼는 엔진 단계와 같은 줄 */
-.ax{display:grid;grid-template-columns:minmax(0,.9fr) 28px minmax(0,1.25fr) minmax(0,1.25fr) 28px minmax(0,1fr);align-items:center;gap:0;padding:24px}
-.ax-col{background:var(--face);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;align-self:stretch;justify-content:center}
-.ax-h{font:600 14px var(--sans);color:var(--ink);margin:0 0 2px}
-.ax-n{background:var(--face);border:1px solid var(--grey);border-radius:8px;padding:9px 12px;font:500 15px/1.35 var(--sans);color:var(--ink)}
-.ax-n small,.ax-p small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
-.ax-n.ai{border:1.5px dashed #8E8E93}
-.ax-n.hot{border:2.5px solid var(--accent);padding:12px 14px;font-weight:700}
-.ax-core{display:grid;grid-template-rows:auto repeat(7,auto);gap:8px}
-.ax-hu{display:grid;grid-template-rows:auto repeat(7,auto);gap:8px;background:transparent;padding:14px 0 14px 0}
-.ax-hu .ax-h{padding-left:46px}
-.ax-hu .r3{grid-row:4}.ax-hu .r5{grid-row:6}.ax-hu .r7{grid-row:8}
-.ax-h3{display:flex;align-items:center}
-.ax-l{flex:none;width:46px;position:relative;font:500 14px var(--sans);color:var(--sub);text-align:center;padding-bottom:14px}
-.ax-l::after{content:"";position:absolute;left:4px;right:4px;bottom:6px;border-top:1.5px dashed #8E8E93}
-.ax-p{flex:1;background:var(--accent-soft);border:1px solid #2f4a85;border-radius:10px;padding:12px 14px;font:700 15px/1.35 var(--sans);color:var(--ink)}
-.ax-arr{text-align:center;font:400 20px var(--sans);color:var(--sub)}
-@media (max-width:1100px){.ax{padding:16px}.ax-n,.ax-p{font-size:14px}}
 
 .arch-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
-.arch-side .legend{flex-direction:column;gap:10px;margin:0 0 16px}
+.arch-side .dga{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
+.dga svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.dga-m{display:none}
+@media (max-width:720px){.dga-d{display:none}.dga-m{display:block;margin:0 -21px;padding:0;border:0;border-radius:0}}
+.legend{flex-direction:column;gap:10px;margin:0 0 16px}
 .arch-side h4{font:700 15px var(--sans);margin:0 0 10px}
 .arch-side ol{margin:0 0 16px;padding-left:1.2em;font-size:15px}
 .arch-side ol li{margin:0 0 8px}
@@ -113,6 +100,8 @@ h2{font:700 26px/1.3 var(--sans);letter-spacing:-.015em;margin:0 0 16px}
 .mini b{display:block;margin:0 0 4px}
 .mini p{margin:0;font-size:15px;color:var(--sub)}
 
+.rules-l{margin:16px 0 0;padding-left:1.1em;font-size:15px}.rules-l li{margin:0 0 6px}
+.mini ul{margin:6px 0 0;padding-left:1.1em;font-size:15px;color:var(--sub)}.mini li{margin:0 0 6px}
 table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums}
 th{text-align:left;font-weight:600;color:var(--sub);background:var(--face);padding:10px 12px;white-space:nowrap}
 th:first-child{border-radius:8px 0 0 8px}th:last-child{border-radius:0 8px 8px 0}
@@ -121,33 +110,10 @@ td:first-child{font-weight:600}
 .tscroll{overflow-x:auto}
 .tscroll.wide table{min-width:760px}
 
-/* 운영 화면 목업(가상 데이터) */
-.mock{border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.mock-bar{display:flex;align-items:center;gap:6px;background:var(--face);padding:10px 14px;border-bottom:1px solid var(--line)}
-.mock-bar i{width:10px;height:10px;border-radius:50%;background:var(--grey)}
-.mock-bar span{margin-left:10px;font:400 13px var(--mono);color:var(--sub)}
-.mock-nav{display:flex;gap:2px;padding:0 16px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-.mock-nav span{flex:none;font-size:14px;color:var(--sub);padding:10px 10px}
-.mock-nav span.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)}
-.mock-body{padding:22px}
-.mock-stage{font-size:17px;font-weight:600;margin:0 0 4px}
-.mock-stage em{font-style:normal;color:var(--sub);font-weight:400;font-size:15px;display:block}
-.mock-kpi{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:12px;margin:18px 0}
-.mk{background:var(--face);border-radius:10px;padding:14px 16px}
-.mk .l{font-size:13px;color:var(--sub)}
-.mk .x{font:700 26px/1.2 var(--sans);font-variant-numeric:tabular-nums}
-.mk .meter{height:6px;background:var(--face);border-radius:3px;margin-top:8px;overflow:hidden}
-.mk .meter i{display:block;height:100%;background:var(--accent);border-radius:3px}
-.mock-chart{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.mock-chart .t{font-size:13px;color:var(--sub);margin:0 0 6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.mock-chart svg{display:block;width:100%;height:auto}
-.mock-list{margin:14px 0 0;padding:0;list-style:none;font-size:14px}
-.mock-list li{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line)}
-.mock-list li span:last-child{color:var(--sub);white-space:nowrap}
+/* 운영 화면 캡처 */
 .shot{margin:14px 0 0}
 .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
 .shot figcaption{font-size:13px;color:var(--sub);margin-top:8px}
-.tagv{font:500 13px var(--sans);color:var(--sub);background:var(--face);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px}
 
 /* 채널별 막대 */
 .bars{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px 14px;align-items:center;font-size:15px}
@@ -178,9 +144,8 @@ td small{display:block;font-weight:400;font-size:13px;color:var(--sub)}
 footer{margin:72px 0 48px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--sub);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media (max-width:860px){
-  .stats{grid-template-columns:1fr}
+  .stats,.stats.two{grid-template-columns:1fr}
   .ba,.grid2,.role{grid-template-columns:1fr}
-  .mock-kpi{grid-template-columns:1fr 1fr}
 }
 @media (max-width:720px){
   .dg-d{display:none}
@@ -205,13 +170,7 @@ footer{margin:72px 0 48px;padding-top:20px;border-top:1px solid var(--line);font
   .card{padding:20px}
   section{margin-top:48px}
   .bars{grid-template-columns:5.6em minmax(0,1fr) 4.6em;font-size:14px}
-  .mock-body{padding:16px}
 }
-/* 아키텍트 도면(studio/2-디자인/도면/kN) 인라인: 데스크톱 overview, 모바일 overview-m(또는 flow-m). 모바일은 카드 안쪽 여백을 비켜 글자 12px 이상을 지킨다. */
-.dga{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
-.dga svg{display:block;margin:0 auto;max-width:100%;height:auto}
-.dga-m{display:none}
-@media (max-width:720px){.dga-d{display:none}.dga-m{display:block;margin:0 -21px;padding:0;border:0;border-radius:0}}
 /* 390 첫 화면: 소개 · 칩 · 통계를 줄여 도면이 첫 화면 가까이 오게 한다(내용은 그대로, 배치만). */
 @media (max-width:720px){
   .top{padding:10px 0}
@@ -239,6 +198,10 @@ footer{margin:72px 0 48px;padding-top:20px;border-top:1px solid var(--line);font
   .card{padding:16px}
   .card h3{margin-top:0}
 }
+/* 대표작 도식(care-figs.mjs): 1100px 이상은 가로판을 상자 폭에 맞추고, 그보다 좁으면 세로판을 360px 까지만 키운다. 가장 작은 글자가 12px 이상으로 그려진다. */
+.cfig{margin:0 0 14px;background:#020617;border:1px solid var(--line);border-radius:12px;padding:8px}
+.cfig img{display:block;width:100%;height:auto;margin:0 auto}
+@media (max-width:1099px){.cfig img{max-width:360px}}
 
 /* 3칸 이상 표: 600px 이하에서 행 하나가 카드 하나, 칸마다 「머리: 값」 */
 @media (max-width:600px){
@@ -254,858 +217,83 @@ footer{margin:72px 0 48px;padding-top:20px;border-top:1px solid var(--line);font
   table.stack td small{margin-top:2px}
 }
 </style>
+<style>
+.closing{margin:0 0 10px;max-width:820px}
+.core-fig{margin:0 0 10px;background:#020617;border:1px solid var(--line);border-radius:12px;padding:8px}
+.core-fig img{display:block;width:100%;height:auto;margin:0 auto}
+@media (max-width:880px){.core-fig img{max-width:360px}}
+.flow{margin:0 0 28px}
+.flow img{display:block;width:100%;height:auto;max-width:1082px;margin:0 auto}
+@media (max-width:1099px){.flow img{max-width:420px}}
+.steps{list-style:none;counter-reset:n;margin:0;padding:0;max-width:820px}
+.steps li{counter-increment:n;position:relative;padding:0 0 18px 40px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(n);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#0c0d10;font:700 14px/24px var(--sans);text-align:center}
+#s-result+.stats{margin-top:0}
+.nb{white-space:nowrap}
+.measured{margin-top:14px;max-width:820px}
+.shot{margin:36px 0 0}
+/* 좁은 화면: 숫자 셋을 옆으로 밀지 않고 한 줄에 하나씩 보인다 */
+@media (max-width:720px){
+  .stats{display:block;overflow:visible;margin:14px 0 0;border-bottom:1px solid var(--line)}
+  .stat{display:grid;grid-template-columns:128px 1fr;column-gap:12px;align-items:center;padding:10px 0;border:0;border-top:1px solid var(--line);border-radius:0}
+  .stat .v{grid-row:span 2;font-size:26px;white-space:nowrap}
+  .stat .k{margin:0;grid-column:2;grid-row:span 2}
+  .stat .k:not(:last-child){grid-row:auto}
+  .stat .n{grid-column:2}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
-<nav class="top" aria-label="위치"><a href="index.html">← 포트폴리오</a><span>대표작 6</span></nav>
+<nav class="top" aria-label="위치"><a href="index.html">← 포트폴리오</a><span>대표작 8</span></nav>
 
 <header class="hero">
-<p class="eyebrow">멀티 에이전트 · 권한 설계 · 운영 검증</p>
+<p class="eyebrow">멀티 에이전트 · 운영 검증</p>
 <h1>AI 에이전트 운영 체계</h1>
-<p class="lede">저장소 장부 32개 가운데 22개에 담당 AI 에이전트를 두고 운영 · 확인 · 보고를 맡겼습니다(2026-12-18).</p>
-<p class="lede">개발과 업무를 루프 하나로 통합하고, 권한표와 게이트로 결과를 받도록 설계했습니다.</p>
+<p class="lede">업무별 AI 에이전트 20여 개에 저장소의 운영 · 확인 · 보고를 맡기고, 결과는 확인 명령으로 받습니다.</p>
 <ul class="chips" aria-label="쓴 기술">
-<li>Claude Code</li><li>서브에이전트</li><li>훅</li><li>스킬</li><li>eval 세트</li><li>Node.js</li><li>Python</li><li>스케줄러</li>
+<li>Claude Code</li><li>서브에이전트</li><li>훅</li><li>Node.js</li><li>Python</li>
 </ul>
 <div class="hero-foot">
-<p class="period">2026.05 ~ 12 · 공용 규칙 · 훅은 2026-05-21 부터, 에이전트 조직은 2026-12-04 부터 운영</p>
+<p class="period">2026.05 ~ 공용 규칙 · 2026-12-04 ~ 에이전트 운영</p>
 <a class="cta" href="https://social.wanted.co.kr/community/profile/BY3FERhTHGhuUtcimdLW9B">원티드로 연락</a>
 </div>
 </header>
 
-<div class="stats">
-<div class="stat lead"><div class="v">약 60<small>%</small></div><p class="k">작업용 AI 사용량 감소(평일 비교)</p><details class="fold"><summary>측정 조건 · 기준</summary><p class="n">동시 실행 상한을 정한 뒤 첫 평일(2026-12-11)과 앞 평일 4일(12-07 ~ 10) 평균의 비교입니다. 가중 토큰 2,614M → 1,059M 이고 봇 대화는 13% 줄었습니다. 같은 날 자동화 셋을 끈 효과가 함께 들어 있습니다. 일별 합계와 토큰 정의는 「AI 사용 · 비용」 탭에 있습니다.</p></details></div>
-<div class="stat"><div class="v">88 → 0<small>건</small></div><p class="k">작업 끝 자동 검사가 20초를 넘긴 횟수</p><details class="fold"><summary>측정 조건 · 기준</summary><p class="n">설정 뒤 24시간 1,168회 중 0건(설정 적용 구간 15시간 14분, 2026-12-11). 설정 전 88건은 관측 기간 표시 없이 남은 기록입니다.</p></details></div>
-<div class="stat"><div class="v">20여<small>개</small></div><p class="k">업무별로 운영하는 AI 에이전트</p><details class="fold"><summary>측정 조건 · 기준</summary><p class="n">2026-12-04 부터 운영합니다. 봇 폴더 · 저장소 담당 · 표준 검사 대상은 세는 단위가 달라 아래 숫자 정의 표에 따로 적었습니다.</p></details></div>
-</div>
-<details class="fold"><summary>측정 조건 · 기준</summary><p class="measured">규칙 · 훅 · 저장소 수는 2026-12-18, 일별 토큰은 2026-12-13, 나머지는 2026-12-11 ~ 12 에 쟀습니다. 정의는 「숫자 정의」 표에 있습니다.</p></details>
-
-<section aria-labelledby="s-loop">
-<h2 id="s-loop">작업 루프: 개발과 업무를 같은 엔진으로</h2>
-<p>AI 는 끝났다고 말하고, 사람은 매번 다시 확인했습니다.</p>
-<p>그래서 여덟 단계와 단계마다의 끝 기준을 정했습니다.</p>
-<p>개발(/dev)과 업무(/work)는 실행 단계만 다르게 두고 나머지를 엔진 하나로 통합했습니다.</p>
-<figure class="afig" data-archify="AI운영체계-작업루프"><div class="afig-scroll"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%EC%9E%91%EC%97%85%EB%A3%A8%ED%94%84.svg" alt="작업 루프 그림: 개발과 업무 두 입구가 목표로 들어와 조사, 계획, 실행, 검증, 보고, 학습, 다시의 여덟 단계를 돌고, 검증에 실패하면 실행으로 3번까지 돌아감" width="1300" height="356" style="--w:1300px" loading="lazy" decoding="async"></div></figure>
-<div style="height:20px"></div>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>단계</th><th>사람이 정하는 것</th><th>AI 가 하는 것</th><th>다음으로 가는 조건</th></tr></thead>
-<tbody>
-<tr><td data-label="단계">1 목표</td><td data-label="사람이 정하는 것">방향 · 넘지 말 선 · 끝 기준</td><td data-label="AI 가 하는 것">목표를 자기 말로 다시 적음</td><td data-label="다음으로 가는 조건">네 칸과 다시 적은 한 줄이 있음</td></tr>
-<tr><td data-label="단계">2 조사</td><td data-label="사람이 정하는 것">맡김</td><td data-label="AI 가 하는 것">가진 것 · 공식 자료 · 남이 만든 것 · 레퍼런스를 찾음</td><td data-label="다음으로 가는 조건">네 곳마다 찾은 기록이 있음</td></tr>
-<tr><td data-label="단계">3 계획</td><td data-label="사람이 정하는 것">방향이 갈리면 추천안을 보고 고름</td><td data-label="AI 가 하는 것">산출물 자리 · 쓸 스킬 · 확인 명령을 적음</td><td data-label="다음으로 가는 조건">끝 기준마다 확인 명령이 하나 이상</td></tr>
-<tr><td data-label="단계">4 실행</td><td data-label="사람이 정하는 것">삭제 · 발송 · 돈은 직전에 승인</td><td data-label="AI 가 하는 것">개발은 코드, 업무는 문서 · 시트 · 메일 · 보고를 만듦</td><td data-label="다음으로 가는 조건">산출물 파일이 있음</td></tr>
-<tr><td data-label="단계">5 검증</td><td data-label="사람이 정하는 것">화면은 로컬에서 직접 봄</td><td data-label="AI 가 하는 것">확인 명령을 다시 돌림</td><td data-label="다음으로 가는 조건">확인 명령이 모두 통과</td></tr>
-<tr><td data-label="단계">6 보고</td><td data-label="사람이 정하는 것">결과를 보고 승인하거나 되돌림</td><td data-label="AI 가 하는 것">증거를 붙이고 처음 목표와 대조함</td><td data-label="다음으로 가는 조건">주장마다 측정함 · 추론함 · 추측을 표시</td></tr>
-<tr><td data-label="단계">7 학습</td><td data-label="사람이 정하는 것">새 규칙을 승인</td><td data-label="AI 가 하는 것">회고 한 줄을 남기고 되풀이된 실패를 올림</td><td data-label="다음으로 가는 조건">같은 실패 두 번이면 검사로 옮길 후보가 됨</td></tr>
-<tr><td data-label="단계">8 다시</td><td data-label="사람이 정하는 것">다음 일의 순서</td><td data-label="AI 가 하는 것">남은 일을 다음 목표로 올림</td><td data-label="다음으로 가는 조건">남은 일이 없으면 끝</td></tr>
-</tbody></table></div>
-</section>
-
-<section aria-labelledby="s-gates">
-<h2 id="s-gates">게이트와 되돌아가는 길</h2>
-<p>실패를 같은 방법으로 되풀이하면 사용량만 늘어납니다.</p>
-<p>그래서 되돌릴 사유를 일곱 가지로 정하고, 사유마다 돌아갈 자리와 횟수 상한을 선언 파일에 정했습니다.</p>
-<p>AI 는 상한을 넘으면 멈추고 보고하도록 지시받습니다.</p>
-<figure class="afig" data-archify="AI운영체계-게이트와되돌림"><div class="afig-scroll"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%99%80%EB%90%98%EB%8F%8C%EB%A6%BC.svg" alt="게이트와 되돌아가는 길 그림: 지시서 검사, 실행, 확인 명령, 로컬 화면 검토, 운영 배포, 작업공간 정리 순서로 가고, 실패나 반려는 사유를 골라 실행, 계획, 조사, 목표 중 한 자리로 돌아감" width="1428" height="484" style="--w:1428px" loading="lazy" decoding="async"></div></figure>
-<div style="height:20px"></div>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>게이트</th><th>막으려던 문제</th><th>제가 정한 기준</th><th>적용 방식</th></tr></thead>
-<tbody>
-<tr><td data-label="게이트">지시서 검사</td><td data-label="막으려던 문제">끝내는 방법 없이 시작한 작업공간이 쌓임</td><td data-label="제가 정한 기준">새 작업공간을 여는 지시서에 병합과 종료 방법을 적음</td><td data-label="적용 방식">칸이 빠지면 훅이 시작을 막음</td></tr>
-<tr><td data-label="게이트">확인 명령</td><td data-label="막으려던 문제">말만의 완료</td><td data-label="제가 정한 기준">끝 기준마다 확인 명령을 하나 이상 둠</td><td data-label="적용 방식">명령이 모두 통과해야 보고로 감</td></tr>
-<tr><td data-label="게이트">로컬 화면 검토 뒤 배포</td><td data-label="막으려던 문제">화면을 써 보기 전에 변경이 운영으로 나감</td><td data-label="제가 정한 기준">AI 가 로컬 화면을 직접 써 본 증거와, 사람의 승인 또는 기한을 정한 위임 기록을 갖춤</td><td data-label="적용 방식">둘 다 있어야 배포 명령이 통과함</td></tr>
-<tr><td data-label="게이트">병합과 작업공간 닫기</td><td data-label="막으려던 문제">병합이 끝난 작업공간이 닫히지 않음</td><td data-label="제가 정한 기준">남은 변경 · 안 올린 커밋 · 열린 PR · 켜진 터미널이 모두 0 일 때만 닫음</td><td data-label="적용 방식">30분마다 도는 정리 작업이 41개, 경로를 지정해 부른 정리가 23개를 닫음(2026-12-16 ~ 17)</td></tr>
-</tbody></table></div>
-<h3>화면을 만들기 전에 정하는 기준 세 가지(설계)</h3>
-<p>영업 보드의 흔들린 표를 계기로 기획 단계의 기준도 설계했습니다.</p>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>기준</th><th>풀려는 문제</th><th>설계한 내용</th></tr></thead>
-<tbody>
-<tr><td data-label="기준">기본 동작표</td><td data-label="풀려는 문제">정렬이나 필터를 누르면 열 폭과 표의 자리가 움직임</td><td data-label="설계한 내용">동작 17가지마다 바뀌어야 하는 것과 움직이면 안 되는 것을 나눠 적음</td></tr>
-<tr><td data-label="기준">레퍼런스 역분석</td><td data-label="풀려는 문제">정해 둔 스타일 몇 벌 안에서만 화면을 고르게 됨</td><td data-label="설계한 내용">참고할 웹앱 하나를 골라 색 · 여백 · 배치부터 화면 목록 · 사용자 흐름 · 상태까지 뜯어 적음</td></tr>
-<tr><td data-label="기준">견본 승인</td><td data-label="풀려는 문제">글로 적은 합의만으로는 어느 견본을 승인했는지 확인하기 어려움</td><td data-label="설계한 내용">새 화면이나 크게 바뀌는 화면은 사람이 견본을 눌러 보고 고른 답을 승인으로 봄</td></tr>
-</tbody></table></div>
-</section>
-
-<section aria-labelledby="s-layer">
-<h2 id="s-layer">얇은 지휘 층: 공개 스킬을 고치지 않고 잇기</h2>
-<p>좋은 공개 스킬을 가져와 고쳐 쓰면 원본이 바뀔 때마다 다시 합쳐야 합니다.</p>
-<p>그래서 지휘 층(fde-kit)은 루프 단계 · 게이트 · 승인 · 기록 네 가지만 갖는 구조로 설계했습니다.</p>
-<p>공개 스킬은 필요한 것만 골라 파일을 고치지 않고 씁니다.</p>
-<p>시작 안내는 제 것으로 바꿨습니다.</p>
-<div class="grid2">
-<div class="mini"><b>단계가 스킬을 고릅니다</b><p>루프 단계마다 부를 스킬을 대응표로 정했습니다. 원본 파일이 그대로인지는 검사 명령으로 확인합니다.</p></div>
-<div class="mini"><b>부딪히면 게이트가 이깁니다</b><p>공개 스킬의 지시가 승인이나 막는 훅과 어긋나면 지휘 층의 기준을 따르게 정했습니다.</p></div>
-<div class="mini"><b>바꿀 때는 같은 과제로 견줍니다</b><p>재작업률 · 사람 개입 · 완료 시간 · 빠진 단계를 전후로 재고, 두 회차 연속 나을 때 바꾸는 것을 교체 기준으로 정했습니다.</p></div>
-<div class="mini"><b>입구는 둘로 묶었습니다</b><p>스킬마다 다른 명령을 외우지 않게 개발은 /dev, 나머지 업무는 /work 로 모았습니다.</p></div>
-</div>
-<div style="height:20px"></div>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>공개 스킬 · 도구</th><th>만든 사람 · 라이선스</th><th>루프에서 쓰는 자리</th></tr></thead>
-<tbody>
-<tr><td data-label="공개 스킬 · 도구"><a href="https://github.com/obra/superpowers">superpowers</a></td><td data-label="만든 사람 · 라이선스">Jesse Vincent · MIT</td><td data-label="루프에서 쓰는 자리">계획 쓰기 · 원인 찾기 · 완료 증거 확인</td></tr>
-<tr><td data-label="공개 스킬 · 도구"><a href="https://github.com/affaan-m/ECC">ECC</a></td><td data-label="만든 사람 · 라이선스">Affaan Mustafa · MIT</td><td data-label="루프에서 쓰는 자리">언어별 구현 패턴과 코드 리뷰</td></tr>
-<tr><td data-label="공개 스킬 · 도구"><a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a></td><td data-label="만든 사람 · 라이선스">Lauren Tan · MIT</td><td data-label="루프에서 쓰는 자리">보고의 측정함 · 추론함 · 추측 표시와 막혔을 때 접근 바꾸기 원칙</td></tr>
-<tr><td data-label="공개 스킬 · 도구"><a href="https://github.com/tt-a1i/archify">archify</a></td><td data-label="만든 사람 · 라이선스">tt-a1i · MIT, Apache-2.0</td><td data-label="루프에서 쓰는 자리">이 쪽의 구조도와 흐름도</td></tr>
-</tbody></table></div>
-</section>
-
-<section aria-labelledby="s-case">
-<h2 id="s-case">문제에서 설계로: 정렬할 때 흔들리는 표</h2>
-<p>영업 보드에서 표를 정렬할 때마다 화면이 흔들렸습니다.</p>
-<p>눈으로 본 문제를 좌표로 재는 검사로 바꿔 원인을 찾아 고쳤습니다.</p>
-<p>같은 문제를 기획 단계에서 미리 정하도록 기준도 설계했습니다.</p>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>순서</th><th>한 일</th><th>나온 것</th></tr></thead>
-<tbody>
-<tr><td data-label="순서">1 재기</td><td data-label="한 일">누르기 전 · 불러오는 중 · 끝난 뒤에 열과 행의 좌표와 폭을 비교</td><td data-label="나온 것">열이 가로로 최대 422px 움직임. 한 쪽을 모두 고른 뒤 정렬하면 표가 위아래로 56px 움직임(고치기 전, 1440 폭)</td></tr>
-<tr><td data-label="순서">2 원인 찾기</td><td data-label="한 일">움직인 자리마다 무엇이 바뀌었는지 대조</td><td data-label="나온 것">내용에 따라 바뀌는 열 폭, 사라지는 선택 안내 줄, 생겼다 없어지는 정렬 화살표, 100행에서 50행으로 줄어드는 목록</td></tr>
-<tr><td data-label="순서">3 고치기</td><td data-label="한 일">열 폭을 고정하고, 안내 줄과 화살표 자리를 미리 비우고, 보이던 행을 모두 다시 받음</td><td data-label="나온 것">배포 전 검토 판을 같은 도구로 다시 재서 움직임 0px(2026-12-17)</td></tr>
-<tr><td data-label="순서">4 기준으로 올리기</td><td data-label="한 일">기본 동작표 설계에 화면 안정성 행을 넣음</td><td data-label="나온 것">동작마다 움직이면 안 되는 것과 움직여도 되는 것을 나눠 적음</td></tr>
-</tbody></table></div>
-</section>
-
-<section aria-labelledby="s-summary">
-<h2 id="s-summary">아키텍트용 한 장 요약</h2>
-<details class="fold"><summary>이 절 안내</summary><p class="sec-lead">설계서 열두 탭의 요약입니다. 품질 속성의 우선순위, 핵심 결정, 배포 그림, 분모가 붙은 결과, 고객 요구가 설계를 바꾼 장면, 업계 용어 대응 순서입니다. 이 체계의 바깥 흐름(크기 판정 · 담당 배정 · 확인 · 합치기)은 표와 상한이 있는 흐름 명세로 고정한 워크플로(workflow)이고, 다음 동작을 모델이 고르는 에이전트(agent)는 안쪽 두 곳뿐입니다. Anthropic 의 「Building effective agents」 분류로는 총괄 → 저장소 담당 → 작업용 AI 가 orchestrator-workers, 고치기 최대 3번이 평가자를 코드(확인 명령)로 둔 evaluator-optimizer 변형, 서버 장애의 서명 분류가 routing 입니다. 그 두 곳은 작업용 AI(전체 30걸음 상한, 끝 판정은 확인 명령)와 서버 원인 조사 노드(읽기 전용, 20턴 상한)입니다.</p></details>
-<div class="card">
-<h3>품질 속성 우선순위(용어는 ISO 25010)</h3>
-<figure class="afig" data-archify="AI운영체계-품질우선순위"><div class="afig-scroll"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%ED%92%88%EC%A7%88%EC%9A%B0%EC%84%A0%EC%88%9C%EC%9C%84.svg" alt="품질 속성 우선순위 그림: 번호가 작을수록 먼저 지키는 속성입니다" width="920" height="208" style="--w:920px" loading="lazy" decoding="async"></div></figure>
-<p>번호가 작을수록 우선입니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>되돌릴 수 없는 동작의 통제가 맨 위이고 가용성이 맨 아래입니다. 일을 사람이 다시 확인하던 비용과 되돌릴 수 없는 동작이 문제의 출발점이었고, 개발 PC 가 꺼져도 서버 작업은 이어지기 때문입니다.</p></details>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 품질 속성 우선순위 · 5행 · 순위 / 품질 속성 / 시나리오(자극 → 응답) / 확인 값과 단서</summary><table class="stack">
-<thead><tr><th>순위</th><th>품질 속성</th><th>시나리오(자극 → 응답)</th><th>확인 값과 단서</th></tr></thead>
-<tbody>
-<tr><td data-label="순위">1</td><td data-label="품질 속성">안전성(되돌릴 수 없는 동작의 통제, safety)</td><td data-label="시나리오(자극 → 응답)">삭제 · 밖으로 보내기 · 돈 · 방향 동작이 요청되면 사람 승인이나 코드 승인 노드를 거치고, 삭제 · 발송 · 막는 규칙 변경은 다른 모델이 결함을 재현합니다.</td><td data-label="확인 값과 단서">묻는 것 네 가지를 권한표에 고정하고, 교차 검토는 재현한 결함만 받습니다.</td></tr>
-<tr><td data-label="순위">2</td><td data-label="품질 속성">검증 가능성(verifiability)</td><td data-label="시나리오(자극 → 응답)">에이전트가 「끝났다」고 보고하면 확인 명령의 출력과 원천 값 재확인을 거쳐야 보고로 갑니다.</td><td data-label="확인 값과 단서">표준 검사(문서와 설정) 대상 23개 중 23개 통과. 되돌린 비율 14%(7일 513건 중 72건).</td></tr>
-<tr><td data-label="순위">3</td><td data-label="품질 속성">자원 효율(resource efficiency)</td><td data-label="시나리오(자극 → 응답)">에이전트가 한꺼번에 깨어나면 동시 실행 상한이 작업용 AI 를 줄 세우고, 일마다 하루 토큰 상한을 둡니다.</td><td data-label="확인 값과 단서">부하 지수 170 ~ 230 에서 상한을 도입했습니다. 작업용 AI 사용량은 평일 비교로 약 60% 줄었습니다(「AI 사용 · 비용」 탭의 일별 표).</td></tr>
-<tr><td data-label="순위">4</td><td data-label="품질 속성">운영성(operability)</td><td data-label="시나리오(자극 → 응답)">훅이 늘어 답이 늦어지면 훅 시간을 재서 느린 것을 걷고 알림 훅은 비동기로 돌립니다.</td><td data-label="확인 값과 단서">작업 끝 검사가 20초를 넘긴 횟수 88건 → 설정 뒤 1,168회 중 0건.</td></tr>
-<tr><td data-label="순위">5</td><td data-label="품질 속성">가용성(availability)</td><td data-label="시나리오(자극 → 응답)">개발 PC 가 꺼지면 대화 세션 · 장애 처리 · 일 항목 접근이 멈춥니다. 서버 A · B 작업은 계속됩니다.</td><td data-label="확인 값과 단서">개발 PC 와 일 항목 보관이 단일 장애점이고, 서버는 언제든 다시 만들 수 있게 설계했습니다(「배포 · 위협 모델」 탭).</td></tr>
-</tbody></table></details></div>
-</div>
-<div class="card">
-<h3>핵심 결정(ADR)</h3>
-<p>번호는 「설계 결정」 탭 표의 번호입니다.</p>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 핵심 결정(ADR) · 5행 · 번호 / 결정 / 고려한 대안 / 받아들인 비용</summary><table class="stack">
-<thead><tr><th>번호</th><th>결정</th><th>고려한 대안</th><th>받아들인 비용</th></tr></thead>
-<tbody>
-<tr><td data-label="번호">ADR 1</td><td data-label="결정">두 번 난 실수는 규칙 문장에서 검사기로 옮기고, 걸려야 할 예와 통과해야 할 예를 같이 시험합니다.</td><td data-label="고려한 대안">규칙을 문장으로만 두기</td><td data-label="받아들인 비용">검사기와 시험이 늘어 훅 98개를 관리해야 합니다. 느린 훅은 시간을 재서 걷습니다(「운영」 탭의 훅 분류 표).</td></tr>
-<tr><td data-label="번호">ADR 4</td><td data-label="결정">작업용 AI 의 동시 실행에 상한을 둡니다. 2026-12-10 에 에이전트당 1 · 전체 4 로 시작했고, 12-16 부터 기본을 에이전트당 2 · 전체 4 로 정했습니다.</td><td data-label="고려한 대안">상한 없음 · 전체 상한만 두기</td><td data-label="받아들인 비용">동시에 끝낼 수 있는 일이 줄어듭니다. 급한 기간은 끝나는 날을 정해 상한을 올립니다. 2026-12-14 ~ 12-20 은 마감 기간이라 에이전트당 10 · 전체 24 로 올려 두었습니다.</td></tr>
-<tr><td data-label="번호">ADR 10</td><td data-label="결정">사람에게 묻는 것을 삭제 · 밖으로 보내기 · 돈 · 방향 네 가지로 고정하고 나머지는 하고 보고합니다.</td><td data-label="고려한 대안">변경마다 승인받기</td><td data-label="받아들인 비용">틀린 결정을 사후에 발견할 수 있어 되돌릴 사유와 돌아갈 자리를 함께 정했습니다.</td></tr>
-<tr><td data-label="번호">ADR 13</td><td data-label="결정">개발과 업무를 같은 여덟 단계 루프로 통합하고, 사유마다 돌아갈 자리와 횟수 상한을 둡니다.</td><td data-label="고려한 대안">개발 절차와 업무 절차를 따로 관리하기</td><td data-label="받아들인 비용">단계를 바꾸면 두 입구의 시험을 함께 돌려야 합니다.</td></tr>
-<tr><td data-label="번호">ADR 14</td><td data-label="결정">지휘 층은 단계 · 게이트 · 승인 · 기록만 갖는 구조로 설계했습니다. 공개 스킬은 고른 것만 파일을 고치지 않고 잇습니다.</td><td data-label="고려한 대안">공개 스킬을 가져와 고쳐 쓰기 · 모두 새로 만들기</td><td data-label="받아들인 비용">공개 스킬의 판이 바뀔 때 대응표와 원본 검사를 다시 돌립니다.</td></tr>
-</tbody></table></details></div>
-</div>
-<div class="card">
-<h3>배포 그림</h3>
-<p>개발 PC 한 대에 대화 세션 · 장애 처리 · 관제 화면 · 일 항목이 있고, 서버 A · B 는 상시 작업을 맡습니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>장부와 규칙의 정본은 git 원격이고, 서버 기기가 멈추면 기기 밖 DB 가 알립니다. 표와 단일 장애점은 「배포 · 위협 모델」 탭에 있습니다.</p></details>
-<figure class="afig" data-archify="AI운영체계-배포뷰"><div class="afig-scroll"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%EB%B0%B0%ED%8F%AC%EB%B7%B0.svg" alt="배포 뷰 요약: 개발 PC 는 대화 세션 · 장애 처리 · 관제 화면 · 일 항목, 서버 A 는 주기 작업과 외장 감시, 서버 B 는 브라우저 수집과 무거운 배치, 장부는 git 원격에서 받고 서버는 멈춤 신호를 기기 밖 DB 로 보냄" width="1606" height="840" style="--w:1606px" loading="lazy" decoding="async"></div></figure>
-</div>
-<div class="card">
-<h3>분모가 붙은 결과</h3>
-<p>값마다 무엇을 센 것인지(분모)와 측정 조건을 붙였습니다. 세는 단위가 갈리는 말(에이전트 수 · 훅 수 · 토큰)은 「개요」 탭의 숫자 정의 표에 있습니다.</p>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>결과</th><th>분모 · 정의</th><th>측정 조건</th></tr></thead>
-<tbody>
-<tr><td data-label="결과">작업용 AI 사용량 약 60% 감소</td><td data-label="분모 · 정의">가중 토큰. 상한 전 평일 4일 평균 2,614M → 첫 평일(2026-12-11) 1,059M</td><td data-label="측정 조건">평일끼리 비교. 같은 날 자동화 셋을 끈 효과가 함께 들어 있음</td></tr>
-<tr><td data-label="결과">검사 20초 초과 88 → 0건</td><td data-label="분모 · 정의">뒤 값은 24시간 1,168회 중, 설정 적용 구간 15시간 14분</td><td data-label="측정 조건">2026-12-11 측정</td></tr>
-<tr><td data-label="결과">표준 검사 23 / 23</td><td data-label="분모 · 정의">검사 대상 에이전트 23개의 문서와 설정 검사</td><td data-label="측정 조건">2026-12-11 측정</td></tr>
-<tr><td data-label="결과">되돌린 비율 14%</td><td data-label="분모 · 정의">끝낸 일 513건 중 다시 연 일 12 + 결함 재시도 60</td><td data-label="측정 조건">2026-12-11 기준 7일</td></tr>
-<tr><td data-label="결과">직군 일 시험 교육 전 → 후</td><td data-label="분모 · 정의">직군 4개 각 1회: 70 → 92 · 67 → 86 · 51 → 80 · 79 → 86</td><td data-label="측정 조건">직군마다 1회, 채점 편차 ±5</td></tr>
-<tr><td data-label="결과">서버 장애 조사 노드 진입 50.9%</td><td data-label="분모 · 정의">실행 173건(2026-12-05 ~ 13) 중 88건이 모델 조사까지 감</td><td data-label="측정 조건">12-13 하루는 25건 중 4건. 반복되는 원인은 코드 서명으로 내림</td></tr>
-</tbody></table></div>
-</div>
-<div class="card">
-<h3>고객 요구가 설계를 바꾼 장면</h3>
-<p>이 체계의 고객은 이 체계를 쓰는 운영자입니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>운영자의 교정을 설계로 옮긴 장면입니다. 착수(에이전트 조직 운영 시작 2026-12-04)부터 첫 자동 회차(업무 보고, 12-09)까지 5일, 표준 검사 23 / 23 통과 확인(12-11)까지 일주일이 걸렸습니다. 공용 규칙 · 훅은 2026-05-21 부터 쌓아 온 바탕 위에서 시작했습니다.</p></details>
-<figure class="afig" data-archify="AI운영체계-일정"><div class="afig-scroll"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%EC%9D%BC%EC%A0%95.svg" alt="착수에서 표준 검사 통과까지의 일정: 2026-05-21 공용 규칙 · 훅 쌓기 시작, 2026-12-04 에이전트 조직 운영 시작, 12-09 첫 자동 회차, 12-11 표준 검사 23 / 23 통과 확인" width="1016" height="350" style="--w:1016px" loading="lazy" decoding="async"></div></figure>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>날짜</th><th>운영자의 요구 · 교정</th><th>설계가 바뀐 곳</th></tr></thead>
-<tbody>
-<tr><td data-label="날짜">2026-12-04 · 12-10</td><td data-label="운영자의 요구 · 교정">확인 요청이 너무 많고 답이 길다는 교정</td><td data-label="설계가 바뀐 곳">묻는 것 네 가지 고정(ADR 10), 답은 결론 → 불릿 5개까지 → 추천 → 정할 것 순서로 짧게</td></tr>
-<tr><td data-label="날짜">2026-12-08</td><td data-label="운영자의 요구 · 교정">전 에이전트를 한꺼번에 깨우지 말 것</td><td data-label="설계가 바뀐 곳">메일 지시를 폐기하고 일 항목 코멘트로 알림(ADR 3), 행동이 필요할 때만 전달</td></tr>
-<tr><td data-label="날짜">2026-12-10</td><td data-label="운영자의 요구 · 교정">사용량이 과하다는 교정</td><td data-label="설계가 바뀐 곳">작업용 AI 동시 실행 상한(ADR 4)과 24시간 사용량 요약 명령</td></tr>
-<tr><td data-label="날짜">2026-12-11</td><td data-label="운영자의 요구 · 교정">공통 전문 에이전트는 남기고, 정리 후보는 끝난 프로젝트의 에이전트만 둘 것</td><td data-label="설계가 바뀐 곳">에이전트 정리 기준을 자동화 수에서 프로젝트 상태로 바꿈. 같은 날 출퇴근 보고 등 자동화 셋을 끔</td></tr>
-<tr><td data-label="날짜">2026-12-17</td><td data-label="운영자의 요구 · 교정">정렬 · 필터 · 로딩 때 화면이 흔들리지 않게 기획 단계에서 정할 것</td><td data-label="설계가 바뀐 곳">좌표로 재는 검사와 기본 동작표 설계(위 「문제에서 설계로」 절)</td></tr>
-</tbody></table></div>
-</div>
-<div class="card">
-<h3>업계 용어 대응</h3>
-<p>이 쪽에서 쓰는 표현과 업계 용어를 나란히 적었습니다.</p>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 업계 용어 대응 · 14행 · 이 쪽 표현 / 업계 용어 / 쓰인 곳</summary><table class="stack">
-<thead><tr><th>이 쪽 표현</th><th>업계 용어</th><th>쓰인 곳</th></tr></thead>
-<tbody>
-<tr><td data-label="이 쪽 표현">작업용 AI</td><td data-label="업계 용어">worker (subagent)</td><td data-label="쓰인 곳">코드 · 설정 일만 맡고 동시 실행 상한 안에서 시작</td></tr>
-<tr><td data-label="이 쪽 표현">총괄 → 저장소 담당 → 작업용 AI</td><td data-label="업계 용어">orchestrator-workers 패턴</td><td data-label="쓰인 곳">크기 판정 뒤 담당 배정과 위임</td></tr>
-<tr><td data-label="이 쪽 표현">확인 명령</td><td data-label="업계 용어">acceptance check</td><td data-label="쓰인 곳">지시서, 완료 조건</td></tr>
-<tr><td data-label="이 쪽 표현">값 확인 건너뛰기</td><td data-label="업계 용어">preflight check</td><td data-label="쓰인 곳">정상이면 AI 를 깨우지 않음</td></tr>
-<tr><td data-label="이 쪽 표현">고치기 최대 3번</td><td data-label="업계 용어">evaluator-optimizer 변형(평가자가 코드)</td><td data-label="쓰인 곳">일 한 건의 흐름 그래프</td></tr>
-<tr><td data-label="이 쪽 표현">서명 분류</td><td data-label="업계 용어">routing</td><td data-label="쓰인 곳">서버 장애 처리 입구</td></tr>
-<tr><td data-label="이 쪽 표현">같은 뿌리는 열린 일 항목에 한 줄만</td><td data-label="업계 용어">idempotent handling (서명으로 중복 제거)</td><td data-label="쓰인 곳">서버 장애 처리</td></tr>
-<tr><td data-label="이 쪽 표현">시험 결과는 시험마다 새 파일</td><td data-label="업계 용어">append-only log</td><td data-label="쓰인 곳">교육 · 시험 결과 파일</td></tr>
-<tr><td data-label="이 쪽 표현">판정 불가</td><td data-label="업계 용어">abstain</td><td data-label="쓰인 곳">못 읽은 값은 「못 읽음」, 판정 못 하면 쓰지 않음</td></tr>
-<tr><td data-label="이 쪽 표현">흐름 명세 · 흐름 그래프</td><td data-label="업계 용어">graph spec · state graph</td><td data-label="쓰인 곳">운영 흐름 선언과 검사기</td></tr>
-<tr><td data-label="이 쪽 표현">사람에게 넘김</td><td data-label="업계 용어">human-in-the-loop</td><td data-label="쓰인 곳">되돌릴 수 없는 동작과 막힌 흐름</td></tr>
-<tr><td data-label="이 쪽 표현">교차 검토</td><td data-label="업계 용어">independent cross-model review</td><td data-label="쓰인 곳">삭제 · 발송 · 막는 규칙 변경</td></tr>
-<tr><td data-label="이 쪽 표현">일 항목</td><td data-label="업계 용어">work item</td><td data-label="쓰인 곳">실행 도구가 보관하는 일의 상태</td></tr>
-<tr><td data-label="이 쪽 표현">부하 지수</td><td data-label="업계 용어">load average</td><td data-label="쓰인 곳">동시 호출로 170 ~ 230 까지 오른 값</td></tr>
-</tbody></table></details></div>
-</div>
-</section>
-
-<section aria-labelledby="s-design">
-<h2 id="s-design">설계서</h2>
-<div class="tabbar" role="tablist" aria-label="설계 보기">
-<button class="tab" role="tab" id="t0" aria-controls="p0" aria-selected="true">개요 · 기술 스택</button>
-<button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">시스템 아키텍처</button>
-<button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">원천 · 막힘 대응</button>
-<button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">작업 흐름</button>
-<button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">판정 · 상태</button>
-<button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">흐름 그래프</button>
-<button class="tab" role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1">AI 사용 · 비용</button>
-<button class="tab" role="tab" id="t7" aria-controls="p7" aria-selected="false" tabindex="-1">데이터 모델</button>
-<button class="tab" role="tab" id="t8" aria-controls="p8" aria-selected="false" tabindex="-1">운영</button>
-<button class="tab" role="tab" id="t9" aria-controls="p9" aria-selected="false" tabindex="-1">오류 · 복구</button>
-<button class="tab" role="tab" id="t10" aria-controls="p10" aria-selected="false" tabindex="-1">설계 결정</button>
-<button class="tab" role="tab" id="t11" aria-controls="p11" aria-selected="false" tabindex="-1">배포 · 위협 모델</button>
-</div>
-
-<div class="panel" role="tabpanel" id="p0" aria-labelledby="t0">
-<div class="card">
-<h3>1. 개요 · 문제 정의 · 목표와 비목표</h3>
-<p>AI 에이전트 운영 체계는 저장소의 운영 · 확인 · 보고를 업무별 AI 에이전트 20여 개에 나눠 맡기는 시스템입니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>에이전트마다 역할 · 권한 · 보고 양식을 정하고, 일은 크기를 가른 뒤 확인 명령이 붙은 지시서로 내려보내며, 결과는 확인 명령의 출력과 원천 값으로만 받습니다. 사람은 결론과 정할 것만 받습니다. 이 쪽은 그 체계의 설계서이고, 근거는 운영 중인 공용 규칙 · 검사 스크립트 · 장부입니다.</p></details>
-<h4 class="stage-h">문제 정의<span>무엇이 문제였고 설계가 어떻게 답했는지</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>문제</th><th>일어나는 일</th><th>설계 응답</th></tr></thead>
-<tbody>
-<tr><td data-label="문제">말만의 완료</td><td data-label="일어나는 일">AI 가 끝났다고 해도 실제 화면이나 자료가 달라서 사람이 매번 다시 확인함</td><td data-label="설계 응답">보고는 확인 명령의 출력으로만 받고, 총괄이 원천 값을 한 번 더 읽음</td></tr>
-<tr><td data-label="문제">같은 실수의 반복</td><td data-label="일어나는 일">규칙을 문장으로 적어도 같은 줄이 다시 빠짐</td><td data-label="설계 응답">두 번 난 실수는 검사기로 옮기고 걸려야 할 예와 통과해야 할 예를 같이 시험</td></tr>
-<tr><td data-label="문제">동시에 깨어남</td><td data-label="일어나는 일">에이전트를 한꺼번에 깨우자 작업 컴퓨터의 부하 지수가 170 ~ 230까지 올라 멈춤</td><td data-label="설계 응답">알림은 코멘트로 남기고 깨우지 않으며, 작업용 AI 에 동시 실행 상한을 둠</td></tr>
-<tr><td data-label="문제">맥락 부족</td><td data-label="일어나는 일">에이전트가 아는 것은 역할 문서 한 장뿐이라 저장소의 실제 명령을 모른 채 일을 시작함</td><td data-label="설계 응답">저장소를 읽히고, 맥락 없는 모델에게 시험을 봐서 빈칸을 장부에 남김</td></tr>
-<tr><td data-label="문제">안전장치의 지연</td><td data-label="일어나는 일">훅이 늘자 답이 끝날 때 20초 넘게 멈추는 일이 생김</td><td data-label="설계 응답">훅의 시간을 재서 느린 것을 걷고 알림 훅은 비동기로 돌림</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">목표<span>확인 방법과 함께</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>번호</th><th>목표</th><th>확인 방법</th></tr></thead>
-<tbody>
-<tr><td data-label="번호">G1</td><td data-label="목표">완료는 확인 명령의 출력과 원천 값으로만 인정</td><td data-label="확인 방법">지시서에 확인 명령 필수, 총괄이 원천 값을 다시 읽음</td></tr>
-<tr><td data-label="번호">G2</td><td data-label="목표">되돌리기 어려운 동작은 사람이 승인</td><td data-label="확인 방법">삭제 · 밖으로 보내기 · 돈 · 방향 네 가지를 권한표에 고정, 삭제 · 발송 · 규칙 변경은 교차 검토</td></tr>
-<tr><td data-label="번호">G3</td><td data-label="목표">동시 실행이 컴퓨터와 사용량을 넘지 않음</td><td data-label="확인 방법">동시 실행 상한과 일별 가중 토큰 합계. 작업용 AI 는 평일 비교로 약 60% 감소</td></tr>
-<tr><td data-label="번호">G4</td><td data-label="목표">두 번 난 실수는 문장에서 검사기로 옮겨 막음</td><td data-label="확인 방법">검사기 시험 36개 · 반례 156개 통과(질문 자동 확정)</td></tr>
-<tr><td data-label="번호">G5</td><td data-label="목표">모든 에이전트가 같은 표준 위에서 일함</td><td data-label="확인 방법">표준 검사(문서와 설정) 대상 23개 에이전트 중 23개 통과</td></tr>
-<tr><td data-label="번호">G6</td><td data-label="목표">대표작의 AI 판정을 사람 판정 세트와 대조하는 절차를 이 체계의 확인 명령으로 돌림</td><td data-label="확인 방법">허위 콘텐츠 대응(대표작 2)에서 128건 중 115건 일치, 대상 ↔ 제외 뒤바뀜 0. 측정 조건은 그 쪽에 적음</td></tr>
-<tr><td data-label="번호">G7</td><td data-label="목표">개발과 업무가 같은 루프와 게이트를 지남</td><td data-label="확인 방법">루프 선언 파일 하나를 두 입구가 읽고, 시험이 단계와 되돌릴 사유를 검사</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">비목표<span>일부러 하지 않은 것</span></h4>
-<div class="tscroll wide"><table>
-<thead><tr><th>항목</th><th>하지 않은 이유</th></tr></thead>
-<tbody>
-<tr><td>에이전트가 스스로 회사를 운영하는 구조</td><td>승인 · 본인 인증 · 방향은 사람이 맡고, 작업도 자주 되돌려짐</td></tr>
-<tr><td>실행 도구와 모델의 개발</td><td>역할 · 규칙 · 검사 · 화면의 설계에 집중하려고 이미 있는 도구와 모델을 고름</td></tr>
-<tr><td>낱말 목록으로 안전한 질문 가르기</td><td>세 번 빠져나가 접음, 질문한 쪽이 자동 확정을 허락한 표시를 붙인 것만 처리</td></tr>
-<tr><td>교육 점수를 일 품질로 쓰기</td><td>교육 점수는 문서에 사실이 들어갔는지의 확인으로만 쓰고, 일 품질은 일 시험으로 따로 봄</td></tr>
-</tbody></table></div>
-<h4 class="stage-h" id="num-defs">숫자 정의<span>같은 말로 세는 대상이 달라 값이 여럿인 것</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>표기</th><th>세는 대상</th><th>값 · 기준일</th></tr></thead>
-<tbody>
-<tr><td data-label="표기">20여 개</td><td data-label="세는 대상">운영 중인 AI 에이전트를 어림해 쓴 표기. 정확한 값은 아래 칸</td><td data-label="값 · 기준일">2026-12-04 부터 운영, 열흘 남짓</td></tr>
-<tr><td data-label="표기">봇 폴더</td><td data-label="세는 대상">에이전트 폴더 전체(운영자가 직접 관리하는 에이전트와 정리용 에이전트 포함)</td><td data-label="값 · 기준일">26개 · 2026-12-12</td></tr>
-<tr><td data-label="표기">저장소 장부</td><td data-label="세는 대상">저장소 장부에 오른 저장소 수와 담당 에이전트가 정해진 저장소 수</td><td data-label="값 · 기준일">32개 가운데 22개에 담당 · 2026-12-18</td></tr>
-<tr><td data-label="표기">표준 검사 대상</td><td data-label="세는 대상">역할 문서 · 설정 검사를 받은 에이전트(통과 23 / 23)</td><td data-label="값 · 기준일">23개 · 2026-12-11</td></tr>
-<tr><td data-label="표기">서브에이전트 정의</td><td data-label="세는 대상">실행 도구에 등록한 역할 정의 파일. 운영 중인 에이전트와 다른 단위</td><td data-label="값 · 기준일">33개 · 2026-12-18</td></tr>
-<tr><td data-label="표기">훅</td><td data-label="세는 대상">설정 파일에 등록된 116건 중 실행 도구 연동 16 · 상태줄 2 를 뺀 직접 만든 것</td><td data-label="값 · 기준일">98개 · 2026-12-18</td></tr>
-<tr><td data-label="표기">가중 토큰</td><td data-label="세는 대상">입력 ×1 + 출력 ×5 + 캐시 쓰기 ×1.25 + 캐시 읽기 ×0.1 의 합</td><td data-label="값 · 기준일">일별 표는 「AI 사용 · 비용」 탭</td></tr>
-</tbody></table></div>
-</div>
-
-<div class="card">
-<h3>2. 기술 스택</h3>
-<p>층마다 고른 기술과 이유입니다.</p>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 2. 기술 스택 · 10행 · 층 / 기술 / 고른 이유</summary><table class="stack">
-<thead><tr><th>층</th><th>기술</th><th>고른 이유</th></tr></thead>
-<tbody>
-<tr><td data-label="층">에이전트 실행</td><td data-label="기술">Claude Code, 에이전트 실행 도구</td><td data-label="고른 이유">서브에이전트 · 훅 · 스킬을 한 도구 안에서 설정으로 묶을 수 있고, 일 항목 · 자동화 기능을 그대로 쓸 수 있음</td></tr>
-<tr><td data-label="층">검사 · 장부 스크립트</td><td data-label="기술">Node.js 스크립트(일부 Python), 스크립트 폴더 안 항목 1,040개(2026-12-18)</td><td data-label="고른 이유">검사 · 측정은 모델 없이 규칙으로 되는 일이라 결정적 코드로 두고, 같은 파일 옆에 시험을 둠</td></tr>
-<tr><td data-label="층">장부 · 명세</td><td data-label="기술">YAML · JSON 파일</td><td data-label="고른 이유">저장소 장부 · 교육 장부 · 흐름 명세를 사람이 읽고 git 으로 이력을 남기기 위해 DB 대신 파일을 씀</td></tr>
-<tr><td data-label="층">역할 · 기억</td><td data-label="기술">Markdown 역할 문서와 기억 문서, 봇 폴더마다</td><td data-label="고른 이유">에이전트가 매번 읽는 맥락을 한 장으로 고정하고, 오래 갈 사실은 한 줄씩 날짜와 출처를 붙임</td></tr>
-<tr><td data-label="층">안전장치</td><td data-label="기술">훅 98개(직접 만든 것, 2026-12-18)</td><td data-label="고른 이유">예외 없는 규칙만 막는 훅으로 두고, 나머지는 스킬 · 문서에 둠.</td></tr>
-<tr><td data-label="층">흐름 정의</td><td data-label="기술">그래프 명세 9개와 검사기</td><td data-label="고른 이유">노드 · 엣지 · 상한을 선언해 도달 불가 · 상한 없는 반복 · 사람 노드 질문 누락을 코드로 잡음</td></tr>
-<tr><td data-label="층">채점</td><td data-label="기술">정규식 규칙 채점</td><td data-label="고른 이유">토큰 없이 같은 답을 다시 채점할 수 있어 시험 결과를 재현할 수 있음</td></tr>
-<tr><td data-label="층">시험 모델</td><td data-label="기술">도구 없는 호출, 중간 크기 모델</td><td data-label="고른 이유">역할 문서와 스킬만으로 일을 할 수 있는지 보려고 도구와 맥락을 뺌</td></tr>
-<tr><td data-label="층">이력</td><td data-label="기술">git</td><td data-label="고른 이유">장부와 역할 문서의 변경 이력 · 복구 · 두 기기 동기화</td></tr>
-<tr><td data-label="층">루프 · 지휘 층</td><td data-label="기술">루프 선언 파일(JSON) 하나와 얇은 지휘 층(fde-kit)</td><td data-label="고른 이유">단계와 되돌릴 사유를 한 곳에서 고치고 두 입구가 같이 따르게 함</td></tr>
-</tbody></table></details></div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
-<div class="card">
-<h3>3-1. 시스템 컨텍스트(C4 Context)</h3>
-<p>시스템 바깥의 사람과 외부 서비스입니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>운영자는 요청 · 방향 · 승인 · 2단계 인증만 맡고, 모델 · 실행 도구 · 저장소 · 상시 작업 컴퓨터는 이 체계가 쓰는 자원입니다.</p></details>
-<figure class="afig" data-archify="AI운영체계-컨텍스트"><div class="afig-scroll"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8.svg" alt="AI 에이전트 운영 체계 컨텍스트: 운영자가 요청과 승인을 보내고, 시스템은 AI 모델 서비스, 에이전트 실행 도구, 업무 저장소, 상시 작업 컴퓨터를 씀" width="1021" height="642" style="--w:1021px" loading="lazy" decoding="async"></div></figure>
-</div>
-<div class="card">
-<h3>3-2. 컨테이너(C4 Container)</h3>
-<p>층은 실행 엔진 · AI · 사람 · 기준과 장부이고, 실선은 코드 흐름, 점선은 AI · 사람이 끼는 자리입니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>요청은 총괄 에이전트와 저장소 담당 에이전트를 거쳐 작업용 AI 로 내려가고, 값 확인을 통과한 결론과 정할 것만 사람에게 올라옵니다.</p></details>
-<figure class="afig" data-archify="AI운영체계-시스템아키텍처"><div class="afig-scroll"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98.svg" alt="AI 에이전트 운영 체계의 구성: 사람의 요청이 총괄 에이전트, 저장소 담당 에이전트, 작업용 AI 로 내려가고 값 확인을 거친 결론과 정할 것만 사람에게 올라오는 구조" width="1044" height="802" style="--w:1044px" loading="lazy" decoding="async"></div></figure>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>컨테이너</th><th>책임</th><th>구현</th></tr></thead>
-<tbody>
-<tr><td data-label="컨테이너">총괄 에이전트</td><td data-label="책임">일의 크기와 담당 결정, 결과의 원천 값 재확인, 반려, 다른 에이전트 감독</td><td data-label="구현">역할 문서 · 크기 판정 스크립트</td></tr>
-<tr><td data-label="컨테이너">저장소 담당 에이전트</td><td data-label="책임">자기 저장소의 운영 명령 · 조회는 직접, 코드 · 설정 수정은 작업용 AI 에 위임</td><td data-label="구현">저장소 장부의 담당 칸, 역할 문서 · 기억 문서</td></tr>
-<tr><td data-label="컨테이너">작업용 AI</td><td data-label="책임">코드 · 설정 일만 수행, 동시 실행은 기본 에이전트당 2 · 전체 4</td><td data-label="구현">실행 도구의 일회성 대화</td></tr>
-<tr><td data-label="컨테이너">교차 검토 에이전트</td><td data-label="책임">삭제 · 발송 · 막는 규칙을 바꾼 변경의 결함 재현</td><td data-label="구현">역할이 정해진 서브에이전트</td></tr>
-<tr><td data-label="컨테이너">교육관</td><td data-label="책임">에이전트 교육 · 시험 · 재교육, 역할 문서 변경 안 작성</td><td data-label="구현">교육 장부 · 시험 스크립트 · 문항</td></tr>
-<tr><td data-label="컨테이너">규칙 · 훅 · 스킬</td><td data-label="책임">모든 저장소가 같이 따르는 원칙과 막는 자동 검사</td><td data-label="구현">규칙 43개 · 훅 98개 · 스킬 166개 · 서브에이전트 정의 33개(2026-12-18)</td></tr>
-<tr><td data-label="컨테이너">검사 · 측정 스크립트</td><td data-label="책임">저장소 장부 · 표준 · 그래프 검사, 되돌린 비율 · 결정까지 시간 측정</td><td data-label="구현">Node.js 스크립트, 읽기만 함</td></tr>
-</tbody></table></div>
-<div class="note"><b>핵심.</b> 에이전트의 보고는 확인 명령의 출력으로만 받고, 사람이 남는 자리는 네 가지로 고정했습니다.</div>
-</div>
-<div class="card">
-<h3>9. 레이어 구조</h3>
-<p>명령 층이 규칙 층을 부르고, 규칙 층은 외부 도구를 직접 건드리지 않고 어댑터를 거칩니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>규칙 층은 읽기만 하는 함수라 어댑터를 가짜로 바꿔 시험할 수 있습니다.</p></details>
-<figure class="afig" data-archify="AI운영체계-레이어구조"><div class="afig-scroll"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%EB%A0%88%EC%9D%B4%EC%96%B4%EA%B5%AC%EC%A1%B0.svg" alt="레이어 구조: 진입 명령, 규칙 판정, 어댑터, 저장의 네 층과 호출 방향" width="1141" height="1114" style="--w:1141px" loading="lazy" decoding="async"></div></figure>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>층</th><th>책임</th><th>지키는 규칙</th></tr></thead>
-<tbody>
-<tr><td data-label="층">진입 · 명령</td><td data-label="책임">크기 판정 · 표준 검사 · 교육 시험 · 그래프 검사 · 값 확인 · 측정을 명령으로 노출</td><td data-label="지키는 규칙">읽기만 하는 명령과 장부를 고치는 명령을 나눔, 고치는 명령은 사람 · 총괄이 부름</td></tr>
-<tr><td data-label="층">규칙 · 판정</td><td data-label="책임">크기 표 · 지시서 칸 · 권한표 · 채점 · 그래프 규칙 · 건너뛰기 판정</td><td data-label="지키는 규칙">모델을 부르지 않는 결정적 판정, 같은 입력에 같은 결과</td></tr>
-<tr><td data-label="층">어댑터</td><td data-label="책임">실행 도구 CLI · git · 모델 호출 · 파일 읽기</td><td data-label="지키는 규칙">조회 자체가 실패하면 깨우는 쪽으로 올림</td></tr>
-<tr><td data-label="층">저장</td><td data-label="책임">저장소 장부 · 교육 장부 · 시험 결과 · 봇 폴더 · 흐름 명세</td><td data-label="지키는 규칙">장부는 사람이 직접 고치는 곳과 스크립트가 쓰는 곳을 나눔</td></tr>
-</tbody></table></div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
-<div class="card">
-<h3>4. 플랫폼별 수집 구조</h3>
-<p>읽는 원천은 모두 내부에 있고, 아래 표의 원천을 읽기만 합니다.</p>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>읽는 원천</th><th>읽는 방식</th><th>쓰는 곳</th></tr></thead>
-<tbody>
-<tr><td data-label="읽는 원천">저장소 장부</td><td data-label="읽는 방식">YAML 파일 읽기, 실제 저장소와 어긋나면 알림</td><td data-label="쓰는 곳">담당 배정 · 표준 검사</td></tr>
-<tr><td data-label="읽는 원천">git 이력</td><td data-label="읽는 방식">커밋 수 · 되돌림 커밋 읽기</td><td data-label="쓰는 곳">되돌린 비율, 큰 변경 때 재교육</td></tr>
-<tr><td data-label="읽는 원천">일 항목 이력</td><td data-label="읽는 방식">실행 도구 CLI 로 상태 변경 읽기</td><td data-label="쓰는 곳">되돌린 비율 · 결정까지 시간, 바뀐 것만 다시 읽음</td></tr>
-<tr><td data-label="읽는 원천">실행 도구의 자동화 목록</td><td data-label="읽는 방식">CLI 조회</td><td data-label="쓰는 곳">값 확인 대상 대조</td></tr>
-<tr><td data-label="읽는 원천">역할 문서 · 기억 문서</td><td data-label="읽는 방식">파일 읽기</td><td data-label="쓰는 곳">표준 검사 · 시험 출제</td></tr>
-</tbody></table></div>
-</div>
-<div class="card">
-<h3>5. 막힘을 시스템으로 푼 방법</h3>
-<p>이 체계에서 막히는 자리는 내부의 과부하 · 한도 · 판정 불가이고, 같은 원리(속도 조절 · 같은 요청 반복 안 함 · 고장 감지 · 판정 불가 분리 · 사람 넘김)로 풀었습니다.</p>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 5. 막힘을 시스템으로 푼 방법 · 7행 · 설계 결정 / 원리 / 적용한 곳</summary><table class="stack">
-<thead><tr><th>설계 결정</th><th>원리</th><th>적용한 곳</th></tr></thead>
-<tbody>
-<tr><td data-label="설계 결정">정식 경로 우선</td><td data-label="원리">실행 도구가 주는 정식 기능(일 항목 · 자동화 · 서브에이전트)을 먼저 쓰고, 없는 부분만 스크립트로 보완</td><td data-label="적용한 곳">새로 만들기 전에 가진 것 · 공식 기능 · 오픈소스를 먼저 찾고, 직접 만들면 이유를 한 줄 남김</td></tr>
-<tr><td data-label="설계 결정">동시 실행 상한</td><td data-label="원리">한꺼번에 몰지 않고 상한을 두어 자리가 있을 때만 시작</td><td data-label="적용한 곳">작업용 AI 는 기본 에이전트당 2 · 전체 4, 자리가 차 있으면 깨우지 않고 기다림</td></tr>
-<tr><td data-label="설계 결정">깨움 최소화</td><td data-label="원리">알림은 상대의 일 항목에 코멘트로 남기고 깨우지 않으며, 상대가 행동해야 할 때만 전달 하나를 보냄</td><td data-label="적용한 곳">쉬던 에이전트까지 깨우던 메일 지시를 폐기</td></tr>
-<tr><td data-label="설계 결정">같은 일을 반복하지 않음</td><td data-label="원리">값이 정상이면 AI 를 깨우지 않고 건너뜀</td><td data-label="적용한 곳">값 확인 스크립트가 먼저 보고 이상할 때만 모델을 부름</td></tr>
-<tr><td data-label="설계 결정">고장 감지</td><td data-label="원리">확인 스크립트는 정해진 시간(40초) 안에 스스로 끊고, 실행 도구의 제한(60초)보다 먼저 판정</td><td data-label="적용한 곳">시간 초과 · 조회 실패 · 모르는 대상은 건너뛰지 않고 깨우는 쪽으로 판정</td></tr>
-<tr><td data-label="설계 결정">판정 불가를 따로 둠</td><td data-label="원리">원천에서 못 읽은 값은 0으로 채우지 않고 「못 읽음」으로 표시</td><td data-label="적용한 곳">화면 · 보고의 숫자, 못 잰 것은 이유와 함께 적음</td></tr>
-<tr><td data-label="설계 결정">사람 넘김</td><td data-label="원리">되돌리기 어려운 결정과 본인 확인만 사람이 맡음</td><td data-label="적용한 곳">삭제 · 밖으로 보내기 · 돈 · 방향 네 가지와 2단계 인증</td></tr>
-</tbody></table></details></div>
-<div class="note"><b>핵심.</b> 막히면 우회하지 않고 해당 범위만 멈추거나 사람에게 올립니다. 깨우는 쪽으로 틀리는 것이 건너뛰는 쪽으로 틀리는 것보다 싸다고 판단해 확인 실패는 모두 깨움으로 처리했습니다.</div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-<div class="card">
-<h3>8-1. 주요 작업 시퀀스: 일 하나의 처리</h3>
-<p>요청 하나가 크기 판정, 위임, 확인 명령, 반려, 교차 검토를 거쳐 사람에게 돌아옵니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>삭제 · 발송 · 막는 규칙을 바꾸는 일은 다른 AI 의 교차 검토를 더 거칩니다.</p></details>
-<figure class="afig" data-archify="AI운영체계-시퀀스-일처리"><div class="afig-scroll"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%EC%8B%9C%ED%80%80%EC%8A%A4-%EC%9D%BC%EC%B2%98%EB%A6%AC.svg" alt="일 하나의 처리 시퀀스: 요청, 크기와 담당 결정, 위임, 확인 명령으로 원천 값 대조, 어긋나면 반려, 교차 검토, 원천 값 재확인, 결론 보고" width="920" height="780" style="--w:920px" loading="lazy" decoding="async"></div></figure>
-
-<div class="note"><b>핵심.</b> 지시서의 뼈대는 목표 · 넘지 말 선 · 끝 기준 · 확인 명령입니다. 분류 · 모델 · 병합과 종료 칸을 더했고, 길은 일을 맡은 쪽이 정합니다.</div>
-</div>
-<div class="card">
-<h3>8-2. 주요 작업 시퀀스: 봇 교육과 시험</h3>
-<p>새 에이전트나 크게 바뀐 저장소의 담당은 읽은 증거를 내고, 맥락 없는 모델이 푼 시험으로 역할 문서의 빈칸을 찾습니다. 점수는 문서에 사실이 들어갔는지의 확인으로 씁니다.</p>
-<figure class="afig" data-archify="AI운영체계-시퀀스-교육시험"><div class="afig-scroll"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%EC%8B%9C%ED%80%80%EC%8A%A4-%EA%B5%90%EC%9C%A1%EC%8B%9C%ED%97%98.svg" alt="봇 교육과 시험 시퀀스: 필수 읽기 목록, 읽은 증거 제출, 맥락 없는 모델의 시험, 규칙 채점, 합격 판정, 변경 안 승인, 다음 교육일 기록" width="920" height="688" style="--w:920px" loading="lazy" decoding="async"></div></figure>
-
-<div class="note"><b>핵심.</b> 정답은 역할 문서가 아닌 문서에서 뽑아 역할 문서를 그대로 따라 쓰는 시험이 되지 않게 했습니다.</div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
-<div class="card">
-<h3>6-1. 비즈니스 로직 · 판정 규칙</h3>
-<p>사람이 매번 정하던 판단을 규칙으로 고정했습니다. 판정은 표와 함수가 하고, 정본은 스크립트와 권한표입니다.</p>
-<h4 class="stage-h">일 크기 판정<span>표로만 가르고 모델을 부르지 않음</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>입력</th><th>조건</th><th>크기</th></tr></thead>
-<tbody>
-<tr><td data-label="입력">바꿀 파일 수</td><td data-label="조건">3개 이상</td><td data-label="크기">M 이상</td></tr>
-<tr><td data-label="입력">함께 일하는 에이전트 수(자기 제외)</td><td data-label="조건">2 ~ 4명은 M, 5명 이상은 L</td><td data-label="크기">M 또는 L</td></tr>
-<tr><td data-label="입력">새 흐름</td><td data-label="조건">흐름의 노드 · 순서가 바뀜</td><td data-label="크기">L</td></tr>
-<tr><td data-label="입력">반복</td><td data-label="조건">상시 · 일정으로 돎</td><td data-label="크기">L</td></tr>
-<tr><td data-label="입력">애매함</td><td data-label="조건">위 조건으로 가려지지 않음</td><td data-label="크기">한 단계 위</td></tr>
-</tbody></table></div>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>크기</th><th>반드시 할 단계</th><th>증거</th></tr></thead>
-<tbody>
-<tr><td data-label="크기">S</td><td data-label="반드시 할 단계">계획 한 줄과 확인 명령, 확인 명령을 직접 돌려 출력 확인</td><td data-label="증거">확인 명령 출력</td></tr>
-<tr><td data-label="크기">M</td><td data-label="반드시 할 단계">완료 조건표(조각마다 확인 명령) → 계획 → 작업용 AI 구현 → 완료 조건 다시 실행</td><td data-label="증거">완료 조건 통과 출력</td></tr>
-<tr><td data-label="크기">L</td><td data-label="반드시 할 단계">M 의 단계에 질문 · 사전 승인 몰아 받기, 흐름 그래프 작성과 검사, 교차 검토, 끝까지 한 번 실행</td><td data-label="증거">완료 조건 · 그래프 검사 · 실행 출력 · 교차 검토 결과</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">지시서 · 권한<span>길은 적지 않음</span></h4>
-<div class="tscroll wide"><table>
-<thead><tr><th>규칙</th><th>내용</th></tr></thead>
-<tbody>
-<tr><td>지시서 칸</td><td>목표 · 넘지 말 선 · 끝 기준 · 확인 명령에 크기 · 분류 · 모델 · 쓸 도구 · 병합과 종료를 더함. 첫 보고에는 받은 일을 자기 말로 다시 적음</td></tr>
-<tr><td>사람에게 묻는 것</td><td>되돌리기 어려운 삭제 · 밖으로 보내기 · 돈 · 요구사항이 바뀌는 방향. 이 밖은 묻지 않고 하고 보고함</td></tr>
-<tr><td>막힘</td><td>같은 실패 2회 또는 30분 진척 없음이면 총괄에 올림, 올릴 때는 시도한 것 · 나온 값 · 남은 단계를 적음</td></tr>
-<tr><td>작업용 AI 한도</td><td>기본 에이전트당 2 · 전체 4, 급한 기간은 끝나는 날을 정해 올림</td></tr>
-<tr><td>답 양식</td><td>결론 한 문장 → 불릿 5개까지 → 추천 → 정할 것</td></tr>
-</tbody></table></div>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>층</th><th>맡는 일</th><th>묻지 않고 하는 것</th><th>사람에게 묻는 것</th></tr></thead>
-<tbody>
-<tr><td data-label="층">본사 운영</td><td data-label="맡는 일">총괄 · 서버 관리 · 교육</td><td data-label="묻지 않고 하는 것">크기와 담당 결정, 결과의 원천 값 재확인, 반려</td><td data-label="사람에게 묻는 것">교육관이 쓴 역할 문서 변경 안의 승인</td></tr>
-<tr><td data-label="층">저장소 담당</td><td data-label="맡는 일">자기 저장소의 운영 · 조회</td><td data-label="묻지 않고 하는 것">운영 명령 실행 · 읽기는 직접, 코드 · 설정 수정은 작업용 AI 에 위임</td><td data-label="사람에게 묻는 것">삭제 · 발송 · 돈 · 방향</td></tr>
-<tr><td data-label="층">보조</td><td data-label="맡는 일">업무 보고 · 지식 창고 정리</td><td data-label="묻지 않고 하는 것">맡은 자료의 수집 · 분류 · 초안</td><td data-label="사람에게 묻는 것">밖으로 보내는 전송</td></tr>
-<tr><td data-label="층">직군</td><td data-label="맡는 일">아키텍트 · 디자인 총괄 · 개발 리드 · QA</td><td data-label="묻지 않고 하는 것">새 저장소를 만들 때 쓰는 공통 전문 자원으로 검토</td><td data-label="사람에게 묻는 것">직군과 저장소의 방향 결정</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">검사 · 합격 판정</h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>판정</th><th>조건</th><th>처리</th></tr></thead>
-<tbody>
-<tr><td data-label="판정">값 확인 건너뜀</td><td data-label="조건">확인이 정상 값을 읽음</td><td data-label="처리">AI 를 깨우지 않음</td></tr>
-<tr><td data-label="판정">값 확인 깨움</td><td data-label="조건">이상 값 · 조회 실패 · 시간 초과 · 모르는 대상</td><td data-label="처리">AI 를 깨움</td></tr>
-<tr><td data-label="판정">교육 합격</td><td data-label="조건">80점 이상이고 핵심 문항을 놓치지 않음</td><td data-label="처리">점수 · 빈칸 · 다음 교육일을 장부에 씀</td></tr>
-<tr><td data-label="판정">교육 탈락</td><td data-label="조건">80점 미만이거나 핵심 문항 하나라도 놓침</td><td data-label="처리">빈칸을 장부에 적고 역할 문서 변경 안을 만듦</td></tr>
-<tr><td data-label="판정">그래프 검사 실패</td><td data-label="조건">반복 상한 없음 · 도달 불가 노드 · 출력 스키마 없는 모델 노드 · 질문 없는 사람 노드</td><td data-label="처리">실행 전에 고침</td></tr>
-<tr><td data-label="판정">되돌린 비율</td><td data-label="조건">(다시 열린 일 + 되돌림 커밋 + 워커 재시도) ÷ 끝낸 일, 끝낸 일이 5 미만이면 비율 대신 건수. 실측: 7일간 끝낸 일 513건 대비 다시 연 일 12건 + 결함 재시도 60건 = 72건, 14%(2026-12-11)</td><td data-label="처리">올랐으면 일을 키우지 않고 점검부터</td></tr>
-</tbody></table></div>
-</div>
-<div class="card">
-<h3>6-2. 상태 머신: 일 처리</h3>
-<p>루프의 계획 · 실행 · 검증 · 보고를 일 항목의 상태로 옮긴 그림입니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>크기를 먼저 가르고 크기에 맞춰 단계를 밟습니다. 검증에서 어긋나면 반려되어 실행으로 돌아가고, 삭제 · 발송 · 규칙 변경은 교차 검토와 사람 승인을 더 거칩니다.</p></details>
-<figure class="afig" data-archify="AI운영체계-상태도-일처리"><div class="afig-scroll"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%EC%83%81%ED%83%9C%EB%8F%84-%EC%9D%BC%EC%B2%98%EB%A6%AC.svg" alt="일 처리 상태도: 접수, 크기 판정, 계획, 실행, 검증, 반려와 되돌아감, 교차 검토, 사람 승인, 보고" width="1424" height="344" style="--w:1424px" loading="lazy" decoding="async"></div></figure>
-
-<div class="note"><b>핵심.</b> 검증이 값 일치를 내야 보고로 갑니다.</div>
-</div>
-<div class="card">
-<h3>6-3. 상태 머신: 에이전트 교육 장부</h3>
-<p>에이전트마다 교육 장부에 한 줄이 있고, 줄의 상태가 교육 · 시험 · 운영 · 재교육으로 바뀝니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>같은 실수가 두 번 나거나 저장소가 크게 바뀌면 기한 전에도 재교육 대상이 됩니다.</p></details>
-<figure class="afig" data-archify="AI운영체계-상태도-교육장부"><div class="afig-scroll"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%EC%83%81%ED%83%9C%EB%8F%84-%EA%B5%90%EC%9C%A1%EC%9E%A5%EB%B6%80.svg" alt="에이전트 교육 장부 상태도: 미교육, 시험, 합격, 운영, 탈락 뒤 보강, 기한 도래나 당김에 의한 재교육" width="1212" height="368" style="--w:1212px" loading="lazy" decoding="async"></div></figure>
-
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
-<div class="card">
-<h3>14-1. 흐름 그래프: 운영 흐름을 상태 그래프로 설계</h3>
-<p>반복되는 운영 흐름은 흐름 명세로 선언합니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>명세에는 노드(코드 · 작업용 AI · 모델 호출 · 사람 · 하위 그래프), 노드 사이의 조건, 재시도 상한, 사람을 부르는 자리가 들어가고, 검사기가 실행 전에 상한 없는 반복 · 도달 못 하는 노드 · 출력 형식 없는 모델 노드 · 질문 없는 사람 노드를 잡습니다. 흐름 명세 9개의 종료 노드를 뺀 79개 노드 중 코드가 55개, 작업용 AI 가 13개, 사람이 6개, 모델 호출이 3개, 하위 그래프가 2개입니다(2026-12-17). 수집 · 장부 기록 · 커밋 · 합치기 같은 AI 가 없는 단계가 절반 넘게 흐름의 뼈대를 이룹니다.</p></details>
-<div class="note"><b>읽는 법.</b> 상자 색은 도면 아래 범례(사람 · 코드 · AI)를 따릅니다. 아래 두 도면은 명세 파일에 있는 노드 · 조건 · 상한만 그렸습니다.</div>
-</div>
-<div class="card">
-<h3>14-2. 흐름 그래프: 일 한 건의 처리</h3>
-<p>작업용 AI 한 건이 접수에서 main 합치기까지 가는 흐름입니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>커밋 · 세션 닫기 · 합치기처럼 바깥에 영향을 주는 단계는 모두 코드이고, 확인 명령이 초록일 때만 닿습니다. 모델 호출은 마지막에 보고를 세 문장으로 줄이는 한 곳뿐입니다.</p></details>
-<figure class="afig" data-archify="AI운영체계-흐름그래프-일처리"><div class="afig-scroll"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%ED%9D%90%EB%A6%84%EA%B7%B8%EB%9E%98%ED%94%84-%EC%9D%BC%EC%B2%98%EB%A6%AC.svg" alt="일 한 건의 흐름 그래프: 접수, 작업용 AI 작업, 확인 명령, 빨강이면 고치기 최대 3번, 3번째에 사람에게 넘김, 초록이면 세 문장 보고, 커밋, 세션 닫기, main 합치기" width="429" height="1192" style="--w:429px" loading="lazy" decoding="async"></div></figure>
-
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>노드 · 조건</th><th>종류</th><th>상한 · 재시도</th><th>사람을 부르는 자리</th></tr></thead>
-<tbody>
-<tr><td data-label="노드 · 조건">접수 화면</td><td data-label="종류">코드</td><td data-label="상한 · 재시도">60초</td><td data-label="사람을 부르는 자리">없음</td></tr>
-<tr><td data-label="노드 · 조건">작업</td><td data-label="종류">작업용 AI(중간 등급)</td><td data-label="상한 · 재시도">전체 30걸음 안</td><td data-label="사람을 부르는 자리">없음</td></tr>
-<tr><td data-label="노드 · 조건">확인 명령</td><td data-label="종류">코드</td><td data-label="상한 · 재시도">900초, 빨강이면 고치기로</td><td data-label="사람을 부르는 자리">없음</td></tr>
-<tr><td data-label="노드 · 조건">고치기 → 확인 명령</td><td data-label="종류">작업용 AI(중간 등급)</td><td data-label="상한 · 재시도">최대 3번</td><td data-label="사람을 부르는 자리">3번째에 사람 노드로</td></tr>
-<tr><td data-label="노드 · 조건">사람에게 넘김</td><td data-label="종류">사람</td><td data-label="상한 · 재시도">「방향을 바꿔 다시」는 1번까지</td><td data-label="사람을 부르는 자리">질문 · 선택지 · 추천안(멈춤)이 노드에 적힘</td></tr>
-<tr><td data-label="노드 · 조건">세 문장 보고</td><td data-label="종류">모델 호출(작은 등급)</td><td data-label="상한 · 재시도">4턴, 출력 세 칸 필수</td><td data-label="사람을 부르는 자리">없음</td></tr>
-<tr><td data-label="노드 · 조건">커밋 · 세션 닫기 · main 합치기</td><td data-label="종류">코드(바깥 영향)</td><td data-label="상한 · 재시도">앞 단계가 초록일 때만</td><td data-label="사람을 부르는 자리">없음</td></tr>
-</tbody></table></div>
-<div class="note"><b>핵심.</b> 상한 없이 도는 고리가 없고, 고치기가 3번 안에 못 풀면 사람이 방향을 정하거나 멈춥니다. 시험을 약하게 만드는 방식으로 초록을 만들지 못하게 고치기 지시에 적어 두었습니다.</div>
-</div>
-<div class="card">
-<h3>14-3. 흐름 그래프: 서버 장애 처리</h3>
-<p>상시 작업이 실패하면 알림 한 건이 이 흐름으로 들어옵니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>앞쪽은 서명으로 가르는 코드이고, 서명으로 못 가르는 것만 모델이 읽습니다. 알려진 장애는 조치 표가 허락한 조치를 한 번 하고 재측정으로 닫으며, 비밀번호 · 2단계 인증 · 재부팅 허락은 사람 노드로 올립니다.</p></details>
-<figure class="afig" data-archify="AI운영체계-흐름그래프-서버장애"><div class="afig-scroll"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%ED%9D%90%EB%A6%84%EA%B7%B8%EB%9E%98%ED%94%84-%EC%84%9C%EB%B2%84%EC%9E%A5%EC%95%A0.svg" alt="서버 장애 처리 흐름 그래프: 서명 분류에서 같은 뿌리 묶기, 주인 봇 넘김, 기록만, 알려진 장애 조치와 재측정, 서명으로 못 가르는 것만 모델 조사, Item 열기, 코드 고치기, 사람 몫" width="1390" height="536" style="--w:1390px" loading="lazy" decoding="async"></div></figure>
-
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>구간</th><th>종류</th><th>조건</th><th>상한 · 재시도</th></tr></thead>
-<tbody>
-<tr><td data-label="구간">서명 분류</td><td data-label="종류">코드</td><td data-label="조건">외장 멈춤 · 겹친 pull · 부하 시간 초과 · 인증 · 코드 오류 · 모름으로 가름</td><td data-label="상한 · 재시도">90초</td></tr>
-<tr><td data-label="구간">같은 뿌리 한 줄 · 기록만 · 주인 봇 넘김</td><td data-label="종류">코드</td><td data-label="조건">열린 Item 이 있음 · 재부팅 종료 · 다른 저장소 몫</td><td data-label="상한 · 재시도">넘기기 120초, 못 넘기면 Item 또는 조사로</td></tr>
-<tr><td data-label="구간">조치 3종</td><td data-label="종류">코드(바깥 영향)</td><td data-label="조건">조치 표의 모드가 켜짐일 때만, 막히면 조사로</td><td data-label="상한 · 재시도">노드마다 2번, 종류별 시간당 상한은 조치 표</td></tr>
-<tr><td data-label="구간">재측정</td><td data-label="종류">코드</td><td data-label="조건">통과하면 고침 기록, 첫 실패는 조치로, 두 번째 실패는 조사로</td><td data-label="상한 · 재시도">최대 3번</td></tr>
-<tr><td data-label="구간">원인 조사</td><td data-label="종류">모델 호출(중간 등급)</td><td data-label="조건">서명으로 못 가른 것 · 조치가 막힌 것</td><td data-label="상한 · 재시도">20턴 · 900초, 읽기 전용 명령 한 줄만</td></tr>
-<tr><td data-label="구간">코드 고치기</td><td data-label="종류">작업용 AI(중간 등급)</td><td data-label="조건">조사가 코드로 판정했고 조치 표가 그 저장소를 허락함</td><td data-label="상한 · 재시도">하루 1건 기록, 시간당 2번</td></tr>
-<tr><td data-label="구간">사람 몫</td><td data-label="종류">사람</td><td data-label="조건">비밀번호 · 2단계 인증 · 화면 승인 · 재부팅 허락 · 외장 연결</td><td data-label="상한 · 재시도">했다고 하면 재측정 1번, 아니면 종료</td></tr>
-</tbody></table></div>
-<div class="note"><b>핵심.</b> 이 흐름 명세 노드 11개가 코드이고 모델 호출은 조사 1개, 작업용 AI 는 코드 고치기 1개입니다. 재부팅과 남의 프로세스 종료는 사람 몫으로 남겼습니다.</div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden>
-<div class="card">
-<h3>15-1. AI 사용 단계 · 비용: 어디에 무엇을 쓰고 왜 골랐나</h3>
-<p>단계마다 결정적 코드, 비생성 모델, 로컬 모델, 클라우드 LLM 중 누가 맡을지를 배정표로 정합니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>위에서부터 보고 처음 맞는 줄에서 멈춥니다. 되돌릴 수 없는 동작은 사람 승인 또는 상한을 건 코드(1), 같은 입력이면 답이 하나인 일은 코드(2), 입력이 안정적이고 라벨이 100건 이상이며 평가를 통과한 일은 비생성 모델(4), 판단이 필요하고 틀려도 되돌릴 수 있으면 클라우드 LLM(5), 판단이 필요하고 틀리면 비싸면 클라우드 LLM 에 값 검사와 사람 확인 또는 기권을 더합니다(6). 그래서 이 체계의 판정은 코드가 앞에 서고, 모델은 코드로 안 되는 자리에만 들어갑니다.</p></details>
-<h4 class="stage-h">단계별 배정<span>기능마다 고른 방식과 이유</span></h4>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 단계별 배정 · 12행 · 단계 / 기능 / 고른 방식 / 이유</summary><table class="stack">
-<thead><tr><th>단계</th><th>기능</th><th>고른 방식</th><th>이유</th></tr></thead>
-<tbody>
-<tr><td data-label="단계">1 결정적 코드</td><td data-label="기능">일 크기 판정(S · M · L)</td><td data-label="고른 방식">크기 표 함수</td><td data-label="이유">파일 수 · 에이전트 수 · 새 흐름 여부는 세면 답이 하나로 나옴</td></tr>
-<tr><td data-label="단계">1 결정적 코드</td><td data-label="기능">표준 검사 · 그래프 검사 · 장부 대조</td><td data-label="고른 방식">검사 스크립트</td><td data-label="이유">규칙으로 되는 일이고 같은 입력에 같은 결과여야 시험으로 잡힘</td></tr>
-<tr><td data-label="단계">1 결정적 코드</td><td data-label="기능">정상이면 건너뛰는 값 확인</td><td data-label="고른 방식">정해진 시간(40초) 안에 끝나는 스크립트</td><td data-label="이유">값만 보는 정상 회차는 모델 없이 끝내고, 이상 · 조회 실패 · 시간 초과만 깨움</td></tr>
-<tr><td data-label="단계">1 결정적 코드</td><td data-label="기능">시험 채점</td><td data-label="고른 방식">정규식 규칙</td><td data-label="이유">저장한 답을 토큰 없이 다시 채점할 수 있어 결과를 재현할 수 있음</td></tr>
-<tr><td data-label="단계">1 결정적 코드</td><td data-label="기능">서버 실패 분류 · 조치 · 재측정</td><td data-label="고른 방식">서명 분류 + 조치 표 + 재측정 스크립트</td><td data-label="이유">알려진 장애는 서명과 확인 명령으로 닫히고, 조치 상한을 코드가 지킴</td></tr>
-<tr><td data-label="단계">3 로컬 LLM</td><td data-label="기능">써 보고 접은 단계</td><td data-label="고른 방식">폐기(2026-11-03)</td><td data-label="이유">로컬 생성 호출 75건 중 통과 12건이었고 실패는 형식 · 기기 · 운영 문제가 대부분이라 접음</td></tr>
-<tr><td data-label="단계">4 클라우드 LLM</td><td data-label="기능">서버 실패 원인 조사</td><td data-label="고른 방식">중간 등급 모델, 읽기 전용 도구 한 줄</td><td data-label="이유">로그 꼬리 · 최근 커밋 · 작업 이력을 읽고 원인을 고르는 일은 닫힌 서명 목록 밖이라 코드로 안 됨</td></tr>
-<tr><td data-label="단계">4 클라우드 LLM</td><td data-label="기능">코드 · 설정 수정</td><td data-label="고른 방식">작업용 AI, 중간 등급</td><td data-label="이유">판단이 필요하고 틀려도 확인 명령으로 되돌릴 수 있음</td></tr>
-<tr><td data-label="단계">4 클라우드 LLM</td><td data-label="기능">워커 보고 세 문장</td><td data-label="고른 방식">작은 등급 모델 4턴, 출력 형식 필수</td><td data-label="이유">바뀐 파일 목록과 확인 출력을 처음 듣는 사람이 읽을 글로 줄이는 일은 규칙으로 안 됨</td></tr>
-<tr><td data-label="단계">4 클라우드 LLM</td><td data-label="기능">에이전트 시험의 답 쓰기</td><td data-label="고른 방식">중간 등급 모델, 도구 없음</td><td data-label="이유">역할 문서와 스킬만으로 일을 할 수 있는지 보려고 도구와 맥락을 뺌</td></tr>
-<tr><td data-label="단계">4 클라우드 LLM</td><td data-label="기능">삭제 · 발송 · 막는 규칙을 바꾼 변경의 교차 검토</td><td data-label="고른 방식">큰 등급 모델</td><td data-label="이유">틀리면 비싼 쪽이라 가장 믿을 만한 모델을 쓰고 결함을 재현한 것만 받음</td></tr>
-<tr><td data-label="단계">사람</td><td data-label="기능">삭제 · 밖으로 보내기 · 돈 · 방향 · 2단계 인증</td><td data-label="고른 방식">사람 노드 · 승인</td><td data-label="이유">되돌릴 수 없는 동작이라 모델은 초안까지만</td></tr>
-</tbody></table></details></div>
-<div class="note"><b>핵심.</b> 이 쪽에서 모델 호출을 쓰는 곳은 위 다섯 곳이고, 그 앞뒤의 접수 · 분류 · 조치 · 확인 · 채점 · 기록 · 합치기는 코드입니다.</div>
-</div>
-<div class="card">
-<h3>15-2. AI 사용 단계 · 비용: 모델이 실제로 읽는 비율</h3>
-<p>모델이 읽는 몫은 명세 구조와 실행 기록에서 직접 셌습니다.</p>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>범위</th><th>모델이 읽는 몫</th><th>나머지</th><th>해석</th></tr></thead>
-<tbody>
-<tr><td data-label="범위">흐름 명세 9개의 노드(종료 제외 79개)</td><td data-label="모델이 읽는 몫">모델 호출 3개(3.8%), 작업용 AI 13개(16.5%)</td><td data-label="나머지">코드 55개, 사람 6개, 하위 그래프 2개</td><td data-label="해석">설계상 노드의 69.6%가 코드</td></tr>
-<tr><td data-label="범위">서버 장애 처리 실행 173건(2026-12-05 ~ 12-13)</td><td data-label="모델이 읽는 몫">조사 노드까지 간 것 88건(50.9%)</td><td data-label="나머지">코드로 닫힌 것 85건(같은 뿌리 한 줄 42 · 고침 기록 35 · 기록만 8)</td><td data-label="해석">서명으로 못 가른 절반을 모델이 읽음</td></tr>
-<tr><td data-label="범위">같은 실행 중 마지막 날(12-13)</td><td data-label="모델이 읽는 몫">25건 중 4건(16.0%)</td><td data-label="나머지">21건</td><td data-label="해석">하루 값</td></tr>
-</tbody></table></div>
-<p>같은 원인이 반복되면 조사 결과를 새 서명으로 만들어 코드로 내리도록 배정 기준을 정했습니다.</p>
-</div>
-<div class="card">
-<h3>15-3. AI 사용 단계 · 비용: 모델 등급 · 호출량 · 비용</h3>
-<p>기본은 중간 등급이고, 대량 정형은 작은 등급, 막혔을 때와 교차 검토 · 설계 판단은 큰 등급으로 올립니다. 무인 호출은 큰 등급을 기본으로 쓰지 않습니다.</p>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>일</th><th>모델 등급</th><th>최근 7일 호출 · 토큰(2026-12-13 기록)</th><th>상한</th></tr></thead>
-<tbody>
-<tr><td data-label="일">서버 실패 원인 조사</td><td data-label="모델 등급">중간</td><td data-label="최근 7일 호출 · 토큰(2026-12-13 기록)">92건 · 3,524,052토큰(건당 약 3.8만)</td><td data-label="상한">20턴 · 900초</td></tr>
-<tr><td data-label="일">에이전트 시험 답 쓰기</td><td data-label="모델 등급">중간</td><td data-label="최근 7일 호출 · 토큰(2026-12-13 기록)">121건 · 4,125,710토큰(건당 약 3.4만)</td><td data-label="상한">하루 토큰 상한 2,000,000</td></tr>
-<tr><td data-label="일">워커 보고 세 문장</td><td data-label="모델 등급">작은</td><td data-label="최근 7일 호출 · 토큰(2026-12-13 기록)">-</td><td data-label="상한">4턴</td></tr>
-<tr><td data-label="일">교차 검토</td><td data-label="모델 등급">큰</td><td data-label="최근 7일 호출 · 토큰(2026-12-13 기록)">-</td><td data-label="상한">결함 최대 5건</td></tr>
-</tbody></table></div>
-<p>호출은 구독 계정으로 나가고 제약은 주간 사용 한도라서 비용을 토큰으로 잽니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>한 반복 판정 일이 주 776건 · 4,125만 토큰에서 한도에 57번 걸린 실측(2026-11-06)이 호출을 내리는 문턱의 기준점이 되었고, 일마다 하루 토큰 상한을 두어 넘으면 모델을 부르지 않고 종료합니다.</p></details>
-</div>
-<div class="card">
-<h3>15-4. AI 사용 단계 · 비용: 작업용 AI 약 60% 감소의 정의와 일별 합계</h3>
-<p>토큰은 가중 토큰입니다: 입력 ×1 + 출력 ×5 + 캐시 쓰기 ×1.25 + 캐시 읽기 ×0.1(사용량 요약 스크립트와 토큰 점검 스크립트가 같이 쓰는 가중 함수).</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>범위는 개발 PC 한 대의 세션 기록(사람 세션 · 봇 대화 · 작업용 AI)입니다. 아래 일별 합계는 2026-12-13 에 같은 기록으로 다시 센 값입니다.</p></details>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>날짜(요일)</th><th>가중 토큰 합</th><th>봇 대화</th><th>작업용 AI</th><th>무슨 날</th></tr></thead>
-<tbody>
-<tr><td data-label="날짜(요일)">12-07 (월)</td><td data-label="가중 토큰 합">2,845M</td><td data-label="봇 대화">998M</td><td data-label="작업용 AI">1,831M</td><td data-label="무슨 날">상한 전 평일</td></tr>
-<tr><td data-label="날짜(요일)">12-08 (화)</td><td data-label="가중 토큰 합">3,859M</td><td data-label="봇 대화">1,299M</td><td data-label="작업용 AI">2,561M</td><td data-label="무슨 날">상한 전 평일. 전 에이전트 동시 호출 금지 결정일</td></tr>
-<tr><td data-label="날짜(요일)">12-09 (수)</td><td data-label="가중 토큰 합">4,347M</td><td data-label="봇 대화">1,409M</td><td data-label="작업용 AI">2,916M</td><td data-label="무슨 날">상한 전 평일</td></tr>
-<tr><td data-label="날짜(요일)">12-10 (목)</td><td data-label="가중 토큰 합">4,430M</td><td data-label="봇 대화">1,256M</td><td data-label="작업용 AI">3,149M</td><td data-label="무슨 날">작업용 AI 에이전트당 1 · 전체 4 결정일</td></tr>
-<tr><td data-label="날짜(요일)">12-11 (금)</td><td data-label="가중 토큰 합">2,374M</td><td data-label="봇 대화">1,075M</td><td data-label="작업용 AI">1,059M</td><td data-label="무슨 날">상한 뒤 첫 평일. 자동화 셋(출퇴근 보고 · 하루 요약 · 월 재교육)을 끈 날</td></tr>
-<tr><td data-label="날짜(요일)">12-12 (토)</td><td data-label="가중 토큰 합">579M</td><td data-label="봇 대화">369M</td><td data-label="작업용 AI">210M</td><td data-label="무슨 날">주말</td></tr>
-<tr><td data-label="날짜(요일)">12-13 (일)</td><td data-label="가중 토큰 합">3,081M</td><td data-label="봇 대화">938M</td><td data-label="작업용 AI">1,585M</td><td data-label="무슨 날">주말. 18시 50분까지의 부분 값(사람 세션 558M 포함)</td></tr>
-</tbody></table></div>
-<ul>
-<li>작업용 AI 는 상한 전 평일 4일 평균 2,614M 에서 첫 평일 1,059M 으로 약 60% 줄었고, 봇 대화는 1,241M 에서 1,075M 으로 13% 줄었습니다.</li>
-<li>호출당 가중 토큰은 12-10 약 3.9만, 12-11 약 3.8만으로 거의 같고 호출 수가 80,756 에서 27,976 으로 줄었습니다. 줄어든 것은 호출 한 번의 크기보다 호출 수입니다.</li>
-<li>측정 조건: 12-11 에 자동화 셋도 함께 꺼서 상한과 자동화 종료의 효과가 함께 들어 있습니다.<details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>일요일인 12-13 에는 전체가 3,081M 까지 올랐습니다. 이후 상한을 기본 에이전트당 2 로 다시 정했습니다(12-16).</p></details></li>
-</ul>
-</div>
-<div class="card">
-<h3>15-5. AI 사용 단계 · 비용: 데이터 민감도와 fallback</h3>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>구분</th><th>처리</th><th>이유</th></tr></thead>
-<tbody>
-<tr><td data-label="구분">비밀값 · 계정 값</td><td data-label="처리">보관소에서 읽고, 로그인 값은 전용 엔진이 입력해 에이전트가 값을 보지 않음. 문서 · 커밋 · 출력에 남기지 않음</td><td data-label="이유">값이 모델 입력과 기록으로 새지 않게 함</td></tr>
-<tr><td data-label="구분">조사 노드의 입력</td><td data-label="처리">분류 · 뿌리 · 기기 종류 · 로그 한 줄 · 잰 값 같은 추린 칸만 넣음</td><td data-label="이유">원문 통째 대신 필요한 칸만 넣어 토큰과 노출을 같이 줄임</td></tr>
-<tr><td data-label="구분">조사 노드의 도구</td><td data-label="처리">읽기 전용 명령 한 줄만 열림, 비밀 이름 거부, 출력의 비밀 모양은 가림</td><td data-label="이유">승인할 사람이 없는 무인 노드라 열린 길을 하나로 줄임</td></tr>
-<tr><td data-label="구분">시험</td><td data-label="처리">역할 문서와 스킬만 주고 도구 없이 한 턴</td><td data-label="이유">저장소와 비밀값에 닿지 않는 호출</td></tr>
-<tr><td data-label="구분">운영 DB</td><td data-label="처리">읽기 전용으로만 붙음</td><td data-label="이유">쓰기 · 마이그레이션은 사람 승인 뒤</td></tr>
-</tbody></table></div>
-<div class="tscroll wide"><table>
-<thead><tr><th>모델이 막히거나 틀릴 때</th><th>fallback</th></tr></thead>
-<tbody>
-<tr><td>일일 토큰 상한 · 주간 한도에 걸림</td><td>상한이면 모델을 부르지 않고 종료코드 4, 한도면 5로 끝나고, 기다리는 사람이 없는 일은 대기열에 넣어 1시간 뒤 다시 돌림</td></tr>
-<tr><td>모델이 근거를 못 읽음</td><td>조사 노드가 어느 명령이 무엇으로 거부됐는지를 적어 Item 으로 올림. 2026-12-10 실측에서 조사 64회 중 55회가 ssh 승인이 안 나 로그를 못 읽었고, 읽기 길을 한 줄 명령으로 바꿈</td></tr>
-<tr><td>작업 결과가 틀림</td><td>확인 명령이 빨강이면 고치기로 돌아가고 3번째에 사람에게 넘김. 값은 확인 명령 출력과 원천 값으로만 인정</td></tr>
-<tr><td>되돌릴 수 없는 변경이 틀림</td><td>삭제 · 발송 · 막는 규칙 변경은 다른 모델이 결함을 재현해 보고, 밖으로 나가는 동작은 사람이 승인</td></tr>
-<tr><td>확인 자체가 실패함</td><td>건너뛰지 않고 깨우는 쪽으로 처리(깨우는 쪽으로 틀리는 것이 더 쌈)</td></tr>
-<tr><td>판정할 수 없음</td><td>보내지 않음 · 쓰지 않음 쪽으로 기권하고 다음 회차에서 다시 봄</td></tr>
-</tbody></table></div>
-<div class="note"><b>핵심.</b> 코드로 되는 것은 코드로 두고, 모델은 판단이 필요한 자리에만 들이며, 호출마다 상한 · 입력 범위 · 틀렸을 때의 길을 같이 설계했습니다.</div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p7" aria-labelledby="t7" hidden>
-<div class="card">
-<h3>7. 데이터 모델</h3>
-<p>장부는 DB 대신 git 이 이력을 남기는 YAML · JSON 파일로 두었고, 일 항목만 에이전트 실행 도구가 보관합니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>파일은 엔티티로, 칼럼은 실제 칸 이름으로 그렸고 값은 쓰지 않습니다.</p></details>
-<figure class="afig" data-archify="AI운영체계-ERD"><div class="afig-scroll"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-ERD.svg" alt="데이터 모델: 저장소 장부와 봇 장부가 담당으로 이어지고, 봇마다 교육 장부 한 줄과 상시 목표 한 절이 있으며, 교육 장부 한 줄에서 시험 결과가 여러 개 생기고 시험 문항이 출제에 쓰임" width="971" height="442" style="--w:971px" loading="lazy" decoding="async"></div></figure>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 7. 데이터 모델 · 8행 · 저장물 / 형식 / 키 / 변경 방식 / 용도</summary><table class="stack">
-<thead><tr><th>저장물</th><th>형식</th><th>키</th><th>변경 방식</th><th>용도</th></tr></thead>
-<tbody>
-<tr><td data-label="저장물">저장소 장부</td><td data-label="형식">YAML</td><td data-label="키">name</td><td data-label="변경 방식">사람이 직접 편집, 실제와 어긋나면 알림</td><td data-label="용도">저장소 목적 · 담당 봇 · 상태 · 실행 기기, 담당 배정의 정본</td></tr>
-<tr><td data-label="저장물">봇 장부</td><td data-label="형식">YAML</td><td data-label="키">name</td><td data-label="변경 방식">사람이 편집</td><td data-label="용도">에이전트 목록과 역할</td></tr>
-<tr><td data-label="저장물">교육 장부</td><td data-label="형식">YAML(한 줄에 JSON 하나)</td><td data-label="키">bot</td><td data-label="변경 방식">시험 스크립트가 고침, 손으로 고치지 않음</td><td data-label="용도">마지막 교육 · 점수 · 합격 · 다음 교육일 · 빈칸 · 당김 이유</td></tr>
-<tr><td data-label="저장물">시험 결과</td><td data-label="형식">JSON</td><td data-label="키">bot + 시각</td><td data-label="변경 방식">시험마다 새 파일, 덮지 않음</td><td data-label="용도">문서 해시 · 문항 · 답 · 점수, 저장한 답은 다시 채점 가능</td></tr>
-<tr><td data-label="저장물">시험 문항</td><td data-label="형식">YAML</td><td data-label="키">class + id</td><td data-label="변경 방식">사람이 편집</td><td data-label="용도">문항 · 정답 키 · 핵심 문항 표시</td></tr>
-<tr><td data-label="저장물">상시 목표</td><td data-label="형식">YAML</td><td data-label="키">bot</td><td data-label="변경 방식">사람이 편집, 역할 문서와 어긋남은 검사기가 봄</td><td data-label="용도">목표 뒤의 목표 · 잴 숫자(원천 · 확인 명령 · 선) · 넘지 말 선 · 사람에게 물을 것</td></tr>
-<tr><td data-label="저장물">흐름 명세</td><td data-label="형식">YAML</td><td data-label="키">name</td><td data-label="변경 방식">사람 · 에이전트가 편집, 검사기를 통과해야 실행</td><td data-label="용도">노드 · 엣지 · 조건 · 반복 상한</td></tr>
-<tr><td data-label="저장물">일 항목</td><td data-label="형식">실행 도구 내부</td><td data-label="키">id</td><td data-label="변경 방식">실행 도구가 보관, 이 체계는 CLI 로 읽기</td><td data-label="용도">작업 상태 · 끝 기준 · 코멘트 · 워커 기록</td></tr>
-</tbody></table></details></div>
-<div class="note"><b>핵심.</b> 작업 상태는 일 항목, 오래 갈 사실은 기억 문서, 저장소 정보는 저장소 장부에 두고 대화에는 두지 않습니다.</div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p8" aria-labelledby="t8" hidden>
-<div class="card">
-<h3>11. 처리량 · 비용 · 운영</h3>
-<p>에이전트 운영의 병목은 컴퓨터 부하와 모델 사용량이었고, 설계는 둘을 상한과 건너뛰기로 막는 방향입니다.</p>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 11. 처리량 · 비용 · 운영 · 11행 · 항목 / 설계 / 근거 · 값</summary><table class="stack">
-<thead><tr><th>항목</th><th>설계</th><th>근거 · 값</th></tr></thead>
-<tbody>
-<tr><td data-label="항목">동시성</td><td data-label="설계">작업용 AI 는 기본 에이전트당 2 · 전체 4, 동시에 일하는 에이전트는 3 ~ 5개를 기준으로 둠</td><td data-label="근거 · 값">상한은 사람이 결과를 검토하는 속도</td></tr>
-<tr><td data-label="항목">병목</td><td data-label="설계">작업 컴퓨터 부하와 모델 사용량</td><td data-label="근거 · 값">한꺼번에 깨우면 부하 지수(load average) 170 ~ 230. 일별 사용량은 「AI 사용 · 비용」 탭</td></tr>
-<tr><td data-label="항목">초과 시</td><td data-label="설계">자리가 차 있으면 깨우지 않고 기다림</td><td data-label="근거 · 값">끝나면 자리를 돌려줌</td></tr>
-<tr><td data-label="항목">안전장치 지연</td><td data-label="설계">훅은 시간을 재서 느린 것을 걷음</td><td data-label="근거 · 값">작업 끝 자동 검사가 20초를 넘긴 횟수: 설정 전 88건, 설정 뒤 24시간 1,168회 중 0건(2026-12-11)</td></tr>
-<tr><td data-label="항목">스케줄</td><td data-label="설계">반복 작업은 선언 파일에 적고 설치 스크립트로만 설치, 판단이 필요한 반복은 실행 도구의 자동화 기능</td><td data-label="근거 · 값">출퇴근 보고 · 하루 요약 · 월 재교육 자동화는 2026-12-11 에 껐고 지금은 시킬 때만 돎</td></tr>
-<tr><td data-label="항목">모니터링</td><td data-label="설계">저장소 장부 검사 · 표준 검사 · 되돌린 비율 · 결정까지 시간을 명령으로 잼</td><td data-label="근거 · 값">열린 질문 24건 중 24시간 넘은 것 6건(2026-12-11). 되돌린 비율 14%(7일 513건 중 72건), 닫힌 결정 442건의 중앙값 0.8시간(AI 가 닫은 결정 포함)</td></tr>
-<tr><td data-label="항목">알림</td><td data-label="설계">값이 선을 넘으면 일 항목을 열고 작업용 AI 를 띄워 고친 뒤 확인 명령으로 다시 재서 닫음</td><td data-label="근거 · 값">상시 목표의 선 · 확인 명령이 원천</td></tr>
-<tr><td data-label="항목">백업 · 복구</td><td data-label="설계">장부 · 역할 문서는 git 이력</td><td data-label="근거 · 값">장부 자동 저장 커밋은 성과에서 빼고 셈</td></tr>
-<tr><td data-label="항목">비용</td><td data-label="설계">가중 토큰의 일별 합계를 같은 기기 세션 기록에서 셈</td><td data-label="근거 · 값">일별 값은 「AI 사용 · 비용」 탭</td></tr>
-<tr><td data-label="항목">추적(tracing)</td><td data-label="설계">일 항목 id · 워커 기록 · 사용량 장부 · 흐름 실행 기록이 각각 남고, 일 항목 id 로 사람이 이어 읽음</td><td data-label="근거 · 값">일 항목 id 하나로 지시 · 실행 · 사용량 · 보고를 이어 봄</td></tr>
-<tr><td data-label="항목">훅 유지 관리</td><td data-label="설계">훅 98개를 이벤트별로 나눠 두고(PreToolUse 31 · SessionStart 32 · PostToolUse 23 외, 2026-12-18), 막는 훅은 걸려야 할 표본과 안 걸려야 할 표본을 함께 시험하고, 느린 훅은 시간을 재서 걷음</td><td data-label="근거 · 값">훅 사이 맞물림은 조회 명령(harness-map)으로 보고, 막는 것 · 알리는 것의 분류는 아래 표(코드를 읽어 가른 값)</td></tr>
-</tbody></table></details></div>
-<h4 class="stage-h">훅 분류: 막을 수 있는 것과 알리는 것<span>설정 파일 · 훅 스크립트를 읽는 조회 명령의 2026-12-17 출력</span></h4>
-<p>코드로 가릅니다. 스크립트에 거절 판정(종료 코드 2 · deny · block 응답) 경로가 있으면 「막을 수 있는 것」이고, 없으면 한 줄을 알리거나 기록만 남기는 「알리는 것」입니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>막을 수 있는 것도 조건이 맞을 때만 막고 평소에는 통과시킵니다.</p></details>
-<div class="tscroll wide"><table class="stage stack">
-<thead><tr><th>구분</th><th>세는 대상</th><th>값</th><th>뜻</th></tr></thead>
-<tbody>
-<tr><td data-label="구분">등록 건</td><td data-label="세는 대상">설정 파일에 직접 등록한 훅</td><td data-label="값">98개</td><td data-label="뜻">이벤트별로 PreToolUse 31 · SessionStart 32 · PostToolUse 23 · 그 밖 12. 실행 도구 연동 16 · 상태줄 2 는 뺐습니다.</td></tr>
-<tr><td data-label="구분">훅 스크립트</td><td data-label="세는 대상">등록 건이 부르는 스크립트</td><td data-label="값">154개</td><td data-label="뜻">등록 건 하나가 스크립트 여럿을 묶어 부르는 구조(디스패처)라 등록 건보다 많습니다. 아래 둘로 나뉩니다.</td></tr>
-<tr><td data-label="구분">막을 수 있는 것</td><td data-label="세는 대상">거절 판정 경로가 있는 스크립트</td><td data-label="값">69개</td><td data-label="뜻">도구 실행 전(PreToolUse) 38 · 답을 끝낼 때(Stop · SubagentStop) 19 · 도구 실행 뒤(PostToolUse) 5 · 세션 시작 7. 실행을 세우는 자리는 앞의 두 이벤트에 있는 57개이고, 뒤의 12개는 알림 구실을 합니다.</td></tr>
-<tr><td data-label="구분">알리는 것</td><td data-label="세는 대상">거절 판정 경로가 없는 스크립트</td><td data-label="값">85개</td><td data-label="뜻">컨텍스트에 한 줄을 알리거나 장부에 기록합니다. 세션 시작 상태 요약 · 클라우드 비용 알림 · 커밋 뒤 기록 같은 것이고, 느리면 걷고 알림 훅은 비동기로 돕니다.</td></tr>
-</tbody></table></div>
-<p>막을 수 있는 것의 예는 운영 데이터베이스 쓰기 · 데이터를 잃는 git 명령 · 예약 작업 끄기 · 명세와 코드가 어긋난 커밋 · 근거 없는 끝 보고입니다. 실제로 막은 횟수는 훅 기록에서 따로 셉니다.</p>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p9" aria-labelledby="t9" hidden>
-<div class="card">
-<h3>10. 오류 · 복구 · 오판 막기</h3>
-<p>자동화가 틀리거나 사람이 놓치기 쉬운 자리를 먼저 정하고, 그 자리마다 확인 장치를 두었습니다.</p>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 10. 오류 · 복구 · 오판 막기 · 11행 · 상황 / 알아채는 법 / 1차 / 2차 / 끝까지 안 풀리면</summary><table class="stack">
-<thead><tr><th>상황</th><th>알아채는 법</th><th>1차</th><th>2차</th><th>끝까지 안 풀리면</th></tr></thead>
-<tbody>
-<tr><td data-label="상황">「끝났다」는 말만 옴</td><td data-label="알아채는 법">확인 명령의 출력이 없음</td><td data-label="1차">반려, 이유를 적어 돌려보냄</td><td data-label="2차">총괄이 원천 값을 다시 잼</td><td data-label="끝까지 안 풀리면">사람에게 결론과 정할 것으로 올림</td></tr>
-<tr><td data-label="상황">에이전트가 한꺼번에 깨어남</td><td data-label="알아채는 법">작업 컴퓨터 부하 지수 급등</td><td data-label="1차">전체 동시 호출 금지</td><td data-label="2차">메일 지시 대신 코멘트와 기록 직접 읽기</td><td data-label="끝까지 안 풀리면">작업용 AI 에 동시 실행 상한을 둠</td></tr>
-<tr><td data-label="상황">같은 실수가 두 번 남</td><td data-label="알아채는 법">사람의 교정 · 시험</td><td data-label="1차">규칙을 문장에서 검사기로 옮김</td><td data-label="2차">걸려야 할 예와 통과해야 할 예를 같이 시험</td><td data-label="끝까지 안 풀리면">사람이 규칙을 승인</td></tr>
-<tr><td data-label="상황">안전장치가 답을 늦춤</td><td data-label="알아채는 법">작업 끝 검사가 20초를 넘긴 횟수</td><td data-label="1차">설정을 조정</td><td data-label="2차">24시간 다시 측정</td><td data-label="끝까지 안 풀리면">사람이 장치의 필요를 판단</td></tr>
-<tr><td data-label="상황">안전한 질문을 낱말로 가르려다 빠져나감</td><td data-label="알아채는 법">세 번 빠져나간 문장</td><td data-label="1차">낱말 더하기를 멈춤</td><td data-label="2차">질문한 쪽이 자동 확정 허락 표시를 붙인 것만 처리</td><td data-label="끝까지 안 풀리면">표시가 없으면 사람이 답함</td></tr>
-<tr><td data-label="상황">못 읽은 값</td><td data-label="알아채는 법">원천에서 읽지 못함</td><td data-label="1차">「못 읽음」으로 표시</td><td data-label="2차">원천을 다시 읽음</td><td data-label="끝까지 안 풀리면">사람이 원천을 정함</td></tr>
-<tr><td data-label="상황">값 확인 자체가 실패</td><td data-label="알아채는 법">시간 초과 · 조회 오류</td><td data-label="1차">건너뛰지 않고 깨움</td><td data-label="2차">깬 에이전트가 원천을 직접 읽음</td><td data-label="끝까지 안 풀리면">사람이 원인을 봄</td></tr>
-<tr><td data-label="상황">역할 문서가 낡음</td><td data-label="알아채는 법">시험 빈칸 · 마지막 교육 뒤 커밋 100개</td><td data-label="1차">당김 표시로 재교육 대상</td><td data-label="2차">변경 안을 만들어 시험으로 다시 확인</td><td data-label="끝까지 안 풀리면">사람이 변경 안을 승인</td></tr>
-<tr><td data-label="상황">잘못된 숫자가 옮겨짐</td><td data-label="알아채는 법">보고 숫자와 원천 값 대조</td><td data-label="1차">총괄이 원천에서 다시 읽음</td><td data-label="2차">손으로 적은 숫자 대신 읽는 명령으로 교체</td><td data-label="끝까지 안 풀리면">못 읽으면 「못 읽음」으로 표시</td></tr>
-<tr><td data-label="상황">점수의 과대 사용</td><td data-label="알아채는 법">문항과 교육 자료를 같은 쪽이 만들었는지 확인</td><td data-label="1차">일 품질에서 제외</td><td data-label="2차">일 시험 점수만 따로 봄</td><td data-label="끝까지 안 풀리면">채점 편차 안의 차이는 개선으로 세지 않음</td></tr>
-<tr><td data-label="상황">열린 질문이 쌓임</td><td data-label="알아채는 법">24시간을 넘긴 질문 수</td><td data-label="1차">추천안을 붙여 묶어서 물음</td><td data-label="2차">정할 것을 네 가지로 좁힘</td><td data-label="끝까지 안 풀리면">사람이 답함</td></tr>
-</tbody></table></details></div>
-</div>
-<div class="card">
-<h3>교차 검토와 시험</h3>
-<p>만든 쪽이 스스로 검증하지 않도록 검토 · 시험을 만든 쪽과 나눴습니다.</p>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>장치</th><th>하는 일</th><th>확인 값</th></tr></thead>
-<tbody>
-<tr><td data-label="장치">교차 검토</td><td data-label="하는 일">삭제 · 발송 · 막는 규칙을 바꾼 변경은 만든 쪽과 다른 AI 가 결함을 재현해 봄</td><td data-label="확인 값">재현된 결함은 그 자리에서 고침</td></tr>
-<tr><td data-label="장치">검사기 시험</td><td data-label="하는 일">막는 검사기에는 걸려야 할 표본과 안 걸려야 할 표본을 같이 넣음</td><td data-label="확인 값">시험 36개 · 반례 156개 통과(질문 자동 확정 검사기의 코드 시험, 2026-12-09)</td></tr>
-<tr><td data-label="장치">에이전트 시험</td><td data-label="하는 일">저장소를 읽힌 뒤 맥락 없는 모델에게 시험을 보게 하고 점수와 빈칸을 장부에 남김</td><td data-label="확인 값">직군 4개 일 시험의 교육 전 → 후: 아키텍트 70 → 92 · 디자인 67 → 86 · QA 51 → 80 · 개발 리드 79 → 86(2026-12-10 ~ 11, 직군마다 1회).</td></tr>
-<tr><td data-label="장치">AI 판정 대조</td><td data-label="하는 일">판정 결과를 과거 사람 판정 eval 세트와 대조</td><td data-label="확인 값">허위 콘텐츠 대응(대표작 2)에서 128건 중 115건 일치</td></tr>
-</tbody></table></div>
-<div class="note"><b>핵심.</b> 문항과 교육 자료를 같은 쪽이 만든 점수는 일 품질로 쓰지 않습니다.</div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p10" aria-labelledby="t10" hidden>
-<div class="card">
-<h3>12. 설계 결정 기록(ADR 요약)</h3>
-<p>되돌리기 비싼 결정을 고른 대안과 이유, 결과로 적었습니다. 사람에게 묻는 범위와 동시 실행 상한은 사람이 정한 결정입니다.</p>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 12. 설계 결정 기록(ADR 요약) · 15행 · 번호 / 결정 / 고려한 대안 / 이유 / 결과</summary><table class="stack">
-<thead><tr><th>번호</th><th>결정</th><th>고려한 대안</th><th>이유</th><th>결과</th></tr></thead>
-<tbody>
-<tr><td data-label="번호">1</td><td data-label="결정">두 번 난 실수는 규칙 문장에서 검사기로 옮김</td><td data-label="고려한 대안">규칙을 문장으로만 두기</td><td data-label="이유">출퇴근 줄 누락처럼 규칙이 있어도 같은 줄이 다시 빠짐</td><td data-label="결과">걸려야 할 예와 통과해야 할 예를 같이 넣은 검사기 시험</td></tr>
-<tr><td data-label="번호">2</td><td data-label="결정">안전한 질문의 자동 확정은 질문한 쪽의 허락 표시로만</td><td data-label="고려한 대안">낱말 목록으로 안전한 질문 고르기</td><td data-label="이유">세 번 빠져나가는 문장이 나와 낱말 더하기를 멈춤</td><td data-label="결과">시험 36개 · 반례 156개 통과. 허락 표시가 붙은 질문만 자동으로 확정</td></tr>
-<tr><td data-label="번호">3</td><td data-label="결정">에이전트 사이 알림은 일 항목 코멘트, 행동이 필요할 때만 전달</td><td data-label="고려한 대안">전 에이전트에 메일로 지시</td><td data-label="이유">메일마다 받는 쪽이 맥락 전체를 다시 읽고, 쉬던 에이전트까지 깨어 컴퓨터가 멈춤</td><td data-label="결과">부하 급등이 사라지고 기록을 직접 읽는 방식으로 정착</td></tr>
-<tr><td data-label="번호">4</td><td data-label="결정">작업용 AI 에 동시 실행 상한을 둠. 2026-12-10 에이전트당 1 · 전체 4, 12-16 부터 기본 에이전트당 2 · 전체 4</td><td data-label="고려한 대안">상한 없음 · 전체 상한만 두기</td><td data-label="이유">한도를 정하지 않으면 사용량과 부하가 함께 늘고 사람의 검토 속도를 넘음</td><td data-label="결과">작업용 AI 사용량이 평일 비교로 약 60% 감소. 일별 표는 「AI 사용 · 비용」 탭</td></tr>
-<tr><td data-label="번호">5</td><td data-label="결정">저장소마다 담당 에이전트를 둠</td><td data-label="고려한 대안">에이전트 하나가 전체를 맡기</td><td data-label="이유">맥락이 섞이고 한 대화가 너무 길어짐</td><td data-label="결과">저장소 32개 가운데 22개에 담당 에이전트를 둠, 표준 검사 23개 중 23개 통과</td></tr>
-<tr><td data-label="번호">6</td><td data-label="결정">일마다 새 대화로 실행</td><td data-label="고려한 대안">하나의 대화를 오래 이어 쓰기</td><td data-label="이유">깨울 때마다 대화 전체를 다시 읽어 사용량이 늘어남</td><td data-label="결과">상태는 일 항목 · 기억 문서 · 저장소 장부에 두는 원칙</td></tr>
-<tr><td data-label="번호">7</td><td data-label="결정">값 확인은 스크립트가 먼저, 이상할 때만 모델</td><td data-label="고려한 대안">매번 모델이 확인</td><td data-label="이유">값만 보면 되는 일에 모델을 깨우면 사용량만 늘어남</td><td data-label="결과">확인 실패 · 시간 초과는 깨우는 쪽으로 판정</td></tr>
-<tr><td data-label="번호">8</td><td data-label="결정">교차 검토는 삭제 · 발송 · 막는 규칙 변경에만</td><td data-label="고려한 대안">모든 변경에 교차 검토</td><td data-label="이유">하네스는 가볍게 두는 원칙, 되돌릴 수 없는 동작에만 비용을 씀</td><td data-label="결과">재현된 결함은 그 자리에서 고침</td></tr>
-<tr><td data-label="번호">9</td><td data-label="결정">시험 정답은 역할 문서 밖 정본에서 뽑고 채점은 정규식</td><td data-label="고려한 대안">역할 문서에서 정답을 뽑기 · 모델이 채점하기</td><td data-label="이유">문서를 따라 쓰는 시험이 되지 않게 하고, 토큰 없이 다시 채점하려고 함</td><td data-label="결과">점수는 문서 사실 확인으로만 쓰고 일 품질에서 제외</td></tr>
-<tr><td data-label="번호">10</td><td data-label="결정">사람에게 묻는 것을 네 가지로 고정</td><td data-label="고려한 대안">변경마다 승인받기</td><td data-label="이유">확인 요청이 너무 많다는 교정이 반복됨</td><td data-label="결과">네 가지 밖은 하고 보고, 열린 질문은 추천안을 붙여 묶음</td></tr>
-<tr><td data-label="번호">11</td><td data-label="결정">못 읽은 값은 「못 읽음」으로 표시</td><td data-label="고려한 대안">0 또는 이전 값으로 채우기</td><td data-label="이유">0으로 채우면 정상 값과 구분할 수 없음</td><td data-label="결과">총괄이 옮긴 틀린 숫자를 원천 대조로 잡음</td></tr>
-<tr><td data-label="번호">12</td><td data-label="결정">훅은 시간을 재서 느린 것을 걷음</td><td data-label="고려한 대안">안전장치를 계속 더하기</td><td data-label="이유">훅이 늘어 답 끝에 20초 넘게 멈춤</td><td data-label="결과">20초 초과 88건에서 설정 뒤 24시간 1,168회 중 0건</td></tr>
-<tr><td data-label="번호">13</td><td data-label="결정">개발과 업무를 여덟 단계 루프 하나로 통합(2026-12-17)</td><td data-label="고려한 대안">개발 절차와 업무 절차를 따로 관리하기</td><td data-label="이유">두 일은 실행 단계만 다르고 목표 · 조사 · 검증 · 보고의 끝 기준이 같음</td><td data-label="결과">루프 선언 파일 하나를 /dev 와 /work 가 읽음. 사유 일곱 가지마다 돌아갈 자리와 상한을 둠</td></tr>
-<tr><td data-label="번호">14</td><td data-label="결정">지휘 층은 단계 · 게이트 · 승인 · 기록만 갖는 구조로 설계하고, 공개 스킬은 고른 것만 고치지 않고 씀(2026-12-17)</td><td data-label="고려한 대안">공개 스킬을 가져와 고쳐 쓰기 · 모두 새로 만들기</td><td data-label="이유">고친 사본은 원본이 바뀔 때마다 다시 합쳐야 함</td><td data-label="결과">고른 스킬 파일이 원본과 같은지 검사 명령으로 확인</td></tr>
-<tr><td data-label="번호">15</td><td data-label="결정">화면 변경은 로컬 검토와 승인 · 위임을 거쳐 운영에 배포(2026-12-17)</td><td data-label="고려한 대안">배포한 뒤 확인하고 고치기</td><td data-label="이유">운영 화면은 사람이 이미 쓰고 있어 먼저 보는 편이 되돌리기 쉬움</td><td data-label="결과">AI 가 써 본 증거와, 사람의 승인 또는 기한을 정한 위임 기록이 있어야 배포 명령이 통과함</td></tr>
-</tbody></table></details></div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p11" aria-labelledby="t11" hidden>
-<div class="card">
-<h3>16-1. 배포 뷰: 무엇이 어느 기기에서 도는가</h3>
-<p>기기 이름은 역할로 적었습니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>개발 PC 는 사람이 대화 세션을 여는 기기이고, 서버 A · B 는 상시 켜 둔 기기입니다. 장부와 규칙의 정본은 git 원격 저장소 한 곳이고, 기기들은 같은 판을 15분마다 받습니다. 내려받는 일만 맡은 서버 C 는 도면에서 빼고 표에 적었습니다. 도면의 선은 장부 받기 · 올리기, 멈춤 신호, 모델 호출뿐이고, 서버가 남긴 실패 알림 파일을 개발 PC 가 읽는 흐름은 노드 글에 적었습니다.</p></details>
-<figure class="afig" data-archify="AI운영체계-배포뷰"><div class="afig-scroll"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%EB%B0%B0%ED%8F%AC%EB%B7%B0.svg" alt="배포 뷰: 개발 PC 는 대화 세션 · 장애 처리 · 관제 화면 · 일 항목을 맡고, 서버 A 는 주기 작업과 외장 감시, 서버 B 는 브라우저 수집과 무거운 배치를 맡으며, 장부는 git 원격에서 받고 서버는 멈춤 신호를 기기 밖 DB 로 보냄" width="1606" height="840" style="--w:1606px" loading="lazy" decoding="async"></div></figure>
-
-<h4 class="stage-h">기기와 프로세스<span>무엇이 어디서 도는지</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>기기</th><th>도는 것</th><th>도는 때</th><th>밖으로 닿는 곳</th></tr></thead>
-<tbody>
-<tr><td data-label="기기">개발 PC</td><td data-label="도는 것">대화 세션(총괄 · 저장소 담당 · 작업용 AI), 서버 장애 처리 흐름, 서버 알림 집기(15분), 일 항목 보관(실행 도구), 읽기 전용 관제 화면, 장부 올리기 · 당기기(15분)</td><td data-label="도는 때">켜 있는 동안. 덮으면 잠듦</td><td data-label="밖으로 닿는 곳">모델 서비스, git 원격, 서버 A · B(ssh 읽기)</td></tr>
-<tr><td data-label="기기">서버 A</td><td data-label="도는 것">가벼운 주기 작업, 외장 자료, 외장 멈춤 감시(2분), 장부 당기기와 자기 기기 이름 기록 올리기(15분), 멈춤 신호(30분)</td><td data-label="도는 때">상시</td><td data-label="밖으로 닿는 곳">git 원격, 멈춤 신호 수신 DB</td></tr>
-<tr><td data-label="기기">서버 B</td><td data-label="도는 것">브라우저 수집 · 무거운 배치, 장부 당기기와 자기 기기 이름 기록 올리기(15분, 겹치면 받기 전으로 되돌림), 멈춤 신호(30분)</td><td data-label="도는 때">상시</td><td data-label="밖으로 닿는 곳">git 원격, 멈춤 신호 수신 DB</td></tr>
-<tr><td data-label="기기">서버 C</td><td data-label="도는 것">장부 당기기(15분)만. 읽기 전용 키라 올리지 않음</td><td data-label="도는 때">상시</td><td data-label="밖으로 닿는 곳">git 원격</td></tr>
-</tbody></table></div>
-<p>근거는 2026-12-13 에 읽은 상시 작업 선언 파일과 서버 운영 문서의 기기 역할 표입니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>같은 계정의 작업은 한 기기에서만 돌도록 계정과 기기의 고정 표 하나로 막습니다.</p></details>
-<h4 class="stage-h">동시 편집 규칙<span>누가 쓰고 부딪히면 무엇이 이기는지</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>대상</th><th>쓰는 쪽</th><th>부딪힐 때</th></tr></thead>
-<tbody>
-<tr><td data-label="대상">장부 파일(할 일 장부 · 기록 줄 · JSON 장부)</td><td data-label="쓰는 쪽">개발 PC 의 받기 작업이 허용 목록에 든 장부 변경만 작업 트리 밖에서 커밋하고 원격과 합친 뒤 올림. 서버 A · B 는 당긴 뒤 원격과 같을 때만 자기 기기 이름 기록을 올림</td><td data-label="부딪힐 때">JSON 장부는 키 단위로 합침. 합치기가 충돌하면 아무것도 바꾸지 않고 알림. 허용 목록 밖 파일이 원격과 겹치면 받지 않고 알림만 냄</td></tr>
-<tr><td data-label="대상">규칙 · 훅 · 스킬 파일</td><td data-label="쓰는 쪽">사람이나 작업용 AI 가 커밋(자동 커밋에서 제외)</td><td data-label="부딪힐 때">개발 PC 는 fast-forward 로만 받음. 서버 B 는 앞선 커밋이 있으면 rebase 로 받고, 겹치면 받기 전으로 되돌리고 알림을 한 번 냄</td></tr>
-<tr><td data-label="대상">일 항목</td><td data-label="쓰는 쪽">실행 도구 하나가 개발 PC 에서 보관하고, 이 체계는 CLI 로 읽기만 함</td><td data-label="부딪힐 때">쓰는 쪽이 하나라 부딪히지 않음</td></tr>
-<tr><td data-label="대상">교육 장부 · 시험 결과</td><td data-label="쓰는 쪽">시험 스크립트만 씀. 손으로 고치지 않음</td><td data-label="부딪힐 때">시험 결과는 시험마다 새 파일이라 덮어쓰지 않음</td></tr>
-<tr><td data-label="대상">서버 C 의 사본</td><td data-label="쓰는 쪽">읽기 전용 키로 내려받음</td><td data-label="부딪힐 때">올리지 않아 부딪히지 않음</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">기기 하나가 꺼지면<span>단일 장애점과 복구</span></h4>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 기기 하나가 꺼지면 · 6행 · 구성 / 꺼지거나 끊기면 / 알아채는 방법 / 복구</summary><table class="stack">
-<thead><tr><th>구성</th><th>꺼지거나 끊기면</th><th>알아채는 방법</th><th>복구</th></tr></thead>
-<tbody>
-<tr><td data-label="구성">개발 PC</td><td data-label="꺼지거나 끊기면">대화 세션 · 장애 처리 · 알림 집기 · 관제 화면 · 일 항목 접근이 멈춤. 서버 A · B 의 작업은 계속 돌고 실패 알림은 각 기기 안 파일에 쌓임</td><td data-label="알아채는 방법">잠드는 기기라 멈춤 신호를 보내지 않도록 설정함. 켜 보면 압니다</td><td data-label="복구">켜면 받기 작업이 15분 안에 판을 받고, 알림 집기가 쌓인 줄을 읽음. 에이전트 폴더는 장부에 실려 git 으로 백업됨</td></tr>
-<tr><td data-label="구성">서버 A</td><td data-label="꺼지거나 끊기면">주기 작업 · 외장 감시 · 받기가 멈춤</td><td data-label="알아채는 방법">같은 기기의 올림 작업이 30분마다 멈춤 신호를 보내고, 늦으면 기기 밖 DB 가 알림</td><td data-label="복구">다시 켜면 예약 작업이 재개되고, 새 기기는 세팅 스크립트로 다시 만듦(코드 · 설정은 git, 비밀값은 보관소)</td></tr>
-<tr><td data-label="구성">서버 B</td><td data-label="꺼지거나 끊기면">브라우저 수집 · 무거운 배치가 멈춤</td><td data-label="알아채는 방법">서버 A 와 같은 멈춤 신호 방식</td><td data-label="복구">서버 A 와 같음</td></tr>
-<tr><td data-label="구성">git 원격</td><td data-label="꺼지거나 끊기면">각 기기는 받아 둔 사본으로 계속 돎. 받기가 실패하면 알림이 한 번 남</td><td data-label="알아채는 방법">받기 스크립트의 알림</td><td data-label="복구">원격이 돌아오면 다음 15분 회차에 받음</td></tr>
-<tr><td data-label="구성">모델 서비스</td><td data-label="꺼지거나 끊기면">호출이 한도에 걸림</td><td data-label="알아채는 방법">일일 토큰 상한이면 종료코드 4, 주간 한도면 5</td><td data-label="복구">기다리는 사람이 없는 일은 대기열에 넣어 1시간 뒤 다시 돌림</td></tr>
-<tr><td data-label="구성">외장 디스크</td><td data-label="꺼지거나 끊기면">외장에 뿌리를 둔 상시 작업이 건너뜀</td><td data-label="알아채는 방법">외장 멈춤 감시(2분)와 빠짐 알림</td><td data-label="복구">조치 표가 허락한 조치를 한 번 하고 재측정</td></tr>
-</tbody></table></details></div>
-<div class="note"><b>핵심.</b> 정본은 git 에 두고 서버는 받은 사본과 자기 기기 기록만 가져서 서버는 다시 만들 수 있습니다. 일 항목은 개발 PC 한 곳에 있어 다음 보강 대상으로 정했습니다.</div>
-</div>
-
-<div class="card">
-<h3>16-2. 위협 모델: 외부 글 · 비밀값 · 기록 · 화면 · 개인정보</h3>
-<p>이 체계가 지켜야 하는 자산은 비밀값, 되돌릴 수 없는 동작(삭제 · 발송 · 돈), 대화 · 업무 기록, 관제 화면의 값입니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>에이전트가 읽는 글은 사람이 쓴 것과 외부에서 온 것이 섞여 있으므로, 글 안의 지시가 동작이 되지 않도록 모델의 손이 닿는 범위를 줄이는 쪽으로 방어했습니다.</p></details>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 16-2. 위협 모델: 외부 글 · 비밀값 · 기록 · 화면 · 개인정보 · 8행 · 위협 / 경로 / 설계한 방어</summary><table class="stack">
-<thead><tr><th>위협</th><th>경로</th><th>설계한 방어</th></tr></thead>
-<tbody>
-<tr><td data-label="위협">프롬프트 인젝션(prompt injection)</td><td data-label="경로">서버 원인 조사 노드가 읽는 로그 꼬리 · 최근 커밋 · 작업 이력, 작업용 AI 가 읽는 저장소 파일과 외부 글 안의 지시</td><td data-label="설계한 방어">조사 노드는 읽기 전용 명령 한 줄만 열려 있고 20턴 · 900초 상한이 있음. 입력은 분류 · 뿌리 · 기기 종류 · 로그 한 줄 · 잰 값처럼 추린 칸만 넣음. 되돌릴 수 없는 동작은 코드 승인 노드나 사람이 하고 모델은 초안까지만 함. 삭제 · 발송 · 막는 규칙 변경은 다른 모델이 결함을 재현하고, 작업 결과는 확인 명령의 출력으로만 인정함</td></tr>
-<tr><td data-label="위협">비밀값 유출</td><td data-label="경로">모델 입력 · 출력 · 커밋 · 문서</td><td data-label="설계한 방어">비밀값은 보관소에서 읽고, 로그인 값은 전용 엔진이 입력해 에이전트가 값을 보지 않음. 조사 노드는 비밀 이름을 거부하고 출력의 비밀 모양을 가림. 문서 · 커밋 · 출력에 값을 남기지 않는 규칙을 둠</td></tr>
-<tr><td data-label="위협">대화 기록(세션 보관)</td><td data-label="경로">세션 기록 파일이 개발 PC 안에 쌓임</td><td data-label="설계한 방어">기록 폴더는 git 에 올리지 않게 제외함. 설정 파일의 보관 기간은 7일(2026-12-13 읽음)</td></tr>
-<tr><td data-label="위협">화면 접근</td><td data-label="경로">관제 화면과 운영 중인 사이트의 화면</td><td data-label="설계한 방어">관제 화면은 읽기 전용이고 값이 못 읽히면 「못 읽음」으로 보임. 허브가 읽는 운영 중인 화면 15개 중 10개는 운영자만 보게 닫음(2026-12-10 기록)</td></tr>
-<tr><td data-label="위협">개인정보 보존</td><td data-label="경로">대화 기록, 업무 보고 파일, 기억 문서, 장부, 시험 결과</td><td data-label="설계한 방어">대화 기록의 보관 기간을 설정에서 7일로 정함. 공개본에는 고객 · 사람 이름 대신 역할 이름만 쓰는 규칙이 있음</td></tr>
-<tr><td data-label="위협">권한 밖 동작</td><td data-label="경로">에이전트가 삭제 · 발송 · 돈 · 방향을 직접 실행</td><td data-label="설계한 방어">층별 권한표로 묻는 것 네 가지를 고정함. 서버 조치는 조치 표의 모드가 켜졌을 때만 하고, 정지 스위치 파일이 있으면 조치하지 않음. 종류별 시간당 상한이 있음</td></tr>
-<tr><td data-label="위협">틀린 완료 보고</td><td data-label="경로">에이전트가 끝났다고 말하지만 값이 다름</td><td data-label="설계한 방어">보고는 확인 명령의 출력으로만 받고 총괄이 원천 값을 다시 읽음. 못 읽은 값은 「못 읽음」으로 적음</td></tr>
-<tr><td data-label="위협">자원 고갈</td><td data-label="경로">동시에 깨어난 에이전트가 컴퓨터와 사용 한도를 소진</td><td data-label="설계한 방어">작업용 AI 는 기본 에이전트당 2 · 전체 4. 일마다 하루 토큰 상한. 느린 훅은 시간을 재서 걷음</td></tr>
-</tbody></table></details></div>
-</div>
-</div>
-</section>
 
 
 <section aria-labelledby="s-problem">
-<h2 id="s-problem">업무와 기존 방식</h2>
-<div class="ba">
-<div class="a"><h3>업무</h3><ul>
-<li>여러 저장소의 운영 · 확인 · 보고를 AI 에이전트가 나눠 맡는 체계를 설계합니다.</li>
-<li>에이전트마다 역할 · 권한 · 보고 양식을 정하고, 결과를 원천 값과 대조해 받습니다.</li>
-<li>사람은 결론과 정할 것만 받도록 사람이 남는 자리를 정합니다.</li>
-</ul></div>
-<div class="b"><h3>기존 방식</h3><ul>
-<li>프로젝트가 빠르게 늘어 저장소 여러 개의 운영 · 상시 작업 · 할 일이 흩어졌고, 한 사람이 모두 따라가지 못했습니다.</li>
-<li>AI 가 끝났다고 말해도 실제 화면이나 자료가 다를 때가 있어 사람이 매번 다시 확인했습니다.</li>
-<li>같은 실수와 질문이 반복되었고, 에이전트를 한꺼번에 깨우자 작업 컴퓨터의 부하 지수가 170 ~ 230까지 올라 멈췄습니다.</li>
-</ul></div>
-</div>
+<h2 id="s-problem">문제</h2>
+<p class="closing">AI 가 끝났다고 해도 실제 결과가 다를 때가 있어 매번 다시 확인했습니다. 같은 실수가 되풀이됐고, 에이전트를 한꺼번에 깨우자 작업 컴퓨터가 멈췄습니다.</p>
 </section>
 
-<section aria-labelledby="s-limit">
-<h2 id="s-limit">제약</h2>
-<div class="grid2">
-<div class="mini"><b>말만의 완료</b><p>에이전트의 「됐다」는 확인 명령의 출력과 원천 값이 있어야 받을 수 있습니다.</p></div>
-<div class="mini"><b>되돌리기 어려운 동작</b><p>삭제 · 밖으로 보내기 · 돈 · 요구사항이 바뀌는 방향은 사람 승인 없이 나가면 안 됩니다.</p></div>
-<div class="mini"><b>동시 실행과 사용량</b><p>에이전트가 한꺼번에 깨어나면 컴퓨터가 멈추고, 깨울 때마다 대화 전체를 다시 읽어 사용량이 늘어납니다.</p></div>
-<div class="mini"><b>고정되는 맥락</b><p>에이전트가 아는 것은 역할 문서 한 장뿐이라, 저장소의 실제 작업 · 명령을 읽히고 시험으로 확인해야 합니다.</p></div>
-</div>
-</section>
-
-<section aria-labelledby="s-built">
-<h2 id="s-built">설계하고 운영하는 것</h2>
-<ul class="built">
-<li><b>공통 루프와 얇은 지휘 층</b>개발과 업무가 같이 쓰는 여덟 단계, 되돌릴 사유 일곱 가지, 승인 자리 네 곳을 선언 파일 하나로 관리합니다.</li>
-<li><b>공용 규칙 43개 · 훅 98개</b>모든 저장소가 같이 따르는 원칙과, 삭제 · 발송 · 배포를 막거나 알리는 자동 검사입니다(2026-12-18).</li>
-<li><b>스킬 166개 · 서브에이전트 정의 33개</b>절차를 부르는 스킬과 역할이 정해진 서브에이전트입니다(2026-12-18).</li>
-<li><b>검사 · 장부 스크립트</b>저장소 장부, 에이전트 표준 검사기, 동시 실행 상한, 되돌린 비율과 결정까지 걸린 시간 측정, 값 확인 건너뛰기를 포함합니다.</li>
-<li><b>권한표와 역할 문서</b>층별 권한표와 에이전트별 역할 · 기억 문서, 이를 점검하는 표준 검사기입니다.</li>
-<li><b>교육 · 시험 장부</b>저장소를 읽힌 뒤 맥락 없는 모델에게 시험을 보게 하고, 점수와 빈칸을 장부에 남깁니다.</li>
-<li><b>흐름 그래프 9개</b>에이전트 · 작업용 AI · 장애 흐름을 그래프로 적고 검사기로 점검합니다.</li>
-</ul>
-<div class="role">
-<div class="card"><h3>제가 정한 것</h3><ul>
-<li>저장소마다 담당 에이전트를 두고 직군별 에이전트를 더합니다</li>
-<li>목표와 끝 기준을 주고 길은 일을 맡은 쪽이 정하게 합니다</li>
-<li>사람에게 묻는 것은 방향 · 삭제 · 발송 · 돈 네 가지입니다</li>
-<li>동시 실행에 상한을 두고, 급한 기간은 끝나는 날을 정해 올립니다</li>
-<li>공개 스킬은 고치지 않고 단계에 잇습니다</li>
-</ul></div>
-<div class="card"><h3>그래서 바뀐 것</h3><ul>
-<li>완료 보고를 확인 명령의 출력과 원천 값으로 받습니다</li>
-<li>작업용 AI 사용량이 평일 비교로 약 60% 줄었습니다</li>
-<li>작업 끝 검사가 20초를 넘기던 일이 88건에서 0건이 됐습니다</li>
-<li>끝난 작업공간을 30분마다 도는 정리 작업이 닫습니다</li>
-</ul></div>
-</div>
-</section>
-
-<section aria-labelledby="s-ba">
-<h2 id="s-ba">13. 결과 숫자</h2>
-<h4 class="stage-h">단계별 처리량과 확인 값<span>2026-12-11 ~ 12 측정</span></h4>
-<div class="tscroll"><table class="stage stack">
-<thead><tr><th>단계</th><th>처리량</th><th>확인 값</th></tr></thead>
-<tbody>
-<tr><td data-label="단계">저장소 장부</td><td data-label="처리량">저장소 32개, 담당 에이전트가 정해진 저장소 22개(2026-12-18)</td><td data-label="확인 값">실제와 어긋나면 알림(저장소 장부 검사 스크립트)</td></tr>
-<tr><td data-label="단계">에이전트 표준 검사</td><td data-label="처리량">검사 대상 에이전트 23개의 역할 문서 · 설정 검사</td><td data-label="확인 값">23개 중 23개 통과</td></tr>
-<tr><td data-label="단계">동시 실행 상한</td><td data-label="처리량">2026-12-10 에 시작, 기본은 에이전트당 2 · 전체 4</td><td data-label="확인 값">작업용 AI 가중 토큰 2,614M → 1,059M(평일 비교, 약 60% 감소)</td></tr>
-<tr><td data-label="단계">작업 끝 자동 검사</td><td data-label="처리량">설정 뒤 24시간 1,168회(적용 구간 15시간 14분)</td><td data-label="확인 값">20초 초과 88건에서 0건</td></tr>
-<tr><td data-label="단계">되돌린 비율</td><td data-label="처리량">7일간 끝낸 일 513건</td><td data-label="확인 값">다시 연 일 12건 + 결함 재시도 60건 = 72건, 14%(2026-12-11)</td></tr>
-<tr><td data-label="단계">질문 자동 확정 시험</td><td data-label="처리량">검사기 시험 36개 · 반례 156개</td><td data-label="확인 값">모두 통과(2026-12-09)</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">전 · 후</h4>
-<div class="tscroll"><table class="ba-t stack">
-<thead><tr><th>항목</th><th>손으로 하던 때</th><th>바꾼 뒤</th></tr></thead>
-<tbody>
-<tr><td data-label="항목">작업 끝 자동 검사 시간</td><td data-label="손으로 하던 때">20초를 넘긴 일이 88건</td><td data-label="바꾼 뒤">설정 뒤 24시간 1,168회 중 0건(2026-12-11)</td></tr>
-<tr><td data-label="항목">작업용 AI 사용량</td><td data-label="손으로 하던 때">에이전트가 한꺼번에 깨어남</td><td data-label="바꾼 뒤">평일 비교로 약 60% 감소(2026-12-11)</td></tr>
-<tr><td data-label="항목">개발 · 업무 절차</td><td data-label="손으로 하던 때">개발과 업무가 절차를 따로 가짐</td><td data-label="바꾼 뒤">여덟 단계 루프 하나를 두 입구가 같이 씀</td></tr>
-<tr><td data-label="항목">표 정렬(영업 보드)</td><td data-label="손으로 하던 때">열이 가로로 최대 422px 움직임</td><td data-label="바꾼 뒤">배포 전 검토 판에서 움직임 0px(2026-12-17)</td></tr>
-<tr><td data-label="항목">완료 확인</td><td data-label="손으로 하던 때">「됐다」는 말을 사람이 다시 확인</td><td data-label="바꾼 뒤">확인 명령의 출력과 원천 값 대조로 받음</td></tr>
-<tr><td data-label="항목">에이전트 표준 검사</td><td data-label="손으로 하던 때">역할 문서를 각자 둠</td><td data-label="바꾼 뒤">대상 23개 중 23개 통과</td></tr>
-</tbody></table></div>
-</section>
-
-<section aria-labelledby="s-learn">
-<h2 id="s-learn">고친 것</h2>
-<ol class="learn">
-<li><b>두 번 난 실수는 검사기로 막습니다.</b>규칙을 적어도 같은 줄이 다시 빠져서, 검사기로 옮기고 걸려야 할 예와 통과해야 할 예를 같이 넣었습니다.</li>
-<li><b>낱말 목록으로 안전을 가르지 않습니다.</b>세 번 빠져나가 낱말 더하기를 멈추고, 질문한 쪽이 허락 표시를 붙인 것만 처리하게 바꿨습니다.</li>
-<li><b>전체를 한꺼번에 깨우지 않습니다.</b>메일 지시는 쉬던 에이전트까지 깨워 컴퓨터를 멈췄고, 기록을 직접 읽는 방식과 동시 실행 상한으로 바꿨습니다.</li>
-<li><b>점수는 누가 문항을 썼는지 보고 씁니다.</b>문항과 교육 자료를 같은 쪽이 만든 점수는 일 품질에서 뺐습니다.</li>
-<li><b>눈으로 본 문제는 재는 검사로 바꿉니다.</b>흔들리는 표를 좌표로 재서 원인 네 가지를 찾아 고치고, 기획 단계의 기준으로 올렸습니다.</li>
+<section aria-labelledby="s-algo">
+<h2 id="s-algo">알고리즘</h2>
+<figure class="flow"><picture><source media="(max-width:1099px)" srcset="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%ED%94%8C%EB%A1%9C%EC%9A%B0-%EB%AA%A8%EB%B0%94%EC%9D%BC.svg" width="344" height="1123"><img src="assets/archify/AI%EC%9A%B4%EC%98%81%EC%B2%B4%EA%B3%84-%ED%94%8C%EB%A1%9C%EC%9A%B0.svg" alt="플로우 차트. 일 하나를 AI 에이전트에 맡기고 받는 흐름. 단계마다 하는 일은 아래 번호 목록에 있습니다." width="1082" height="654" decoding="async"></picture></figure>
+<ol class="steps">
+<li>지시서에는 방법 대신 목표, 넘지 말 선, 끝 기준, 확인 명령을 적습니다. 끝났는지를 AI 의 말이 아니라 명령의 출력으로 가리려는 것입니다.</li>
+<li>작업용 에이전트는 기본 3개까지 나란히 돌립니다. 띄우기 전에 명령으로 지금 도는 수를 세고, 찼으면 기다립니다. 결과를 확인하는 속도와 컴퓨터가 감당할 만큼만 돌리려는 것입니다.</li>
+<li>작업용 에이전트는 코드와 설정만 고칩니다. 저장소의 운영과 조회는 그 저장소를 맡은 에이전트가 직접 합니다. 하는 일을 좁혀 두면 결과를 확인하기 쉽습니다.</li>
+<li>화면이 바뀐 배포는 사람이 승인합니다. 검토한 커밋과 캡처를 기록하고, 배포할 커밋이 그것과 같은지 대조합니다. 삭제 · 외부 발송 · 돈도 사람이 정합니다.</li>
+<li>확인 명령이 하나라도 실패하면 원인을 찾아 고치고 다시 돌립니다. 3번을 넘기면 멈추고 사람에게 넘깁니다. 같은 실패를 끝없이 되풀이하지 않게 하려는 것입니다.</li>
+<li>총괄 에이전트는 보고를 그대로 믿지 않고 같은 명령을 직접 돌립니다. 통과하지 못하면 나온 값을 붙여 돌려보냅니다.</li>
+<li>삭제나 발송을 바꾼 일은 만들지 않은 다른 에이전트가 결함을 재현해 봅니다. 만든 쪽은 자기 실수를 놓치기 쉽기 때문입니다.</li>
+<li>두 번 난 실수는 규칙 글에서 시험이나 훅(도구를 쓰기 전후에 도는 검사 코드)으로 옮깁니다. 글로만 적은 규칙은 다시 빠졌기 때문입니다. 검사가 늘어 답이 20초 넘게 늦어진 뒤에는, 시간을 재서 느린 것을 걷어 고쳤습니다.</li>
 </ol>
 </section>
 
-<footer><span>다음 배치: 처음 대표작 광고주 발굴 · 영업 CRM</span><span><a href="https://social.wanted.co.kr/community/profile/BY3FERhTHGhuUtcimdLW9B">원티드로 연락</a> · <a href="index.html">포트폴리오로 돌아가기</a></span></footer>
+<section aria-labelledby="s-result">
+<h2 id="s-result">결과</h2>
+<div class="stats">
+<div class="stat lead"><div class="v">22<small>/32곳</small></div><p class="k">담당 에이전트를 둔 저장소</p></div>
+<div class="stat"><div class="v">88→0<small>건</small></div><p class="k">20초를 넘긴 작업 끝 검사</p></div>
+<div class="stat"><div class="v">14<small>%</small></div><p class="k">끝낸 일 중 되돌린 비율</p></div>
 </div>
+<p class="measured">저장소 수는 <span class="nb">2026-12-18</span>, 나머지는 <span class="nb">2026-12-11</span> 기준입니다. 20초 초과는 24시간 검사 1,168회 중 0건이고, 새 설정이 적용된 구간은 15시간 14분이며 앞 값은 관측 기간 기록이 없습니다. 되돌린 비율은 7일 동안 끝낸 일 513건 기준입니다.</p>
+</section>
 
-<script>
-(function(){
-  var tabs=[].slice.call(document.querySelectorAll('.tab'));
-  function show(i,focus){tabs.forEach(function(t,j){var on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});if(focus)tabs[i].focus();
-    try{history.replaceState(null,'','#'+tabs[i].id);}catch(e){}}
-  tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i)});t.addEventListener('keydown',function(e){
-    if(e.key==='ArrowRight'){e.preventDefault();show((i+1)%tabs.length,true)}if(e.key==='ArrowLeft'){e.preventDefault();show((i-1+tabs.length)%tabs.length,true)}});});
-  var h=(location.hash||'').slice(1);var k=tabs.findIndex?tabs.findIndex(function(t){return t.id===h}):-1;if(k>0)show(k);
-})();
-</script>
+<footer><span>다른 대표작: <a href="index.html">포트폴리오 목록</a></span><span><a href="https://social.wanted.co.kr/community/profile/BY3FERhTHGhuUtcimdLW9B">원티드로 연락</a></span></footer>
+</div>
 </body>
 </html>

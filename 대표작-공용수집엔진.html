@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>크롤링과 공용 수집 엔진 · 대표작 2</title>
+<meta name="description" content="수집이 틀리거나 멈춘 원인을 찾아 고치고, 공용 엔진의 규칙으로 옮긴 사례입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<style>
+/* 토큰: archify explainer 다크 테마(2026-12-17 오너 지시). 강조 한 색 + 회색, 다크 고정. */
+:root{color-scheme:dark;--bg:#0c0d10;--face:#15171c;--line:#262a31;--ink:#f1f3f6;--sub:#a3aab6;--accent:#7aa2ff;--accent-soft:#18223a;--accent-ink:#a3bfff;--grey:#343943;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--sans);word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(16px,4vw)}
+a{color:var(--accent);text-underline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:14px;color:var(--sub)}
+.top a{color:var(--sub);text-decoration:none}
+.top a:hover{color:var(--accent)}
+header.hero{padding:40px 0 8px}
+.eyebrow{font:500 14px var(--sans);color:var(--accent);margin:0 0 10px}
+h1{font:700 clamp(30px,4vw,44px)/1.2 var(--sans);letter-spacing:-.02em;margin:0 0 12px}
+.lede{font-size:18px;line-height:1.6;color:var(--sub);margin:0 0 20px;max-width:780px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.chips li{font:500 14px var(--mono);background:var(--accent-soft);color:var(--accent-ink);padding:4px 12px;border-radius:999px}
+.period{font-size:14px;color:var(--sub);margin:0}
+.hero-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--accent);color:#0c0d10;font:600 15px var(--sans);text-decoration:none}
+.cta:hover{background:#9bb8ff}
+.cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.stats{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;margin:36px 0 8px}
+.stats.two{grid-template-columns:1.25fr 1fr}
+.stat{border:1px solid var(--line);border-radius:16px;padding:24px 26px;background:var(--bg)}
+.stat .v{font:700 clamp(40px,4.6vw,56px)/1.05 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:20px;font-weight:600;color:var(--sub);letter-spacing:0;margin-left:4px}
+.stat .k{font-weight:600;margin:10px 0 4px}
+.stat .n{font-size:14px;color:var(--sub);line-height:1.55;margin:0}
+.measured{font-size:14px;color:var(--sub);margin:4px 0 0}
+
+section{margin:64px 0 0}
+h2{font:700 26px/1.3 var(--sans);letter-spacing:-.015em;margin:0 0 16px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ba > div{border-radius:16px;padding:24px 26px}
+.ba .b{background:var(--face)}
+.ba .a{border:1px solid var(--line)}
+.ba h3{font:700 15px var(--sans);margin:0 0 10px;color:var(--sub)}
+.ba .a h3{color:var(--accent)}
+.ba ul{margin:0;padding-left:1.1em}
+.ba li{margin:0 0 8px}
+
+.tabbar{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;margin:0 0 20px}
+.tabbar::-webkit-scrollbar{display:none}
+.tab{flex:none;font:500 15px var(--sans);color:var(--sub);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 14px;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.panel[hidden]{display:none}
+.card{border:1px solid var(--line);border-radius:16px;padding:28px;margin:0 0 16px;box-shadow:0 1px 2px rgba(0,0,0,.35);background:var(--bg)}
+.card h3{font:700 19px/1.4 var(--sans);margin:0 0 6px}
+.card > p{color:var(--sub);margin:0 0 18px;max-width:820px}
+.dg{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;overflow-x:auto}
+.dg svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.dg foreignObject p{margin:0}
+.afig{margin:0;background:#020617;border:1px solid var(--line);border-radius:12px;padding:12px}
+.afig-scroll{overflow-x:auto}
+.afig img{display:block;margin:0 auto;width:100%;height:auto;max-width:var(--w);min-width:min(var(--w),880px)}
+@media (min-width:881px){.afig img{min-width:0}}
+.afig::after{content:"그림은 좌우로 밀어서 봅니다";display:none;margin-top:8px;font-size:13px;color:var(--sub)}
+@media (max-width:880px){.afig::after{display:block}}
+.fold{margin:-6px 0 14px}.fold summary{cursor:pointer;color:var(--sub);font-size:14px;list-style:none}.fold summary::-webkit-details-marker{display:none}.fold summary::before{content:"+ ";color:var(--accent)}.fold[open] summary::before{content:"− "}.fold.tbl{margin:8px 0 16px}.fold.tbl summary{font-size:15px;color:var(--ink)}.fold.tbl>table{margin-top:10px}
+.fold:not([open])>:not(summary){display:none}.fold p{margin:8px 0 0;color:var(--sub);font-size:15px}
+.steps-m{display:none}
+.dg-m,.dg-hint{display:none}
+/* 시스템 구성 구조도(손으로 짠 HTML): 네 묶음 가로, 사람 단계는 끼는 엔진 단계와 같은 줄 */
+
+.arch-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.arch-side .dga{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
+.dga svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.dga-m{display:none}
+@media (max-width:720px){.dga-d{display:none}.dga-m{display:block;margin:0 -21px;padding:0;border:0;border-radius:0}}
+.legend{flex-direction:column;gap:10px;margin:0 0 16px}
+.arch-side h4{font:700 15px var(--sans);margin:0 0 10px}
+.arch-side ol{margin:0 0 16px;padding-left:1.2em;font-size:15px}
+.arch-side ol li{margin:0 0 8px}
+.arch-side .note{margin:0}
+@media (max-width:1100px){.arch-grid{grid-template-columns:1fr}.arch-side .legend{flex-direction:row}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink)}
+.legend li{display:flex;align-items:center;gap:8px}
+.sw{width:22px;height:14px;border-radius:4px;border:1px solid var(--grey);background:var(--face);flex:none}
+.sw.ai{border:1.5px dashed #8E8E93}.sw.hu{background:var(--accent-soft);border-color:#2f4a85}.sw.hot{background:var(--face);border:2px solid var(--accent)}
+.sw.ln{border:0;border-top:2px dashed #8E8E93;height:0;border-radius:0}
+.note{background:var(--accent-soft);border-radius:0 12px 12px 0;border-left:3px solid var(--accent);padding:14px 18px;margin:16px 0 0;font-size:15px;line-height:1.6}
+.note b{color:var(--accent-ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.mini b{display:block;margin:0 0 4px}
+.mini p{margin:0;font-size:15px;color:var(--sub)}
+
+.rules-l{margin:16px 0 0;padding-left:1.1em;font-size:15px}.rules-l li{margin:0 0 6px}
+.mini ul{margin:6px 0 0;padding-left:1.1em;font-size:15px;color:var(--sub)}.mini li{margin:0 0 6px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:600;color:var(--sub);background:var(--face);padding:10px 12px;white-space:nowrap}
+th:first-child{border-radius:8px 0 0 8px}th:last-child{border-radius:0 8px 8px 0}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600}
+.tscroll{overflow-x:auto}
+.tscroll.wide table{min-width:760px}
+
+/* 운영 화면 캡처 */
+.shot{margin:14px 0 0}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.shot figcaption{font-size:13px;color:var(--sub);margin-top:8px}
+
+/* 채널별 막대 */
+.bars{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px 14px;align-items:center;font-size:15px}
+.bars .lab{color:var(--ink)}
+.bars .track{position:relative;height:18px;background:var(--face);border-radius:5px;overflow:hidden}
+.bars .track i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:5px}
+.bars .val{font-variant-numeric:tabular-nums;color:var(--sub);text-align:right}
+
+.role{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role .card{margin:0}
+.role ul{margin:0;padding-left:1.1em}
+.role li{margin:0 0 8px}
+.learn{list-style:none;margin:0;padding:0;counter-reset:n}
+.learn li{counter-increment:n;position:relative;padding:16px 0 16px 44px;border-top:1px solid var(--line)}
+.learn li:last-child{border-bottom:1px solid var(--line)}
+.learn li:only-child{padding-left:0}.learn li:only-child::before{display:none}
+.learn li::before{content:counter(n);position:absolute;left:0;top:15px;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:600 14px/28px var(--sans);text-align:center}
+.learn b{display:block}
+.stage-h{font:700 15px var(--sans);margin:24px 0 10px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.stage-h span{font-weight:400;font-size:14px;color:var(--sub)}
+table.stage td:nth-child(2){white-space:nowrap}
+td small{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+.sec-lead{margin:0 0 16px;color:var(--sub)}
+.built{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.built li{border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:15px;color:var(--sub);line-height:1.6}
+.built b{display:block;color:var(--ink);font-size:16px;margin:0 0 4px}
+@media (max-width:860px){.built{grid-template-columns:1fr}table.stage td:nth-child(2){white-space:normal}}
+footer{margin:72px 0 48px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--sub);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .stats,.stats.two{grid-template-columns:1fr}
+  .ba,.grid2,.role{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .dg-d{display:none}
+  .dg-m{display:block;margin:0 -21px;padding:10px 0;border:0;border-radius:0}
+  .dg-hint{display:block;margin:6px 0 0;font-size:13px;color:var(--sub)}
+  .tabbar{flex-wrap:wrap;overflow:visible;gap:0 2px}
+  .tab{padding:10px 10px;font-size:14px}
+  .steps-m{display:block;list-style:none;margin:0;padding:0;counter-reset:st}
+  .steps-m li{counter-increment:st;position:relative;padding:10px 0 10px 40px;font-size:15px;line-height:1.5;border-bottom:1px solid var(--line)}
+  .steps-m li::before{content:counter(st);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--face);color:var(--sub);font:600 13px/26px var(--sans);text-align:center}
+  .steps-m .who{display:inline-block;font:600 13px/1 var(--sans);color:var(--sub);border:1px solid var(--grey);border-radius:999px;padding:4px 8px;margin-right:8px;vertical-align:1px}
+  .steps-m li.ai .who{border-style:dashed}
+  .steps-m li.human{border:1.5px solid var(--accent);border-radius:12px;background:var(--accent-soft);padding:14px 14px 14px 48px;margin:8px 0;font-weight:600}
+  .steps-m li.human::before{left:12px;top:14px;background:var(--face);color:var(--accent)}
+  .steps-m li.human .who{color:var(--accent);border-color:var(--accent);background:var(--face)}
+  .stats{gap:10px;margin-top:24px}
+  .stat{padding:16px 18px}
+  .stat .v{font-size:38px}
+  .stat .v small{font-size:16px}
+  .stat .k{margin:6px 0 2px}
+  .stat .n{font-size:14px}
+  .card{padding:20px}
+  section{margin-top:48px}
+  .bars{grid-template-columns:5.6em minmax(0,1fr) 4.6em;font-size:14px}
+}
+/* 390 첫 화면: 소개 · 칩 · 통계를 줄여 도면이 첫 화면 가까이 오게 한다(내용은 그대로, 배치만). */
+@media (max-width:720px){
+  .top{padding:10px 0}
+  header.hero{padding:6px 0 0}
+  .eyebrow{margin:0 0 4px;font-size:13px}
+  h1{font-size:26px;margin:0 0 6px}
+  .lede{font-size:15px;line-height:1.5;margin:0 0 10px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:0 0 8px}
+  .chips::-webkit-scrollbar{display:none}
+  .chips li{flex:none;font-size:13px;padding:3px 10px}
+  .hero-foot{gap:8px 16px}
+  .cta{min-height:40px;padding:0 18px}
+  .stats{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;gap:8px;margin:12px 0 4px}
+  .stats::-webkit-scrollbar{display:none}
+  .stat{flex:0 0 72%;scroll-snap-align:start;padding:12px 14px}
+  .stat .v{font-size:28px}
+  .stat .v small{font-size:14px}
+  .stat .k{font-size:14px;margin:4px 0 2px}
+  .stat .n{font-size:13px;line-height:1.45}
+  .measured{font-size:13px}
+  section{margin-top:28px}
+  h2{font-size:22px;margin:0 0 8px}
+  .tabbar{margin:0 0 12px}
+  .tab{padding:8px 8px;font-size:13px}
+  .card{padding:16px}
+  .card h3{margin-top:0}
+}
+/* 대표작 도식(care-figs.mjs): 1100px 이상은 가로판을 상자 폭에 맞추고, 그보다 좁으면 세로판을 360px 까지만 키운다. 가장 작은 글자가 12px 이상으로 그려진다. */
+.cfig{margin:0 0 14px;background:#020617;border:1px solid var(--line);border-radius:12px;padding:8px}
+.cfig img{display:block;width:100%;height:auto;margin:0 auto}
+@media (max-width:1099px){.cfig img{max-width:360px}}
+
+/* 3칸 이상 표: 600px 이하에서 행 하나가 카드 하나, 칸마다 「머리: 값」 */
+@media (max-width:600px){
+  .tscroll.wide table.stack{min-width:0}
+  table.stack,table.stack tbody{display:block;width:100%}
+  table.stack thead{display:none}
+  table.stack tr{display:block;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 14px;margin:0 0 10px}
+  table.stack td{display:block;border:0;border-bottom:1px solid var(--line);padding:9px 0;white-space:normal}
+  table.stack td:last-child{border-bottom:0}
+  table.stack td::before{content:attr(data-label) ": ";font-weight:600;color:var(--sub)}
+  table.stack td:first-child{color:var(--accent);font-weight:700}
+  table.stack td:first-child::before{color:var(--sub);font-weight:600}
+  table.stack td small{margin-top:2px}
+}
+</style>
+<style>
+.closing{margin:0 0 10px;max-width:820px}
+.core-fig{margin:0 0 10px;background:#020617;border:1px solid var(--line);border-radius:12px;padding:8px}
+.core-fig img{display:block;width:100%;height:auto;margin:0 auto}
+@media (max-width:880px){.core-fig img{max-width:360px}}
+.flow{margin:0 0 28px}
+.flow img{display:block;width:100%;height:auto;max-width:1082px;margin:0 auto}
+@media (max-width:1099px){.flow img{max-width:420px}}
+.steps{list-style:none;counter-reset:n;margin:0;padding:0;max-width:820px}
+.steps li{counter-increment:n;position:relative;padding:0 0 18px 40px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(n);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#0c0d10;font:700 14px/24px var(--sans);text-align:center}
+#s-result+.stats{margin-top:0}
+.nb{white-space:nowrap}
+.measured{margin-top:14px;max-width:820px}
+.shot{margin:36px 0 0}
+/* 좁은 화면: 숫자 셋을 옆으로 밀지 않고 한 줄에 하나씩 보인다 */
+@media (max-width:720px){
+  .stats{display:block;overflow:visible;margin:14px 0 0;border-bottom:1px solid var(--line)}
+  .stat{display:grid;grid-template-columns:128px 1fr;column-gap:12px;align-items:center;padding:10px 0;border:0;border-top:1px solid var(--line);border-radius:0}
+  .stat .v{grid-row:span 2;font-size:26px;white-space:nowrap}
+  .stat .k{margin:0;grid-column:2;grid-row:span 2}
+  .stat .k:not(:last-child){grid-row:auto}
+  .stat .n{grid-column:2}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="위치"><a href="index.html">← 포트폴리오</a><span>대표작 2</span></nav>
+
+<header class="hero">
+<p class="eyebrow">크롤링 · 수집 운영</p>
+<h1>크롤링과 공용 수집 엔진</h1>
+<p class="lede">수집이 틀리거나 멈춘 원인을 찾아 고치고, 공용 엔진의 규칙으로 옮겼습니다.</p>
+<ul class="chips" aria-label="쓴 기술">
+<li>Python</li><li>SQLite</li><li>Next.js</li><li>YouTube Data API</li><li>검색광고 API</li>
+</ul>
+<div class="hero-foot">
+<p class="period">2026.12 설계 · 일부 수집기 이관</p>
+<a class="cta" href="https://social.wanted.co.kr/community/profile/BY3FERhTHGhuUtcimdLW9B">원티드로 연락</a>
+</div>
+</header>
+
+
+
+<section aria-labelledby="s-problem">
+<h2 id="s-problem">문제</h2>
+<p class="closing">수집기 61개가 저장소 14곳에 흩어져 있었고, API 사용량도 따로 셌습니다. 결과가 비거나 틀려도 원인이 드러나지 않았습니다. 겪은 실패를 모아 공용 엔진의 규칙으로 옮겼습니다.</p>
+</section>
+
+<section aria-labelledby="s-algo">
+<h2 id="s-algo">알고리즘</h2>
+<figure class="flow"><picture><source media="(max-width:1099px)" srcset="assets/archify/%EA%B3%B5%EC%9A%A9%EC%88%98%EC%A7%91%EC%97%94%EC%A7%84-%ED%94%8C%EB%A1%9C%EC%9A%B0-%EB%AA%A8%EB%B0%94%EC%9D%BC.svg" width="344" height="1184"><img src="assets/archify/%EA%B3%B5%EC%9A%A9%EC%88%98%EC%A7%91%EC%97%94%EC%A7%84-%ED%94%8C%EB%A1%9C%EC%9A%B0.svg" alt="플로우 차트. 수집 요청 하나의 처리 흐름. 단계마다 하는 일은 아래 번호 목록에 있습니다." width="1082" height="664" decoding="async"></picture></figure>
+<ol class="steps">
+<li>목표 수를 적은 요청을 SQLite 표에 넣고, 30분짜리 lease(한 기기만 잡는 잠금)로 하나씩 처리합니다. WAL 모드라 쓰는 동안에도 읽을 수 있습니다. 하루 수천 건 규모라 대기열 서버를 따로 두지 않았습니다.</li>
+<li>호출하기 전에 하루와 회차 예산을 장부에서 봅니다. 넘으면 실패로 세지 않고 요청을 열어 둡니다. 다른 기기의 검색 486회가 하루 몫을 다 써서 수집이 멈춘 뒤, 사용량을 장부 하나로 세게 고쳐 설계했습니다.</li>
+<li>원천마다 어댑터(같은 꼴로 감싼 수집 코드)를 둡니다. 같은 코드가 윈도우에서는 되고 맥에서는 6번 모두 막힌 일이 있었습니다. 조건을 하나씩 바꿔 시험해, 실행 OS 와 회선 출구 OS 를 맞추는 것으로 고쳤습니다.</li>
+<li>HTTP 429 · 5xx · 끊김만 다시 시도하고, 입력이 틀린 오류는 바로 닫습니다. 대기 시간은 full jitter(0부터 상한 사이의 무작위)로 정합니다. 고정 대기를 쓰면 여러 작업이 같은 시각에 다시 몰리기 때문입니다.</li>
+<li>key 로 upsert(있으면 갱신, 없으면 추가)해 중복을 없앱니다. 0건이면 이미 아는 표본을 다시 읽어, 원천이 빈 것인지 수집기가 고장 난 것인지 가릅니다. 접속 제한을 삭제로 읽어 살아 있는 글 13건을 잘못 센 적이 있어, 「없음」과 「못 읽음」을 나누게 고쳤습니다.</li>
+<li>목표 수에 닿거나 다음 쪽이 없으면 멈춥니다. 전에는 수집기 61개 중 37개가 계속 도는 꼴이었습니다. 3회차 연속 실패한 요청은 blocked 로 닫아 같은 실패를 되풀이하지 않습니다.</li>
+<li>결과는 JSONL 파일과 manifest(건수와 형식을 적은 목록)로 넘깁니다. 받는 서비스가 엔진의 DB 를 몰라도 읽을 수 있습니다.</li>
+</ol>
+</section>
+
+<section aria-labelledby="s-result">
+<h2 id="s-result">결과</h2>
+<div class="stats">
+<div class="stat lead"><div class="v">60<small>/60</small></div><p class="k">옮긴 뒤 옛 코드와 출력이 같은 채널</p></div>
+<div class="stat"><div class="v">233<small>/233</small></div><p class="k">옮긴 뒤 옛 코드와 출력이 같은 영상</p></div>
+<div class="stat"><div class="v">346<small>회</small></div><p class="k">두 기기에서 실행, 실패 0</p></div>
+</div>
+<p class="measured">출력 대조는 <span class="nb">2026-12-08</span> 에 옛 코드와 같은 입력으로 했습니다. 실행 수는 <span class="nb">2026-12-11</span> 기준이고, 한 번 읽기를 1회로 셌습니다.</p>
+</section>
+
+<footer><span>다른 대표작: <a href="index.html">포트폴리오 목록</a></span><span><a href="https://social.wanted.co.kr/community/profile/BY3FERhTHGhuUtcimdLW9B">원티드로 연락</a></span></footer>
+</div>
+</body>
+</html>

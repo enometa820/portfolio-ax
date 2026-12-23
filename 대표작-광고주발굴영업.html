@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>광고주 발굴 · 영업 CRM · 대표작 1</title>
-<meta name="description" content="검색광고를 하는 업체를 찾아 광고비를 추정하고, 공개된 메일을 판정해 사람이 승인한 곳에만 보내는 영업 시스템의 설계서입니다.">
+<title>광고주 발굴 · 영업 CRM · 대표작 3</title>
+<meta name="description" content="업체를 손으로 찾던 일을 광고비 추정과 메일 판정까지 자동화한 사례입니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<!-- 직접 구현: 정적 공개 포트폴리오 쪽이라 런타임 의존성 없이 file:// · 정적 호스팅에서 열려야 한다. 탭은 ARIA tablist 패턴, 도면은 Mermaid 를 빌드 때 SVG 로 렌더해 인라인. -->
+<link rel="icon" href="data:,">
 <style>
 /* 토큰: archify explainer 다크 테마(2026-12-17 오너 지시). 강조 한 색 + 회색, 다크 고정. */
 :root{color-scheme:dark;--bg:#0c0d10;--face:#15171c;--line:#262a31;--ink:#f1f3f6;--sub:#a3aab6;--accent:#7aa2ff;--accent-soft:#18223a;--accent-ink:#a3bfff;--grey:#343943;
@@ -33,6 +33,7 @@ h1{font:700 clamp(30px,4vw,44px)/1.2 var(--sans);letter-spacing:-.02em;margin:0 
 .cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 .stats{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;margin:36px 0 8px}
+.stats.two{grid-template-columns:1.25fr 1fr}
 .stat{border:1px solid var(--line);border-radius:16px;padding:24px 26px;background:var(--bg)}
 .stat .v{font:700 clamp(40px,4.6vw,56px)/1.05 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .stat .v small{font-size:20px;font-weight:600;color:var(--sub);letter-spacing:0;margin-left:4px}
@@ -53,7 +54,6 @@ h2{font:700 26px/1.3 var(--sans);letter-spacing:-.015em;margin:0 0 16px}
 
 .tabbar{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;margin:0 0 20px}
 .tabbar::-webkit-scrollbar{display:none}
-.tabbar:has(.tab:nth-child(10)){flex-wrap:wrap;overflow:visible}
 .tab{flex:none;font:500 15px var(--sans);color:var(--sub);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 14px;cursor:pointer;white-space:nowrap}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
@@ -76,26 +76,13 @@ h2{font:700 26px/1.3 var(--sans);letter-spacing:-.015em;margin:0 0 16px}
 .steps-m{display:none}
 .dg-m,.dg-hint{display:none}
 /* 시스템 구성 구조도(손으로 짠 HTML): 네 묶음 가로, 사람 단계는 끼는 엔진 단계와 같은 줄 */
-.ax{display:grid;grid-template-columns:minmax(0,.9fr) 28px minmax(0,1.25fr) minmax(0,1.25fr) 28px minmax(0,1fr);align-items:center;gap:0;padding:24px}
-.ax-col{background:var(--face);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;align-self:stretch;justify-content:center}
-.ax-h{font:600 14px var(--sans);color:var(--ink);margin:0 0 2px}
-.ax-n{background:var(--face);border:1px solid var(--grey);border-radius:8px;padding:9px 12px;font:500 15px/1.35 var(--sans);color:var(--ink)}
-.ax-n small,.ax-p small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
-.ax-n.ai{border:1.5px dashed #8E8E93}
-.ax-n.hot{border:2.5px solid var(--accent);padding:12px 14px;font-weight:700}
-.ax-core{display:grid;grid-template-rows:auto repeat(7,auto);gap:8px}
-.ax-hu{display:grid;grid-template-rows:auto repeat(7,auto);gap:8px;background:transparent;padding:14px 0 14px 0}
-.ax-hu .ax-h{padding-left:46px}
-.ax-hu .r3{grid-row:4}.ax-hu .r5{grid-row:6}.ax-hu .r7{grid-row:8}
-.ax-h3{display:flex;align-items:center}
-.ax-l{flex:none;width:46px;position:relative;font:500 14px var(--sans);color:var(--sub);text-align:center;padding-bottom:14px}
-.ax-l::after{content:"";position:absolute;left:4px;right:4px;bottom:6px;border-top:1.5px dashed #8E8E93}
-.ax-p{flex:1;background:var(--accent-soft);border:1px solid #2f4a85;border-radius:10px;padding:12px 14px;font:700 15px/1.35 var(--sans);color:var(--ink)}
-.ax-arr{text-align:center;font:400 20px var(--sans);color:var(--sub)}
-@media (max-width:1100px){.ax{padding:16px}.ax-n,.ax-p{font-size:14px}}
 
 .arch-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
-.arch-side .legend{flex-direction:column;gap:10px;margin:0 0 16px}
+.arch-side .dga{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
+.dga svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.dga-m{display:none}
+@media (max-width:720px){.dga-d{display:none}.dga-m{display:block;margin:0 -21px;padding:0;border:0;border-radius:0}}
+.legend{flex-direction:column;gap:10px;margin:0 0 16px}
 .arch-side h4{font:700 15px var(--sans);margin:0 0 10px}
 .arch-side ol{margin:0 0 16px;padding-left:1.2em;font-size:15px}
 .arch-side ol li{margin:0 0 8px}
@@ -113,6 +100,8 @@ h2{font:700 26px/1.3 var(--sans);letter-spacing:-.015em;margin:0 0 16px}
 .mini b{display:block;margin:0 0 4px}
 .mini p{margin:0;font-size:15px;color:var(--sub)}
 
+.rules-l{margin:16px 0 0;padding-left:1.1em;font-size:15px}.rules-l li{margin:0 0 6px}
+.mini ul{margin:6px 0 0;padding-left:1.1em;font-size:15px;color:var(--sub)}.mini li{margin:0 0 6px}
 table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums}
 th{text-align:left;font-weight:600;color:var(--sub);background:var(--face);padding:10px 12px;white-space:nowrap}
 th:first-child{border-radius:8px 0 0 8px}th:last-child{border-radius:0 8px 8px 0}
@@ -121,33 +110,10 @@ td:first-child{font-weight:600}
 .tscroll{overflow-x:auto}
 .tscroll.wide table{min-width:760px}
 
-/* 운영 화면 목업(가상 데이터) */
-.mock{border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.mock-bar{display:flex;align-items:center;gap:6px;background:var(--face);padding:10px 14px;border-bottom:1px solid var(--line)}
-.mock-bar i{width:10px;height:10px;border-radius:50%;background:var(--grey)}
-.mock-bar span{margin-left:10px;font:400 13px var(--mono);color:var(--sub)}
-.mock-nav{display:flex;gap:2px;padding:0 16px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-.mock-nav span{flex:none;font-size:14px;color:var(--sub);padding:10px 10px}
-.mock-nav span.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)}
-.mock-body{padding:22px}
-.mock-stage{font-size:17px;font-weight:600;margin:0 0 4px}
-.mock-stage em{font-style:normal;color:var(--sub);font-weight:400;font-size:15px;display:block}
-.mock-kpi{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:12px;margin:18px 0}
-.mk{background:var(--face);border-radius:10px;padding:14px 16px}
-.mk .l{font-size:13px;color:var(--sub)}
-.mk .x{font:700 26px/1.2 var(--sans);font-variant-numeric:tabular-nums}
-.mk .meter{height:6px;background:var(--face);border-radius:3px;margin-top:8px;overflow:hidden}
-.mk .meter i{display:block;height:100%;background:var(--accent);border-radius:3px}
-.mock-chart{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.mock-chart .t{font-size:13px;color:var(--sub);margin:0 0 6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.mock-chart svg{display:block;width:100%;height:auto}
-.mock-list{margin:14px 0 0;padding:0;list-style:none;font-size:14px}
-.mock-list li{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line)}
-.mock-list li span:last-child{color:var(--sub);white-space:nowrap}
+/* 운영 화면 캡처 */
 .shot{margin:14px 0 0}
 .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
 .shot figcaption{font-size:13px;color:var(--sub);margin-top:8px}
-.tagv{font:500 13px var(--sans);color:var(--sub);background:var(--face);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px}
 
 /* 채널별 막대 */
 .bars{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px 14px;align-items:center;font-size:15px}
@@ -178,9 +144,8 @@ td small{display:block;font-weight:400;font-size:13px;color:var(--sub)}
 footer{margin:72px 0 48px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--sub);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media (max-width:860px){
-  .stats{grid-template-columns:1fr}
+  .stats,.stats.two{grid-template-columns:1fr}
   .ba,.grid2,.role{grid-template-columns:1fr}
-  .mock-kpi{grid-template-columns:1fr 1fr}
 }
 @media (max-width:720px){
   .dg-d{display:none}
@@ -205,13 +170,7 @@ footer{margin:72px 0 48px;padding-top:20px;border-top:1px solid var(--line);font
   .card{padding:20px}
   section{margin-top:48px}
   .bars{grid-template-columns:5.6em minmax(0,1fr) 4.6em;font-size:14px}
-  .mock-body{padding:16px}
 }
-/* 아키텍트 도면(studio/2-디자인/도면/kN) 인라인: 데스크톱 overview, 모바일 overview-m(또는 flow-m). 모바일은 카드 안쪽 여백을 비켜 글자 12px 이상을 지킨다. */
-.dga{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
-.dga svg{display:block;margin:0 auto;max-width:100%;height:auto}
-.dga-m{display:none}
-@media (max-width:720px){.dga-d{display:none}.dga-m{display:block;margin:0 -21px;padding:0;border:0;border-radius:0}}
 /* 390 첫 화면: 소개 · 칩 · 통계를 줄여 도면이 첫 화면 가까이 오게 한다(내용은 그대로, 배치만). */
 @media (max-width:720px){
   .top{padding:10px 0}
@@ -239,6 +198,10 @@ footer{margin:72px 0 48px;padding-top:20px;border-top:1px solid var(--line);font
   .card{padding:16px}
   .card h3{margin-top:0}
 }
+/* 대표작 도식(care-figs.mjs): 1100px 이상은 가로판을 상자 폭에 맞추고, 그보다 좁으면 세로판을 360px 까지만 키운다. 가장 작은 글자가 12px 이상으로 그려진다. */
+.cfig{margin:0 0 14px;background:#020617;border:1px solid var(--line);border-radius:12px;padding:8px}
+.cfig img{display:block;width:100%;height:auto;margin:0 auto}
+@media (max-width:1099px){.cfig img{max-width:360px}}
 
 /* 3칸 이상 표: 600px 이하에서 행 하나가 카드 하나, 칸마다 「머리: 값」 */
 @media (max-width:600px){
@@ -254,700 +217,83 @@ footer{margin:72px 0 48px;padding-top:20px;border-top:1px solid var(--line);font
   table.stack td small{margin-top:2px}
 }
 </style>
+<style>
+.closing{margin:0 0 10px;max-width:820px}
+.core-fig{margin:0 0 10px;background:#020617;border:1px solid var(--line);border-radius:12px;padding:8px}
+.core-fig img{display:block;width:100%;height:auto;margin:0 auto}
+@media (max-width:880px){.core-fig img{max-width:360px}}
+.flow{margin:0 0 28px}
+.flow img{display:block;width:100%;height:auto;max-width:1082px;margin:0 auto}
+@media (max-width:1099px){.flow img{max-width:420px}}
+.steps{list-style:none;counter-reset:n;margin:0;padding:0;max-width:820px}
+.steps li{counter-increment:n;position:relative;padding:0 0 18px 40px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(n);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#0c0d10;font:700 14px/24px var(--sans);text-align:center}
+#s-result+.stats{margin-top:0}
+.nb{white-space:nowrap}
+.measured{margin-top:14px;max-width:820px}
+.shot{margin:36px 0 0}
+/* 좁은 화면: 숫자 셋을 옆으로 밀지 않고 한 줄에 하나씩 보인다 */
+@media (max-width:720px){
+  .stats{display:block;overflow:visible;margin:14px 0 0;border-bottom:1px solid var(--line)}
+  .stat{display:grid;grid-template-columns:128px 1fr;column-gap:12px;align-items:center;padding:10px 0;border:0;border-top:1px solid var(--line);border-radius:0}
+  .stat .v{grid-row:span 2;font-size:26px;white-space:nowrap}
+  .stat .k{margin:0;grid-column:2;grid-row:span 2}
+  .stat .k:not(:last-child){grid-row:auto}
+  .stat .n{grid-column:2}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
-<nav class="top" aria-label="위치"><a href="index.html">← 포트폴리오</a><span>대표작 1</span></nav>
+<nav class="top" aria-label="위치"><a href="index.html">← 포트폴리오</a><span>대표작 3</span></nav>
 
 <header class="hero">
-<p class="eyebrow">영업 리드 발굴 · 데이터 수집 · 판정 자동화</p>
+<p class="eyebrow">영업 리드 발굴 · 판정 자동화</p>
 <h1>광고주 발굴 · 영업 CRM</h1>
-<p class="lede">업체를 손으로 찾던 일을 광고비 추정과 메일 판정까지 잇는 시스템으로 바꿨습니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>확실하지 않으면 보내지 않고, 사람이 승인한 곳에만 보내도록 정했습니다. 멈춘 수집의 원인을 찾아 되살렸고, 두 배 가까이 컸던 광고비 추정을 검산으로 고쳤습니다.</p></details>
+<p class="lede">업체를 손으로 찾던 일을 광고비 추정과 메일 판정까지 자동화했습니다.</p>
 <ul class="chips" aria-label="쓴 기술">
 <li>Python</li><li>SQLite</li><li>Next.js</li><li>검색광고 API</li><li>Claude</li>
 </ul>
 <div class="hero-foot">
-<p class="period">2026.10 ~ 12 운영 · 지금은 멈추고 인계 단계</p>
+<p class="period">2026.10 ~ 12 운영 · 운영 문서와 함께 인계 중</p>
 <a class="cta" href="https://social.wanted.co.kr/community/profile/BY3FERhTHGhuUtcimdLW9B">원티드로 연락</a>
 </div>
 </header>
 
-<div class="stats">
-<div class="stat lead"><div class="v">197<small>/200곳</small></div><p class="k">캡차 실패를 고친 뒤 한 회차에서 메일을 찾은 곳</p><details class="fold"><summary>측정 조건 · 기준</summary><p class="n">2026-12-10 첫 회차. 고치기 전에는 최근 8회 중 6회가 0통</p></details></div>
-<div class="stat"><div class="v">14.2<small>%</small></div><p class="k">추정 클릭 합 ÷ 월 검색량, 고치기 전 60.8%</p><details class="fold"><summary>측정 조건 · 기준</summary><p class="n">전문직 키워드 하나의 광고주 83곳. 너무 컸던 추정을 검산으로 고침</p></details></div>
-<div class="stat"><div class="v">0<small>건</small></div><p class="k">정답표에서 잘못 통과</p><details class="fold"><summary>측정 조건 · 기준</summary><p class="n">정답표 270건 기준. 확실하지 않은 98건은 보류하고 보내지 않음</p></details></div>
-</div>
-<details class="fold"><summary>측정 조건 · 기준</summary><p class="measured">값마다 잰 날이 다릅니다. 광고비 검산은 2026-12-04, 정답표는 2026-12-09, 메일 회차는 2026-12-10 값입니다</p></details>
 
-<section aria-labelledby="s-summary">
-<h2 id="s-summary">아키텍트용 한 장 요약</h2>
-<details class="fold"><summary>이 절 안내</summary><p class="sec-lead">설계서 탭을 열기 전에 보는 한 장입니다. 품질 속성의 우선순위, 핵심 결정 셋, 배포 그림, 분모가 붙은 결과, 운영 중 설계가 바뀐 장면을 적었습니다. 숫자는 원천 저장소의 조사 문서와 작업 기록에 남은 값입니다.</p></details>
-<h4 class="stage-h">품질 속성 우선순위<span>품질 모델(ISO/IEC 25010)의 이름으로 적었습니다</span></h4>
-<figure class="afig" data-archify="광고주발굴영업-품질우선순위"><div class="afig-scroll"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%ED%92%88%EC%A7%88%EC%9A%B0%EC%84%A0%EC%88%9C%EC%9C%84.svg" alt="품질 속성 우선순위 그림: 기능 정확성, 신뢰성, 책임 추적성, 사용 편의성, 자원 효율 순서이고 번호가 작을수록 먼저 지킵니다" width="1084" height="176" style="--w:1084px" loading="lazy" decoding="async"></div></figure>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>순위</th><th>품질 속성</th><th>시나리오(자극 → 응답)</th><th>결과 값 · 분모</th><th>설계 수단</th></tr></thead>
-<tbody>
-<tr><td data-label="순위">1</td><td data-label="품질 속성">기능 정확성(엉뚱한 곳에 안 보냄)</td><td data-label="시나리오(자극 → 응답)">주소의 주인이 불분명함 → 판단을 보류하고 보내지 않음</td><td data-label="결과 값 · 분모">정답표 270건 중 잘못 통과 0, 판단 보류 98</td><td data-label="설계 수단">규칙 → AI → 보류의 순서, 기본값 「보내지 않음」</td></tr>
-<tr><td data-label="순위">2</td><td data-label="품질 속성">신뢰성(실패를 결과로 착각하지 않음)</td><td data-label="시나리오(자극 → 응답)">메일을 못 읽음 → 「메일 없음」이 아니라 「못 읽음」으로 남기고 다시 읽음</td><td data-label="결과 값 · 분모">잘못 적힌 197곳 정정, 정정 뒤 회차 96/100 · 197/200</td><td data-label="설계 수단">상태 6칸, 실패 이유 기록, 다시 읽을 차례</td></tr>
-<tr><td data-label="순위">3</td><td data-label="품질 속성">책임 추적성</td><td data-label="시나리오(자극 → 응답)">왜 뺐는지, 누가 보냈는지 나중에 확인</td><td data-label="결과 값 · 분모">제외와 승인은 고치거나 지울 수 없는 줄로 남음</td><td data-label="설계 수단">덧붙이기 장부(append-only log), DB 트리거</td></tr>
-<tr><td data-label="순위">4</td><td data-label="품질 속성">사용 편의성</td><td data-label="시나리오(자극 → 응답)">실무자가 한 곳에 메일을 보냄</td><td data-label="결과 값 · 분모">누르는 횟수 4번 → 1번(코드의 화면 순서로 센 값)</td><td data-label="설계 수단">확인 창 대신 1분 취소와 발송 직전 재검사</td></tr>
-<tr><td data-label="순위">5</td><td data-label="품질 속성">자원 효율</td><td data-label="시나리오(자극 → 응답)">판정할 곳이 늘어남</td><td data-label="결과 값 · 분모">AI 판정은 하루 업체 200곳 · 재료 200건까지</td><td data-label="설계 수단">규칙을 먼저 쓰고 AI 는 마지막, 같은 값은 7일 동안 다시 씀</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">핵심 결정 셋<span>번호는 설계 결정 기록(19절)과 같습니다</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>번호</th><th>결정</th><th>이유</th><th>받아들인 비용</th></tr></thead>
-<tbody>
-<tr><td data-label="번호">ADR 1</td><td data-label="결정">「없음」과 「모름」을 나눠 저장</td><td data-label="이유">실패를 「없음」으로 적으면 다시 읽지 않고, 값을 지어 넣으면 순위가 틀어짐</td><td data-label="받아들인 비용">화면에 빈칸과 이유가 같이 보이고, 상태 칸이 늘어남</td></tr>
-<tr><td data-label="번호">ADR 2</td><td data-label="결정">확실하지 않으면 보내지 않음</td><td data-label="이유">한 곳을 놓치는 것보다 엉뚱한 곳에 보내는 손해가 큼</td><td data-label="받아들인 비용">정답표에서 보낼 수 있던 메일 24건 · 업체 20건을 놓침</td></tr>
-<tr><td data-label="번호">ADR 3</td><td data-label="결정">「발송」을 누르는 것이 곧 승인</td><td data-label="이유">한 곳씩 다시 묻는 화면은 누르는 횟수만 늘림</td><td data-label="받아들인 비용">사람이 보던 확인을 기계가 발송 직전에 모두 다시 해야 함</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">연락하면 안 되는 곳을 거르는 설계<span>다섯 곳에 흩어진 이유를 제외 장부 하나로. 규칙은 11절</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>묶음</th><th>제외 사유</th><th>거르는 방법</th></tr></thead>
-<tbody>
-<tr><td data-label="묶음">연락 거부</td><td data-label="제외 사유">수신거부, 회신이나 문의로 받은 거절, 밖에서 받은 제외 목록</td><td data-label="거르는 방법">주소 · 도메인 · 업체 이름 중 하나만 맞아도 뺌</td></tr>
-<tr><td data-label="묶음">메일이 닿지 않음</td><td data-label="제외 사유">반송, 메일 서버 없음, 관리자용 주소, 형식 오류</td><td data-label="거르는 방법">그 주소를 빼고 다시 쓰지 않음</td></tr>
-<tr><td data-label="묶음">영업 대상 아님</td><td data-label="제외 사유">광고 대행사, 입점 플랫폼, 폐업</td><td data-label="거르는 방법">업체째 뺌. 대기업 · 공공기관은 빼지 않고 표시만 함</td></tr>
-<tr><td data-label="묶음">판단이 안 섬</td><td data-label="제외 사유">주소의 주인이나 업체의 정체를 모름</td><td data-label="거르는 방법">기본값이 「보내지 않음」. 다시 볼 이유를 남김</td></tr>
-</tbody></table></div>
-<div class="card">
-<h4 class="stage-h">배포 그림<span>무엇이 어디서 도는지, 한 대가 꺼지면 16절</span></h4>
-<figure class="afig" data-archify="광고주발굴영업-배포뷰"><div class="afig-scroll"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%EB%B0%B0%ED%8F%AC%EB%B7%B0.svg" alt="배포 뷰 요약: 처리 서버 한 대 안에 예약 작업, 업무 DB, 스냅샷 작성이 있고, 보조 수집 PC 와 승인 기기가 서버로 파일을 보내며, 바깥에 파일 저장소, 영업 보드, 백업 저장소, 메일 서비스가 있음" width="890" height="642" style="--w:890px" loading="lazy" decoding="async"></div></figure>
-</div>
-<h4 class="stage-h">수집과 발송의 규모<span>모은 양과 보낸 양만 센 값</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>값</th><th>무엇을 센 값</th><th>잰 날 · 센 기준</th></tr></thead>
-<tbody>
-<tr><td data-label="값">광고 노출 866,927건</td><td data-label="무엇을 센 값">검색 결과의 광고 영역 세 곳에서 쌓은 노출</td><td data-label="잰 날 · 센 기준">2026-12-14. 같은 업체의 반복 노출이 섞인 값</td></tr>
-<tr><td data-label="값">광고주 39,620곳</td><td data-label="무엇을 센 값">도메인으로 묶은 업체. 블로그와 입점 스토어는 첫 경로까지 봄</td><td data-label="잰 날 · 센 기준">2026-12-14. 나중에 제외한 업체도 들어 있음</td></tr>
-<tr><td data-label="값">공개 메일을 찾은 곳 19,885곳</td><td data-label="무엇을 센 값">그때까지 모은 광고주 36,973곳</td><td data-label="잰 날 · 센 기준">2026-12-11. 53.8%. 일부는 판정에서 빠짐</td></tr>
-<tr><td data-label="값">제외 장부 2,168줄</td><td data-label="무엇을 센 값">제외와 해제를 덧붙인 줄</td><td data-label="잰 날 · 센 기준">2026-12-14. 제외와 해제를 줄로 셈</td></tr>
-<tr><td data-label="값">메일을 보낸 곳 2,206곳</td><td data-label="무엇을 센 값">첫 메일을 보낸 업체</td><td data-label="잰 날 · 센 기준">새 화면 전의 묶음 승인 발송(11-02 ~ 12-03). 2026-12-11 에 셈</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">분모가 붙은 결과<span>정의는 22절</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>값</th><th>분모</th><th>정의</th></tr></thead>
-<tbody>
-<tr><td data-label="값">메일 찾음 197곳</td><td data-label="분모">그 회차가 읽은 200곳</td><td data-label="정의">쇼핑몰 사업자 정보를 읽은 회차. 2026-12-10 첫 회차</td></tr>
-<tr><td data-label="값">추정 합 100 → 52 → 36</td><td data-label="분모">첫 추정값을 100 으로 둠</td><td data-label="정의">A 등급 업체의 월 추정 광고비 합. 2026-12-04 에 잼</td></tr>
-<tr><td data-label="값">잘못 통과 0건</td><td data-label="분모">정답표 270건(메일 149 · 업체 121)</td><td data-label="정의">보내면 안 되는 곳을 통과시킨 수</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">운영 중 설계가 바뀐 장면</h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>장면</th><th>운영 중 일어난 일</th><th>바뀐 설계</th><th>근거</th></tr></thead>
-<tbody>
-<tr><td data-label="장면">메일이 한 통도 안 나온 회차</td><td data-label="운영 중 일어난 일">최근 8회 중 6회가 0통. 실패를 캡차 탓으로만 보고 있었음</td><td data-label="바뀐 설계">실패를 이유별로 다시 세어 원인 둘을 찾고, 「못 읽음」과 「없음」을 나눔</td><td data-label="근거">ADR 1 · 5, 8절</td></tr>
-<tr><td data-label="장면">너무 큰 광고비 추정</td><td data-label="운영 중 일어난 일">키워드 하나의 추정 클릭 합이 월 검색량의 60.8% 로 나옴</td><td data-label="바뀐 설계">순위별 몫으로 나누고, 남은 과대 추정은 키워드마다 상한으로 묶음</td><td data-label="근거">ADR 4, 12절</td></tr>
-<tr><td data-label="장면">쓰지 않게 된 확인 화면</td><td data-label="운영 중 일어난 일">한 곳을 보내는 데 네 번 눌러야 했음</td><td data-label="바뀐 설계">확인 창을 없애고 1분 취소와 발송 직전 재검사로 옮김</td><td data-label="근거">ADR 3, 9절</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">이 쪽의 말과 업계 용어</h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>이 쪽의 말</th><th>업계 용어</th><th>쓰인 곳</th></tr></thead>
-<tbody>
-<tr><td data-label="이 쪽의 말">광고주 발굴</td><td data-label="업계 용어">lead generation</td><td data-label="쓰인 곳">1절</td></tr>
-<tr><td data-label="이 쪽의 말">판단 보류</td><td data-label="업계 용어">abstention, 선택적 분류(selective classification)</td><td data-label="쓰인 곳">11절, ADR 2</td></tr>
-<tr><td data-label="이 쪽의 말">정답표</td><td data-label="업계 용어">gold set</td><td data-label="쓰인 곳">11절, 22절</td></tr>
-<tr><td data-label="이 쪽의 말">잘못 통과 · 놓침</td><td data-label="업계 용어">false positive · false negative</td><td data-label="쓰인 곳">22절</td></tr>
-<tr><td data-label="이 쪽의 말">덧붙이기 장부</td><td data-label="업계 용어">append-only log</td><td data-label="쓰인 곳">제외 · 승인, 14절</td></tr>
-<tr><td data-label="이 쪽의 말">「보내는 중」 줄을 먼저 씀</td><td data-label="업계 용어">write-ahead record</td><td data-label="쓰인 곳">9절</td></tr>
-<tr><td data-label="이 쪽의 말">한 번만 쓰는 승인</td><td data-label="업계 용어">one-time token(nonce)</td><td data-label="쓰인 곳">10절</td></tr>
-<tr><td data-label="이 쪽의 말">막힘이 이어지면 그날 멈춤</td><td data-label="업계 용어">circuit breaker</td><td data-label="쓰인 곳">7절</td></tr>
-<tr><td data-label="이 쪽의 말">화면용 스냅샷</td><td data-label="업계 용어">read model</td><td data-label="쓰인 곳">4절, 16절</td></tr>
-<tr><td data-label="이 쪽의 말">수집에서 발송까지 한 줄기</td><td data-label="업계 용어">pipeline 패턴</td><td data-label="쓰인 곳">ADR 6</td></tr>
-</tbody></table></div>
-</section>
-
-<section aria-labelledby="s-design">
-<h2 id="s-design">설계서</h2>
-<div class="tabbar" role="tablist" aria-label="설계 보기">
-<button class="tab" role="tab" id="t0" aria-controls="p0" aria-selected="true">개요 · 기술 스택</button>
-<button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">시스템 아키텍처</button>
-<button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">수집 · 캡차 대응</button>
-<button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">발송 흐름</button>
-<button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">판정 · 추정 · 상태</button>
-<button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">데이터 모델</button>
-<button class="tab" role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1">운영 · 화면</button>
-<button class="tab" role="tab" id="t7" aria-controls="p7" aria-selected="false" tabindex="-1">배포 · 보안</button>
-<button class="tab" role="tab" id="t8" aria-controls="p8" aria-selected="false" tabindex="-1">오류 · 복구</button>
-<button class="tab" role="tab" id="t9" aria-controls="p9" aria-selected="false" tabindex="-1">설계 결정</button>
-<button class="tab" role="tab" id="t10" aria-controls="p10" aria-selected="false" tabindex="-1">AI 사용 · 흐름 그래프</button>
-</div>
-
-<div class="panel" role="tabpanel" id="p0" aria-labelledby="t0">
-<div class="card">
-<h3>1. 개요 · 문제 정의 · 목표와 비목표</h3>
-<p>검색광고를 하고 있는 업체를 찾아 영업 메일을 보내는 업무를 한 흐름으로 묶은 시스템입니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>검색 결과의 광고 노출을 모으고, 업체마다 월 광고비를 추정하고, 공개된 메일을 찾고, 보내도 되는 곳인지 판정합니다. 영업 실무자는 화면에서 리스트를 보고 「발송」을 누릅니다.</p></details>
-<h4 class="stage-h">문제 정의<span>무엇이 문제였고 설계가 어떻게 답했는지</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>문제</th><th>일어나는 일</th><th>설계 응답</th></tr></thead>
-<tbody>
-<tr><td data-label="문제">누구에게 먼저 연락할지 모름</td><td data-label="일어나는 일">광고하는 업체는 검색 결과에 보이지만, 얼마나 쓰는지는 한곳에 없음</td><td data-label="설계 응답">순위와 예상 비용으로 월 광고비를 추정하고 A/B/C 등급으로 나눔</td></tr>
-<tr><td data-label="문제">찾은 메일이 영업용이 아님</td><td data-label="일어나는 일">웹에서 찾은 주소에 개인정보 책임자, 홈페이지 제작사, 다른 회사 주소가 섞임</td><td data-label="설계 응답">주소 바로 옆의 글과 업체 정체를 따로 판정하고, 모르면 보내지 않음</td></tr>
-<tr><td data-label="문제">연락하면 안 되는 이유가 흩어짐</td><td data-label="일어나는 일">수신거부 · 반송 · 대행사 · 플랫폼 · 폐업이 다섯 곳에 나뉘어 있었음</td><td data-label="설계 응답">제외 장부 하나에 덧붙이고, 발송 직전에 다시 대조</td></tr>
-<tr><td data-label="문제">수집이 조용히 실패함</td><td data-label="일어나는 일">메일이 안 나온 회차가 「메일 없는 업체」로 쌓임</td><td data-label="설계 응답">「못 읽음」을 따로 세고, 성공이 0이면 실패로 끝냄</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">목표<span>확인 방법과 함께</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>번호</th><th>목표</th><th>확인 방법</th></tr></thead>
-<tbody>
-<tr><td data-label="번호">G1</td><td data-label="목표">보내면 안 되는 곳에 보내지 않음</td><td data-label="확인 방법">정답표에서 잘못 통과 0. 판정 기준을 바꾸면 다시 시험</td></tr>
-<tr><td data-label="번호">G2</td><td data-label="목표">못 읽은 곳을 「없음」으로 확정하지 않음</td><td data-label="확인 방법">메일 상태 6칸을 화면에 따로 셈</td></tr>
-<tr><td data-label="번호">G3</td><td data-label="목표">광고비를 못 잰 곳에 값을 지어 넣지 않음</td><td data-label="확인 방법">못 잰 이유를 별도 표에 남기고, 값이 0 인 줄이 없는지 셈</td></tr>
-<tr><td data-label="번호">G4</td><td data-label="목표">사람이 승인한 메일만 나감</td><td data-label="확인 방법">승인 기록이 없거나 승인 뒤 글이 바뀌면 발송기가 거절</td></tr>
-<tr><td data-label="번호">G5</td><td data-label="목표">한 곳을 한 번 눌러 보냄</td><td data-label="확인 방법">누르는 횟수를 세는 시험. 횟수가 늘면 실패</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">비목표<span>일부러 하지 않은 것</span></h4>
-<div class="tscroll wide"><table>
-<thead><tr><th>항목</th><th>하지 않은 이유</th></tr></thead>
-<tbody>
-<tr><td>광고 링크 누르기</td><td>광고주에게 비용이 생기므로 광고 링크는 요청하지 않음</td></tr>
-<tr><td>메일 주소 추정</td><td>페이지에 적힌 주소만 쓰고, 흔한 이름으로 만들어 보지 않음</td></tr>
-<tr><td>정확한 광고비 맞히기</td><td>광고비는 연락 순서를 정하는 용도로만 씀</td></tr>
-<tr><td>사람 없는 자동 발송</td><td>화면 발송은 실무자가 누른 것만, 묶음 발송은 승인 서명이 있는 것만 나감</td></tr>
-</tbody></table></div>
-</div>
-
-<div class="card">
-<h3>2. 기술 스택</h3>
-<p>일의 대부분이 예약 수집과 데이터 처리라 Python 으로 묶고, 화면만 Next.js 로 나눴습니다.</p>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 2. 기술 스택 · 9행 · 층 / 기술 / 고른 이유</summary><table class="stack">
-<thead><tr><th>층</th><th>기술</th><th>고른 이유</th></tr></thead>
-<tbody>
-<tr><td data-label="층">수집 · 판정 · 발송</td><td data-label="기술">Python 스크립트 묶음</td><td data-label="고른 이유">같은 DB 를 읽고 쓰는 단계들이라 한 언어로 시험과 함께 관리</td></tr>
-<tr><td data-label="층">저장</td><td data-label="기술">SQLite 한 파일</td><td data-label="고른 이유">쓰는 기기가 하나라 서버 DB 가 필요 없음. 동시 저장이 늘면 DB 부터 바꾸기로 함</td></tr>
-<tr><td data-label="층">광고비 재료</td><td data-label="기술">검색광고 공식 API</td><td data-label="고른 이유">월 검색량과 순위별 예상 비용을 공식 값으로 받음</td></tr>
-<tr><td data-label="층">사업자 확인</td><td data-label="기술">공공 사업자 자료 · 사업자 상태 조회</td><td data-label="고른 이유">폐업한 곳과 신고된 연락처를 공개 자료로 대조</td></tr>
-<tr><td data-label="층">AI 판정</td><td data-label="기술">Claude, 규칙으로 정하지 못한 것만</td><td data-label="고른 이유">주소 옆 글의 뜻은 규칙으로 다 적을 수 없음</td></tr>
-<tr><td data-label="층">영업 보드</td><td data-label="기술">Next.js 16 · Tailwind 4 · shadcn/ui</td><td data-label="고른 이유">표 · 폼 · 편집기를 검증된 부품으로 조립</td></tr>
-<tr><td data-label="층">화면 데이터</td><td data-label="기술">파일 저장소의 스냅샷</td><td data-label="고른 이유">화면이 DB 에 직접 붙지 않고, 배포 없이 값만 바뀜</td></tr>
-<tr><td data-label="층">캡차 도구</td><td data-label="기술">자체 공용 패키지(captcha-kit)</td><td data-label="고른 이유">저장소 다섯 곳의 캡차 처리 코드를 하나로 통합</td></tr>
-<tr><td data-label="층">시험</td><td data-label="기술">Python 시험 1,628개 · 화면 시험 307개와 173개</td><td data-label="고른 이유">판정 · 추정 · 발송 규칙을 회귀 시험으로 고정(2026-12-15 모두 통과, 건너뜀 1)</td></tr>
-</tbody></table></details></div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
-<div class="card">
-<h3>3. 시스템 컨텍스트(C4 Context)</h3>
-<p>시스템 바깥의 사람과 외부 서비스입니다. 영업 실무자는 리스트를 보고 보내고, 운영자는 기준을 정하고 묶음을 승인합니다.</p>
-<figure class="afig" data-archify="광고주발굴영업-컨텍스트"><div class="afig-scroll"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8.svg" alt="시스템 컨텍스트: 영업 실무자와 운영자가 시스템을 쓰고, 시스템은 검색 포털 광고 영역, 검색광고 공식 API, 업체 공개 페이지, 공공 사업자 자료, 메일 서비스와 주고받음" width="862" height="644" style="--w:862px" loading="lazy" decoding="async"></div></figure>
-</div>
-<div class="card">
-<h3>4. 컨테이너(C4 Container)</h3>
-<p>수집, 추정 · 판정, 저장, 화면 · 발송의 네 덩어리입니다. 단계 사이는 DB 표의 줄로 이어집니다. 앞 단계가 줄을 쓰면 다음 단계가 그 줄을 읽습니다.</p>
-<figure class="afig" data-archify="광고주발굴영업-시스템아키텍처"><div class="afig-scroll"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98.svg" alt="시스템 아키텍처: 광고 노출 수집과 메일 찾기가 광고비 추정과 판정으로 이어지고, 제외 대조를 거쳐 업무 DB 에 쌓이고, 스냅샷을 영업 보드가 읽어 발송기와 회신 분류로 이어짐" width="770" height="850" style="--w:770px" loading="lazy" decoding="async"></div></figure>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>컨테이너</th><th>책임</th><th>지키는 규칙</th></tr></thead>
-<tbody>
-<tr><td data-label="컨테이너">광고 노출 수집</td><td data-label="책임">키워드 큐에서 차례가 온 것을 골라 광고 노출과 순위를 기록</td><td data-label="지키는 규칙">광고 링크는 요청하지 않음. 막힘이 3번 이어지면 그날 멈춤</td></tr>
-<tr><td data-label="컨테이너">메일 찾기</td><td data-label="책임">홈페이지 · 블로그 · 쇼핑몰 사업자 정보 · 공공 자료에서 공개된 주소를 읽음</td><td data-label="지키는 규칙">페이지에 적힌 주소만 저장. 못 읽으면 이유를 남김</td></tr>
-<tr><td data-label="컨테이너">광고비 추정</td><td data-label="책임">순위와 예상 비용으로 업체마다 월 광고비와 등급을 냄</td><td data-label="지키는 규칙">못 잰 곳은 이유와 함께 따로 둠</td></tr>
-<tr><td data-label="컨테이너">메일 · 업체 판정</td><td data-label="책임">주소의 주인과 업체의 정체를 따로 판정</td><td data-label="지키는 규칙">규칙이 먼저, AI 가 다음, 모르면 보류</td></tr>
-<tr><td data-label="컨테이너">제외 대조</td><td data-label="책임">수신거부 · 반송 · 대행사 · 플랫폼 · 폐업을 한 장부로 합침</td><td data-label="지키는 규칙">지우지 않고 해제 줄을 덧붙임</td></tr>
-<tr><td data-label="컨테이너">영업 보드</td><td data-label="책임">발굴 · 광고비 순위 · 영업 리스트 · 메일 · 회신 화면</td><td data-label="지키는 규칙">스냅샷만 읽음. 쓰기는 접수 파일로 남김</td></tr>
-<tr><td data-label="컨테이너">발송기</td><td data-label="책임">접수된 것을 다시 검사하고 보냄</td><td data-label="지키는 규칙">하나라도 걸리면 이유와 함께 거절</td></tr>
-<tr><td data-label="컨테이너">회신 분류</td><td data-label="책임">회신 · 반송 · 수신거부를 갈라 문의 목록과 제외 장부에 넣음</td><td data-label="지키는 규칙">수신거부는 다음 발송 전에 반영</td></tr>
-</tbody></table></div>
-</div>
-<div class="card">
-<h3>5. 레이어 구조</h3>
-<p>처리 서버와 영업 보드를 각각 세 층으로 나누고, 부르는 방향을 한쪽으로 고정했습니다. 둘은 코드로 묶이지 않고 스냅샷 파일로만 이어집니다.</p>
-<figure class="afig" data-archify="광고주발굴영업-레이어구조"><div class="afig-scroll"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%EB%A0%88%EC%9D%B4%EC%96%B4%EA%B5%AC%EC%A1%B0.svg" alt="레이어 구조: 처리 서버는 운영 도우미, 엔진 입구, 공용 함수 순서로 부르고, 영업 보드는 화면 입구, 화면 부품, 데이터 규칙 순서로 부르며, 둘은 스냅샷 파일로 이어짐" width="800" height="434" style="--w:800px" loading="lazy" decoding="async"></div></figure>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>층</th><th>책임</th><th>부를 수 있는 층</th></tr></thead>
-<tbody>
-<tr><td data-label="층">운영 도우미</td><td data-label="책임">배포 · 점검 · 시험</td><td data-label="부를 수 있는 층">엔진 · 공용 함수</td></tr>
-<tr><td data-label="층">엔진 · 입구</td><td data-label="책임">수집 · 판정 · 발송 · 동기화</td><td data-label="부를 수 있는 층">공용 함수</td></tr>
-<tr><td data-label="층">공용 함수</td><td data-label="책임">알림 · 오류 기록 · 파일 잠금 · 승인 서명</td><td data-label="부를 수 있는 층">없음</td></tr>
-<tr><td data-label="층">화면 · API 입구</td><td data-label="책임">주소마다 화면과 API 를 시작</td><td data-label="부를 수 있는 층">화면 부품 · 데이터</td></tr>
-<tr><td data-label="층">화면 부품</td><td data-label="책임">공용 부품과 훅</td><td data-label="부를 수 있는 층">데이터</td></tr>
-<tr><td data-label="층">데이터 · 규칙</td><td data-label="책임">장부를 화면 값으로 바꿈</td><td data-label="부를 수 있는 층">없음</td></tr>
-</tbody></table></div>
-<div class="note"><b>받아들인 예외.</b> 층을 거꾸로 부르는 자리 9개는 이유를 적어 예외로 받아들였습니다. 검사는 새로 생기는 어긋남을 막습니다.</div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
-<div class="card">
-<h3>6. 원천별 수집 구조</h3>
-<p>원천마다 읽는 방식과 막혔을 때의 동작을 따로 정했습니다. 어느 원천이든 못 읽은 이유가 DB 에 남습니다.</p>
-<figure class="afig" data-archify="광고주발굴영업-수집구조"><div class="afig-scroll"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%EC%88%98%EC%A7%91%EA%B5%AC%EC%A1%B0.svg" alt="원천별 수집 구조: 검색 결과 광고 영역, 업체 홈페이지와 블로그, 쇼핑몰 사업자 정보, 공공 사업자 자료를 각각의 방식으로 읽어 광고주 묶기와 주소 판정을 거쳐 업무 DB 에 저장" width="1100" height="800" style="--w:1100px" loading="lazy" decoding="async"></div></figure>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>원천</th><th>읽는 방식</th><th>이유</th><th>막히면</th></tr></thead>
-<tbody>
-<tr><td data-label="원천">검색 결과 광고 영역</td><td data-label="읽는 방식">키워드 큐 순서로 노출과 순위를 읽음</td><td data-label="이유">광고를 하고 있다는 사실이 여기서만 보임</td><td data-label="막히면">3번 이어지면 그날 멈춤</td></tr>
-<tr><td data-label="원천">업체 홈페이지 · 블로그</td><td data-label="읽는 방식">첫 쪽과 소개 · 문의 쪽을 읽음</td><td data-label="이유">업체가 직접 공개한 주소</td><td data-label="막히면">오류로 남기고 정해 둔 날 뒤에 다시</td></tr>
-<tr><td data-label="원천">쇼핑몰 사업자 정보</td><td data-label="읽는 방식">공개된 사업자 정보를 읽음</td><td data-label="이유">홈페이지가 없는 업체의 공개 연락처</td><td data-label="막히면">「못 읽음」으로 남기고 차례의 맨 뒤로</td></tr>
-<tr><td data-label="원천">공공 사업자 자료</td><td data-label="읽는 방식">내려받은 신고 파일과 대조</td><td data-label="이유">웹 요청 없이 확인 가능</td><td data-label="막히면">앞 파일을 그대로 씀</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">어디를 더 읽을지는 표본으로 정했습니다<span>2026-12-09 ~ 10 표본</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>후보</th><th>표본 결과</th><th>결정</th></tr></thead>
-<tbody>
-<tr><td data-label="후보">홈페이지를 더 깊이 읽기</td><td data-label="표본 결과">50곳 중 3곳에서 새로 찾음</td><td data-label="결정">양을 늘리지 않음</td></tr>
-<tr><td data-label="후보">블로그 사업자 정보 읽기</td><td data-label="표본 결과">첫 회차 400곳 중 163곳에서 찾음</td><td data-label="결정">하루 몫을 400곳에서 800곳으로 늘림</td></tr>
-<tr><td data-label="후보">쇼핑몰 사업자 정보 읽기</td><td data-label="표본 결과">200곳 중 197곳에서 찾음</td><td data-label="결정">하루 두 번으로 늘림</td></tr>
-</tbody></table></div>
-</div>
-<div class="card">
-<h3>7. 막힘을 시스템으로 다룬 방법</h3>
-<p>수집은 언제든 막힐 수 있다고 보고, 막힘을 알아채고 기록하고 멈추는 순서를 먼저 정했습니다.</p>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>설계 결정</th><th>원리</th><th>적용한 곳</th></tr></thead>
-<tbody>
-<tr><td data-label="설계 결정">공식 API 우선</td><td data-label="원리">공식 경로로 받을 수 있는 값은 웹에서 읽지 않음</td><td data-label="적용한 곳">월 검색량 · 순위별 예상 비용 · 사업자 상태</td></tr>
-<tr><td data-label="설계 결정">같은 요청을 줄임</td><td data-label="원리">받은 값은 정한 기간 동안 다시 씀</td><td data-label="적용한 곳">같은 키워드 · 순위의 예상 비용은 7일 동안 재사용</td></tr>
-<tr><td data-label="설계 결정">막힘이 이어지면 멈춤</td><td data-label="원리">막힌 채 계속 요청하지 않음</td><td data-label="적용한 곳">3번 이어지면 그날 수집을 끝냄</td></tr>
-<tr><td data-label="설계 결정">실패를 값으로 바꾸지 않음</td><td data-label="원리">못 읽은 것과 읽었는데 없는 것을 다른 칸에 둠</td><td data-label="적용한 곳">메일 상태, 광고비 빈칸의 이유</td></tr>
-<tr><td data-label="설계 결정">성공이 0이면 실패로 끝냄</td><td data-label="원리">실행이 끝난 것과 일이 된 것을 구분</td><td data-label="적용한 곳">사업자 정보 회차에 실패만 쌓이고 성공이 0이면 실패로 종료</td></tr>
-</tbody></table></div>
-</div>
-<div class="card">
-<h3>8. 캡차 실패를 진단하고 고친 과정</h3>
-<p>쇼핑몰 사업자 정보를 읽는 회차가 최근 8회 중 2회만 성공했고 6회는 0통이었습니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>실패를 이유별로 다시 세어, 읽기 시도 자체가 안 되고 있던 것을 찾았습니다.</p></details>
-<figure class="afig" data-archify="광고주발굴영업-캡차진단"><div class="afig-scroll"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%EC%BA%A1%EC%B0%A8%EC%A7%84%EB%8B%A8.svg" alt="캡차 실패 진단: 최근 8회 중 6회가 0통인 증상에서 실패를 이유별로 다시 세어, 수집 브라우저 꺼짐, 외부 API 잔액 소진, 없음으로 잘못 적힘 셋을 찾고 각각 고친 뒤 20곳 시험을 거쳐 정기 회차를 재개" width="781" height="686" style="--w:781px" loading="lazy" decoding="async"></div></figure>
-<h4 class="stage-h">찾은 원인과 고친 것</h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>찾은 것</th><th>근거</th><th>고친 것</th></tr></thead>
-<tbody>
-<tr><td data-label="찾은 것">수집용 브라우저가 꺼진 채 회차가 돎</td><td data-label="근거">쌓인 캡차 실패 1,446곳 중 1,187건이 2026-11-30 하루에 생김</td><td data-label="고친 것">회차를 시작할 때 브라우저 상태를 먼저 보고, 꺼져 있으면 살린 뒤 시작</td></tr>
-<tr><td data-label="찾은 것">수집에 쓰던 외부 API 의 잔액이 떨어짐</td><td data-label="근거">2026-12-07 실패 기록의 원문이 잔액 부족이었음</td><td data-label="고친 것">종량 API 를 쓰는 경로를 지우고 이미 쓰는 구독 경로 하나로 바꿈</td></tr>
-<tr><td data-label="찾은 것">못 읽은 곳이 「메일 없음」으로 적힘</td><td data-label="근거">2026-12-07 조사에서 197곳이 실제로는 읽기 실패였음</td><td data-label="고친 것">「못 읽음」으로 정정하고 다시 읽을 대상으로 돌림</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">고친 뒤 확인<span>작은 시험을 통과한 뒤에 정기 회차를 켰습니다</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>확인</th><th>결과</th><th>날짜</th></tr></thead>
-<tbody>
-<tr><td data-label="확인">고치기 전 회차</td><td data-label="결과">최근 8회 중 2회만 성공(93통 · 45통), 6회는 0통</td><td data-label="날짜">2026-12-07 조사</td></tr>
-<tr><td data-label="확인">작은 시험</td><td data-label="결과">20곳 중 20곳에서 메일을 찾음</td><td data-label="날짜">2026-12-07</td></tr>
-<tr><td data-label="확인">정기 회차</td><td data-label="결과">100곳 중 96곳</td><td data-label="날짜">2026-12-08</td></tr>
-<tr><td data-label="확인">정기 회차</td><td data-label="결과">200곳 중 197곳</td><td data-label="날짜">2026-12-10</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">「메일 없음」과 「못 읽음」을 나눈 이유</h4>
-<p>2026-12-07 에 메일이 없는 것으로 보이던 업체를 다시 갈랐습니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>찾기를 시도한 7,303곳 중 5,624곳은 읽었지만 없었고, 1,679곳은 읽지 못했습니다. 못 읽은 곳은 캡차 실패 1,249곳과 사이트 오류 430곳입니다. 위 197곳은 이때 「읽었지만 없음」에 들어 있었고, 정정 뒤 캡차 실패는 1,446곳이 됐습니다. 화면도 「찾는 중」 하나에서 여섯 칸으로 나눴습니다.</p></details>
-<h4 class="stage-h">비용과 공용화</h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>항목</th><th>값</th><th>설명</th></tr></thead>
-<tbody>
-<tr><td data-label="항목">호출 수</td><td data-label="값">하루 약 100 ~ 300회</td><td data-label="설명">사업자 정보를 읽는 경로의 호출. 2026-12-07 기준</td></tr>
-<tr><td data-label="항목">추가 청구</td><td data-label="값">이 경로는 없음</td><td data-label="설명">이미 쓰는 구독의 사용량 안에서 돎</td></tr>
-<tr><td data-label="항목">공용 패키지</td><td data-label="값">저장소 다섯 곳 → 패키지 하나</td><td data-label="설명">캡차 처리 코드를 captcha-kit 하나로 통합하도록 설계(2026-12-15). 다섯 곳에 모두 적용하고, 그중 네 곳은 같은 판 번호로 고정</td></tr>
-</tbody></table></div>
-<div class="note"><b>핵심.</b> 실패 이유의 원문을 남기고 날짜별로 세었습니다. 「캡차 실패」로 쌓인 기록에서 꺼진 브라우저와 떨어진 API 잔액을 찾아 고쳤습니다.</div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-<div class="card">
-<h3>9. 주요 작업 시퀀스: 화면에서 한 곳 보내기</h3>
-<p>실무자가 「발송」을 한 번 누르면 접수됩니다. 1분 동안은 취소할 수 있고, 그 뒤 발송기가 나가기 직전에 처음부터 다시 검사합니다.</p>
-<figure class="afig" data-archify="광고주발굴영업-시퀀스-화면발송"><div class="afig-scroll"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%EC%8B%9C%ED%80%80%EC%8A%A4-%ED%99%94%EB%A9%B4%EB%B0%9C%EC%86%A1.svg" alt="화면 발송 시퀀스: 실무자가 발송을 누르면 보드가 접수하고 1분 동안 취소를 보여 준 뒤, 발송기가 제외 · 중복 · 한도를 다시 검사하고 보내는 중 줄을 먼저 쓰고 한 통을 보내고 결과를 기록" width="920" height="688" style="--w:920px" loading="lazy" decoding="async"></div></figure>
-<h4 class="stage-h">발송 직전에 다시 보는 것</h4>
-<div class="tscroll wide"><table>
-<thead><tr><th>검사</th><th>걸리면</th></tr></thead>
-<tbody>
-<tr><td>승인한 글과 지금 글의 지문(해시)이 같은가</td><td>보내지 않고 다시 승인받음</td></tr>
-<tr><td>수신거부 · 반송 · 제외 장부에 있는가</td><td>이유를 적고 닫음</td></tr>
-<tr><td>업체 판정이 「보내도 됨」인가</td><td>대행사 · 플랫폼 · 판정 없음은 닫음</td></tr>
-<tr><td>같은 주소나 같은 회사에 이미 보냈는가</td><td>「이미 보냄」으로 닫음</td></tr>
-<tr><td>광고 표시와 하단의 수신거부 안내가 그대로인가</td><td>글을 다시 만들고 다시 승인받음</td></tr>
-<tr><td>보내는 시간과 하루 한도 안인가</td><td>다음 차례로 미룸</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">누르는 횟수<span>목록이 열린 화면에서 접수까지 · 코드의 화면 순서로 센 값, 2026-12-10</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>하는 일</th><th>전</th><th>후</th></tr></thead>
-<tbody>
-<tr><td data-label="하는 일">한 곳 보내기</td><td data-label="전">4번</td><td data-label="후">1번</td></tr>
-<tr><td data-label="하는 일">취소</td><td data-label="전">3번</td><td data-label="후">1번</td></tr>
-</tbody></table></div>
-</div>
-<div class="card">
-<h3>10. 주요 작업 시퀀스: 묶음 발송의 승인</h3>
-<p>여러 곳에 한꺼번에 보내는 묶음은 명령으로만 나가고, 승인한 사람의 서명이 있어야 합니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>서명하는 키는 발송 서버가 아니라 승인하는 사람의 기기에만 있습니다.</p></details>
-<figure class="afig" data-archify="광고주발굴영업-시퀀스-묶음승인"><div class="afig-scroll"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%EC%8B%9C%ED%80%80%EC%8A%A4-%EB%AC%B6%EC%9D%8C%EC%8A%B9%EC%9D%B8.svg" alt="묶음 승인 시퀀스: 준비 명령이 제외와 중복을 대조해 묶음과 감사 · 검수 결과를 내고, 사람이 승인 서명을 만들고, 발송 명령이 묶음 · 감사 · 검수 · 날짜를 대조해 하나라도 다르면 거절" width="920" height="642" style="--w:920px" loading="lazy" decoding="async"></div></figure>
-<div class="tscroll wide"><table>
-<thead><tr><th>발송 명령이 대조하는 것</th><th>막는 경우</th></tr></thead>
-<tbody>
-<tr><td>서명</td><td>승인 파일이 없거나, 승인 기기의 키로 만든 서명이 아님</td></tr>
-<tr><td>묶음 · 감사 · 검수 · 날짜</td><td>승인 뒤 받는 사람이나 검수 결과가 바뀜, 다른 날의 승인</td></tr>
-<tr><td>만료 시각</td><td>승인하고 정한 시간이 지남</td></tr>
-<tr><td>승인 번호</td><td>이미 한 번 쓴 승인</td></tr>
-</tbody></table></div>
-<div class="note"><b>핵심.</b> 「승인했다」는 말이나 설정 값이 아니라 서명을 확인합니다. 그래서 서버에서 도는 프로그램이나 AI 에이전트는 스스로 승인을 만들 수 없습니다.</div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
-<div class="card">
-<h3>11. 판정 규칙과 정답표</h3>
-<p>주소와 업체를 따로 판정합니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>주소가 그 업체 것이어도 업체가 광고 대행사면 보내지 않습니다. 규칙으로 정하지 못한 것만 AI 가 보고, AI 도 근거를 못 대면 보류합니다.</p></details>
-<figure class="afig" data-archify="광고주발굴영업-판정흐름"><div class="afig-scroll"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%ED%8C%90%EC%A0%95%ED%9D%90%EB%A6%84.svg" alt="판정 흐름: 찾은 주소와 업체를 규칙으로 먼저 판정하고, 규칙이 모르는 것만 AI 가 보고, 모르면 판단 보류로 두어 보내지 않으며, 기준을 바꾸면 정답표 270건으로 다시 시험" width="676" height="584" style="--w:676px" loading="lazy" decoding="async"></div></figure>
-<h4 class="stage-h">무엇을 보고 가르나</h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>대상</th><th>보내도 됨</th><th>보내지 않음</th></tr></thead>
-<tbody>
-<tr><td data-label="대상">주소</td><td data-label="보내도 됨">광고 · 제휴 · 대표 문의로 적힌 주소, 사업자 정보에 적힌 주소</td><td data-label="보내지 않음">개인정보 책임자 주소, 제작사 · 호스팅 업체 주소, 여러 업체에 똑같이 붙은 주소, 근거 없음</td></tr>
-<tr><td data-label="대상">업체</td><td data-label="보내도 됨">직접 광고하는 업체</td><td data-label="보내지 않음">광고를 대신 집행하는 대행사, 입점 플랫폼, 판정 없음</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">대행사와 플랫폼을 가르는 규칙</h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>대상</th><th>빼는 조건</th><th>빼지 않는 것</th></tr></thead>
-<tbody>
-<tr><td data-label="대상">광고 대행사</td><td data-label="빼는 조건">이름 · 도메인 · 광고 문구에 남의 광고를 대신 집행하거나 운영한다는 말이 있음</td><td data-label="빼지 않는 것">마케팅 교육, 간판, 인쇄, 홈페이지 제작. 2026-12-08 에 기준을 좁혀 잘못 뺀 곳을 바로잡음</td></tr>
-<tr><td data-label="대상">입점 플랫폼</td><td data-label="빼는 조건">판매처나 홈페이지 제작 서비스의 본체 주소</td><td data-label="빼지 않는 것">그 위에 입점한 업체</td></tr>
-<tr><td data-label="대상">대기업 · 공공기관</td><td data-label="빼는 조건">없음</td><td data-label="빼지 않는 것">모두 남김. 화면에 표시하고 실무자가 정함</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">제외 장부로 모은 방법</h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>항목</th><th>설계</th><th>이유</th></tr></thead>
-<tbody>
-<tr><td data-label="항목">모으기</td><td data-label="설계">흩어진 다섯 곳을 매일 한 번 장부로 합침. 지금 상태와 같으면 줄을 더하지 않음</td><td data-label="이유">두 번 돌려도 결과가 같음</td></tr>
-<tr><td data-label="항목">맞추기</td><td data-label="설계">메일 주소, 메일 도메인, 업체 키, 다듬은 업체 이름 중 하나라도 맞으면 제외. 무료 메일의 도메인은 맞추지 않음</td><td data-label="이유">이름이나 주소를 바꿔 다시 들어오는 곳을 잡음</td></tr>
-<tr><td data-label="항목">풀기</td><td data-label="설계">줄을 지우지 않고 해제 줄을 덧붙임. 마지막 줄이 지금 상태</td><td data-label="이유">왜 뺐고 왜 풀었는지 남음</td></tr>
-<tr><td data-label="항목">쓰는 곳</td><td data-label="설계">영업 리스트, 초안, 발송 직전이 같은 장부를 읽음</td><td data-label="이유">리스트를 만든 뒤에 들어온 제외도 나가기 전에 걸림</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">정답표 결과<span>2026-12-09</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>대상</th><th>정답표</th><th>통과</th><th>판단 보류</th><th>놓침</th><th>잘못 통과</th></tr></thead>
-<tbody>
-<tr><td data-label="대상">메일 주소</td><td data-label="정답표">149건</td><td data-label="통과">55건</td><td data-label="판단 보류">75건</td><td data-label="놓침">24건</td><td data-label="잘못 통과">0건</td></tr>
-<tr><td data-label="대상">업체</td><td data-label="정답표">121건</td><td data-label="통과">53건</td><td data-label="판단 보류">23건</td><td data-label="놓침">20건</td><td data-label="잘못 통과">0건</td></tr>
-<tr><td data-label="대상">합</td><td data-label="정답표">270건</td><td data-label="통과">-</td><td data-label="판단 보류">98건</td><td data-label="놓침">-</td><td data-label="잘못 통과">0건</td></tr>
-</tbody></table></div>
-<p>메일 주소의 재현율은 0.696 입니다. 보내도 되는 주소 열에 셋을 놓치는 비용을 받아들이고, 잘못 보내지 않는 쪽을 골랐습니다.</p>
-<details class="fold"><summary>측정 조건 · 기준</summary><p class="measured">정답표 270건은 판정 기준을 다듬는 데 쓴 같은 표본입니다. 2026-12-09 에 잰 값입니다.</p></details>
-<div class="note"><b>운영 점검.</b> 2026-12-08 에 대행사가 「보내도 됨」으로 남은 것을 찾아 같은 날 기준을 고쳤습니다.</div>
-</div>
-<div class="card">
-<h3>12. 광고비 추정을 검산해 고친 과정</h3>
-<p>업체의 실제 광고비는 공개되지 않아 순위와 공식 예상 비용으로 추정합니다.</p>
-<p>추정 클릭 합을 월 검색량과 대 보는 검산을 넣어, 첫 추정이 너무 큰 것을 고쳤습니다.</p>
-<figure class="afig" data-archify="광고주발굴영업-추정검산"><div class="afig-scroll"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%EC%B6%94%EC%A0%95%EA%B2%80%EC%82%B0.svg" alt="광고비 추정 검산: 첫 추정 합을 100 으로 두고, 클릭 합이 검색량의 60.8% 인 것을 찾아 순위별 몫으로 나눠 52 로, 렌탈 키워드가 아직 110% 인 것을 찾아 키워드 상한을 걸어 36 으로 줄임" width="481" height="536" style="--w:481px" loading="lazy" decoding="async"></div></figure>
-<h4 class="stage-h">두 번에 나눠 고쳤습니다<span>고친 이유가 서로 다릅니다. 모두 2026-12-04</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>단계</th><th>찾은 것</th><th>고친 것</th><th>추정 합</th></tr></thead>
-<tbody>
-<tr><td data-label="단계">첫 추정</td><td data-label="찾은 것">API 의 예상 비용은 그 입찰가를 혼자 넣었을 때의 값인데, 광고주마다 그대로 더함</td><td data-label="고친 것">-</td><td data-label="추정 합">100</td></tr>
-<tr><td data-label="단계">겹침 수정</td><td data-label="찾은 것">전문직 키워드 하나의 광고주 83곳 합이 1위 단독 값의 23배. 클릭 합은 월 검색량의 60.8%</td><td data-label="고친 것">순위별 클릭 몫으로 나누고, 순위가 낮은 광고주들은 한 몫을 나눠 갖게 함. 클릭 합은 14.2% 로 내려감</td><td data-label="추정 합">52</td></tr>
-<tr><td data-label="단계">키워드 상한</td><td data-label="찾은 것">렌탈 키워드 하나는 고친 뒤에도 클릭 합이 검색량의 110%</td><td data-label="고친 것">한 키워드의 유료 클릭 합이 월 검색량의 12.7% 를 넘지 않게 묶음</td><td data-label="추정 합">36</td></tr>
-</tbody></table></div>
-<details class="fold"><summary>측정 조건 · 기준</summary><p class="measured">광고비는 모두 추정값입니다. 추정 합은 A 등급 업체의 월 추정 광고비 합이고, 2026-12-04 의 첫 추정을 100 으로 두었습니다. 12.7% 는 순위별 클릭 비율을 더해 정한 가정입니다. 화면에도 추정이라고 적습니다.</p></details>
-<h4 class="stage-h">못 잰 곳을 다루는 법</h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>항목</th><th>값</th><th>날짜</th></tr></thead>
-<tbody>
-<tr><td data-label="항목">값을 못 낸 광고주의 비율</td><td data-label="값">2.7% → 2.2%. 검색량을 다시 받고 예상 노출로 대신 재서 줄임</td><td data-label="날짜">2026-12-04</td></tr>
-<tr><td data-label="항목">광고비가 비어 리스트에서 숨은 업체</td><td data-label="값">1,648곳 → 463곳. 90일 안의 마지막 노출 순위로 다시 잼</td><td data-label="날짜">2026-12-10</td></tr>
-<tr><td data-label="항목">그래도 못 잰 곳</td><td data-label="값">값을 채우지 않고 이유를 남김</td><td data-label="날짜">-</td></tr>
-</tbody></table></div>
-<p>숨은 1,648곳 중 1,114곳은 최근 30일 수집에 안 보인 업체였습니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>연달아 수집한 두 회차 사이에 광고주가 다시 보이는 비율이 73% 라, 한 번 안 보였다고 광고를 멈춘 것으로 보지 않았습니다. 그래서 마지막 노출 날짜를 같이 보여 주고 값을 채웠습니다.</p></details>
-</div>
-<div class="card">
-<h3>13. 상태 머신: 메일 읽기와 발송</h3>
-<p>메일 읽기는 「못 읽음」에서 다시 「찾기 대기」로 돌아갑니다. 「공개된 메일 없음」은 끝까지 읽은 곳에만 붙습니다.</p>
-<figure class="afig" data-archify="광고주발굴영업-상태도-메일읽기"><div class="afig-scroll"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%EC%83%81%ED%83%9C%EB%8F%84-%EB%A9%94%EC%9D%BC%EC%9D%BD%EA%B8%B0.svg" alt="메일 읽기 상태도: 찾기 대기에서 메일 있음, 못 읽음, 공개된 메일 없음으로 가고, 못 읽음은 찾기 대기로 돌아가며, 메일 있음은 판정에서 빠지면 보낼 주소 없음이 됨" width="884" height="384" style="--w:884px" loading="lazy" decoding="async"></div></figure>
-<p>화면에는 여기에 「찾기 대상 아님」을 더한 여섯 칸이 보입니다. 발송은 「접수」에서만 취소할 수 있고, 응답이 끊기면 다시 보내지 않고 「확인 필요」로 둡니다.</p>
-<figure class="afig" data-archify="광고주발굴영업-상태도-발송"><div class="afig-scroll"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%EC%83%81%ED%83%9C%EB%8F%84-%EB%B0%9C%EC%86%A1.svg" alt="발송 상태도: 보낼 수 있음에서 접수로, 접수는 취소하면 돌아가고 직전 검사에 걸리면 제외, 통과하면 발송 중, 서버가 받으면 발송 완료, 응답이 끊기면 확인 필요" width="972" height="368" style="--w:972px" loading="lazy" decoding="async"></div></figure>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
-<div class="card">
-<h3>14. 데이터 모델</h3>
-<p>광고주를 가운데 두고 노출 · 주소 · 판정 · 추정 · 제외 · 초안이 이어집니다. 표 이름과 칸 이름은 실제 이름이고, 칸은 핵심만 추렸습니다. 값은 싣지 않습니다.</p>
-<figure class="afig" data-archify="광고주발굴영업-ERD"><div class="afig-scroll"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-ERD.svg" alt="데이터 모델: advertiser 를 가운데 두고 ad_hit, email 과 email_check, firm_check, advertiser_spend, exclusion, sales_draft 와 sales_approval 이 이어짐" width="1010" height="526" style="--w:1010px" loading="lazy" decoding="async"></div></figure>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 14. 데이터 모델 · 9행 · 표 / 담는 것 / 변경 방식 / 지키는 규칙</summary><table class="stack">
-<thead><tr><th>표</th><th>담는 것</th><th>변경 방식</th><th>지키는 규칙</th></tr></thead>
-<tbody>
-<tr><td data-label="표">ad_hit</td><td data-label="담는 것">어느 회차에 어느 순위로 보였는지</td><td data-label="변경 방식">덧붙이기</td><td data-label="지키는 규칙">같은 회차 · 같은 순위는 한 줄</td></tr>
-<tr><td data-label="표">advertiser</td><td data-label="담는 것">광고주 하나와 메일 읽기 상태</td><td data-label="변경 방식">상태 칸만 바뀜</td><td data-label="지키는 규칙">광고주 키가 유일함. 못 읽은 이유를 같이 둠</td></tr>
-<tr><td data-label="표">email · email_check</td><td data-label="담는 것">찾은 주소와 판정 이력</td><td data-label="변경 방식">판정을 덧붙임</td><td data-label="지키는 규칙">마지막 판정만 씀. 사람 판정은 다른 판정이 덮지 못함</td></tr>
-<tr><td data-label="표">firm_check</td><td data-label="담는 것">업체의 정체 판정 이력</td><td data-label="변경 방식">판정을 덧붙임</td><td data-label="지키는 규칙">누가 판정했는지(규칙 · AI · 사람) 기록</td></tr>
-<tr><td data-label="표">advertiser_spend</td><td data-label="담는 것">회차별 월 추정과 등급</td><td data-label="변경 방식">회차마다 한 줄</td><td data-label="지키는 규칙">계산에 쓴 가정을 같은 줄에 적음</td></tr>
-<tr><td data-label="표">advertiser_spend_gap</td><td data-label="담는 것">광고비를 못 잰 업체와 이유</td><td data-label="변경 방식">회차마다 한 줄</td><td data-label="지키는 규칙">값 대신 이유만 있음</td></tr>
-<tr><td data-label="표">exclusion</td><td data-label="담는 것">제외와 해제</td><td data-label="변경 방식">덧붙이기만</td><td data-label="지키는 규칙">고치기와 지우기를 DB 트리거가 막음</td></tr>
-<tr><td data-label="표">sales_draft · sales_approval</td><td data-label="담는 것">보낼 글과 승인</td><td data-label="변경 방식">승인은 고치거나 지우지 못함</td><td data-label="지키는 규칙">승인은 글의 지문에 붙어, 글이 바뀌면 효력이 없음</td></tr>
-<tr><td data-label="표">mail_send</td><td data-label="담는 것">보낸 기록</td><td data-label="변경 방식">보내기 전에 줄을 먼저 씀</td><td data-label="지키는 규칙">주소 · 회사 · 도메인의 중복을 유일 색인으로 막음</td></tr>
-</tbody></table></details></div>
-<p>전체는 표 23개와 뷰 3개이고, 번호를 붙인 마이그레이션 파일 25개로 바뀐 이력이 남아 있습니다(2026-12-17 빈 DB 에 모두 적용해 셈).</p>
-<div class="note"><b>핵심.</b> 「지금 상태」만 저장하지 않고 판정과 제외의 이력을 남깁니다. 잘못 뺀 곳을 되살릴 때도 줄을 지우지 않고 해제 줄을 덧붙입니다.</div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden>
-<div class="card">
-<h3>15. 처리량 · 비용 · 운영</h3>
-<p>운영 기간에는 예약 작업이 매일 수집하고 추정하고 판정했습니다. 지금은 개발팀 인계를 위해 멈춰 둔 상태입니다.</p>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>항목</th><th>설계</th><th>근거 · 값</th></tr></thead>
-<tbody>
-<tr><td data-label="항목">예약 작업</td><td data-label="설계">선언 파일 하나에 시각과 명령을 적고 그대로 설치</td><td data-label="근거 · 값">26개 선언. 수집은 2026-12-14, 발송 · 회신 · 화면 갱신은 12-15 에 멈췄고 백업만 켜 둠</td></tr>
-<tr><td data-label="항목">광고비 전체 계산</td><td data-label="설계">예상 비용을 200건씩 묶어 요청하고 받은 값은 재사용</td><td data-label="근거 · 값">첫 계산 394초 · API 약 650회 · 요청 과다 응답 0회(2026-12-04)</td></tr>
-<tr><td data-label="항목">AI 판정</td><td data-label="설계">하루 상한</td><td data-label="근거 · 값">업체 200곳 · 재료 200건</td></tr>
-<tr><td data-label="항목">화면 갱신</td><td data-label="설계">DB 에서 화면에 필요한 값만 파일로 냄</td><td data-label="근거 · 값">영업 보드는 30분 간격</td></tr>
-<tr><td data-label="항목">메일을 찾은 비율</td><td data-label="설계">공개된 주소만 셈</td><td data-label="근거 · 값">광고주 36,973곳 중 19,885곳(53.8%, 2026-12-11). 일부는 판정에서 빠짐</td></tr>
-<tr><td data-label="항목">비용</td><td data-label="설계">공식 API 는 무료 범위, AI 판정은 구독 안</td><td data-label="근거 · 값">건별로 과금되는 수집 도구는 따로 있음</td></tr>
-<tr><td data-label="항목">백업</td><td data-label="설계">하루 한 번 다른 저장소로</td><td data-label="근거 · 값">14일치 보관</td></tr>
-<tr><td data-label="항목">알림</td><td data-label="설계">작업 실패와 지연, 새 문의를 사람에게 알림</td><td data-label="근거 · 값">사람이 움직일 일이 생길 때만 보냄</td></tr>
-</tbody></table></div>
-</div>
-<div class="card">
-<h3>운영 화면: 영업 리스트, 메일 확인, 제외</h3>
-<p>실제 영업 보드를 예시 데이터로 띄워 찍었습니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>업체 · 담당자 · 메일은 모두 지어낸 것입니다. 광고비 금액은 회색 막대로 가렸고, 검색 서비스 이름은 화면 문구에서 뺐습니다. 발송을 끈 상태라 「발송」과 「보내기」가 흐리게 보입니다.</p></details>
-<figure class="shot">
-<img src="assets/운영화면-광고주발굴-목록.webp" width="1440" height="900" loading="lazy" alt="영업 보드의 영업 리스트 화면. 왼쪽 메뉴, 발송이 꺼져 있다는 안내, 판단 단계 탭과 필터, 예시 업체 목록, 세 곳을 골라 한 번에 보내는 줄, 오른쪽에 고른 업체의 상세가 보이며 광고비 금액은 회색 막대로 가려져 있습니다">
-<figcaption>예시 데이터로 찍은 화면 · 영업 리스트. 한 곳씩 보내거나 여러 곳을 골라 한 번에 보냅니다</figcaption>
-</figure>
-<figure class="shot">
-<img src="assets/운영화면-광고주발굴-메일확인.webp" width="1440" height="900" loading="lazy" alt="영업 보드의 메일 확인 창. 받는 사람과 보내는 사람, 광고 표시가 붙은 제목, 고칠 수 있는 본문, 자동으로 붙는 하단과 수신거부 주소, 보내기 버튼이 보이며 광고비 금액은 회색 막대로 가려져 있습니다">
-<figcaption>예시 데이터로 찍은 화면 · 발송 승인. 나갈 글을 보고 고친 뒤 「보내기」를 누르는 것이 승인입니다</figcaption>
-</figure>
-<figure class="shot">
-<img src="assets/운영화면-광고주발굴-제외목록.webp" width="1440" height="1162" loading="lazy" alt="영업 보드의 제외 화면. 연락하지 않는 곳의 수, 연락 거부 · 메일 발송 불가 · 영업 대상 아님 세 분류, 사유별 막대, 최근 제외 기록 표에 날짜 · 업체 · 분류 · 사유 · 알게 된 경로가 보입니다">
-<figcaption>예시 데이터로 찍은 화면 · 제외. 숫자도 예시입니다. 왜 뺐고 어디서 알았는지를 줄마다 남깁니다</figcaption>
-</figure>
-<div class="note"><b>화면 규칙.</b> 제외한 곳은 지우지 않고 이유와 함께 쌓습니다. 영업 리스트에는 나오지 않습니다.</div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p7" aria-labelledby="t7" hidden>
-<div class="card">
-<h3>16. 배포 뷰</h3>
-<p>처리 서버 한 대가 DB 와 예약 작업을 갖고, 영업 보드는 웹 호스팅에서 스냅샷을 읽습니다.</p>
-<figure class="afig" data-archify="광고주발굴영업-배포뷰"><div class="afig-scroll"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%EB%B0%B0%ED%8F%AC%EB%B7%B0.svg" alt="배포 뷰: 처리 서버 한 대 안에 예약 작업, 업무 DB, 스냅샷 작성이 있고, 보조 수집 PC 와 승인 기기가 서버로 파일을 보내며, 바깥에 파일 저장소, 영업 보드, 백업 저장소, 메일 서비스가 있음" width="890" height="642" style="--w:890px" loading="lazy" decoding="async"></div></figure>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>구성요소</th><th>도는 곳</th><th>어떻게 도는가</th><th>상태가 있는 곳</th></tr></thead>
-<tbody>
-<tr><td data-label="구성요소">예약 작업(Python)</td><td data-label="도는 곳">처리 서버</td><td data-label="어떻게 도는가">정한 시각에 명령으로 시작하고 끝남</td><td data-label="상태가 있는 곳">업무 DB · 실행 기록</td></tr>
-<tr><td data-label="구성요소">업무 DB</td><td data-label="도는 곳">처리 서버</td><td data-label="어떻게 도는가">쓰는 기기는 이 서버 하나</td><td data-label="상태가 있는 곳">SQLite 파일</td></tr>
-<tr><td data-label="구성요소">보조 수집</td><td data-label="도는 곳">별도 PC</td><td data-label="어떻게 도는가">쇼핑 · 콘텐츠 광고 영역을 읽어 결과 파일로 넘김</td><td data-label="상태가 있는 곳">결과 파일</td></tr>
-<tr><td data-label="구성요소">영업 보드</td><td data-label="도는 곳">웹 호스팅</td><td data-label="어떻게 도는가">스냅샷을 읽어 그리고, 누른 것은 접수 파일로 남김</td><td data-label="상태가 있는 곳">파일 저장소</td></tr>
-<tr><td data-label="구성요소">승인 서명</td><td data-label="도는 곳">승인하는 사람의 기기</td><td data-label="어떻게 도는가">사람이 있을 때만 서명</td><td data-label="상태가 있는 곳">그 기기의 키 보관소</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">한 곳이 꺼지면<span>단일 장애점(SPOF)과 복구</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>꺼지는 것</th><th>일어나는 일</th><th>복구</th><th>잃는 것</th></tr></thead>
-<tbody>
-<tr><td data-label="꺼지는 것">처리 서버</td><td data-label="일어나는 일">수집 · 판정 · 발송이 모두 섬. 화면은 마지막 스냅샷을 계속 보여 줌</td><td data-label="복구">서버가 돌아오면 다음 차례부터 이어짐</td><td data-label="잃는 것">그날의 수집</td></tr>
-<tr><td data-label="꺼지는 것">서버 디스크</td><td data-label="일어나는 일">업무 DB 를 잃음</td><td data-label="복구">백업에서 되살림</td><td data-label="잃는 것">마지막 백업 뒤의 기록</td></tr>
-<tr><td data-label="꺼지는 것">보조 수집 PC</td><td data-label="일어나는 일">쇼핑 · 콘텐츠 광고 영역만 비고 나머지는 그대로</td><td data-label="복구">켜면 다음 날부터 다시 넘김</td><td data-label="잃는 것">그날의 해당 영역</td></tr>
-<tr><td data-label="꺼지는 것">웹 호스팅</td><td data-label="일어나는 일">실무자가 화면을 못 봄. 수집과 판정은 계속</td><td data-label="복구">서비스가 돌아오면 그대로</td><td data-label="잃는 것">없음</td></tr>
-<tr><td data-label="꺼지는 것">승인 기기</td><td data-label="일어나는 일">묶음 발송을 시작할 수 없음</td><td data-label="복구">새 키를 만들고 공개 키를 바꿈</td><td data-label="잃는 것">없음</td></tr>
-</tbody></table></div>
-<div class="note"><b>단일 장애점.</b> 처리 서버 한 대입니다. 업무 DB 는 하루 한 번 다른 저장소로 백업하고, 14일치를 둡니다.</div>
-</div>
-<div class="card">
-<h3>17. 위협 모델</h3>
-<p>외부 글이 들어오는 곳, 비밀값이 있는 곳, 연락처가 있는 곳, 밖으로 나가는 동작을 기준으로 정리했습니다.</p>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 17. 위협 모델 · 5행 · 위협 / 경로 / 방어 / 조건</summary><table class="stack">
-<thead><tr><th>위협</th><th>경로</th><th>방어</th><th>조건</th></tr></thead>
-<tbody>
-<tr><td data-label="위협">프롬프트 인젝션(prompt injection)</td><td data-label="경로">업체 페이지의 글이 AI 판정의 입력이 됨</td><td data-label="방어">AI 의 답은 정해진 판정값으로만 받고, 근거가 원문에 없으면 보류. 발송 직전 검사는 규칙 코드가 함</td><td data-label="조건">AI 판정을 통과한 곳도 사람이 승인해야 나갑니다</td></tr>
-<tr><td data-label="위협">승인하지 않은 메일이 나감</td><td data-label="경로">승인 뒤 글이나 받는 사람이 바뀜, 프로그램이 스스로 발송</td><td data-label="방어">승인은 글의 지문에 붙고, 묶음은 다른 기기의 서명이 필요</td><td data-label="조건">화면 로그인은 소속마다 계정 하나입니다. 적은 이름은 기록용이고 본인 확인은 아닙니다</td></tr>
-<tr><td data-label="위협">수신거부한 곳에 다시 보냄</td><td data-label="경로">회신을 늦게 읽음, 장부가 나뉨</td><td data-label="방어">발송 직전에 제외 장부를 다시 대조</td><td data-label="조건">회신을 읽는 작업이 멈추면 반영도 늦어집니다</td></tr>
-<tr><td data-label="위협">비밀값 노출</td><td data-label="경로">API 키 · 메일 계정 · 서명 키</td><td data-label="방어">저장소에 두지 않고 실행할 때 메모리에서만 풂</td><td data-label="조건">인계할 때 받는 쪽의 비밀 관리 방식으로 바꿉니다</td></tr>
-<tr><td data-label="위협">연락처의 보관</td><td data-label="경로">공개 메일 주소와 문의 기록</td><td data-label="방어">문의 기록은 종료 뒤 1년, 삭제 요청은 받는 대로 처리하기로 정함</td><td data-label="조건">자동 삭제 기능은 첫 기한이 오기 전에 더하기로 정했습니다</td></tr>
-</tbody></table></details></div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p8" aria-labelledby="t8" hidden>
-<div class="card">
-<h3>18. 오류 · 복구 · 오판 막기</h3>
-<p>자동화가 틀릴 수 있는 자리를 먼저 정하고, 그 자리에서는 멈추거나 비워 두게 했습니다.</p>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>상황</th><th>알아채는 법</th><th>1차</th><th>끝까지 안 풀리면</th></tr></thead>
-<tbody>
-<tr><td data-label="상황">캡차가 떠서 못 읽음</td><td data-label="알아채는 법">읽기 결과의 실패 이유</td><td data-label="1차">「못 읽음」으로 남기고 다음 차례에 다시</td><td data-label="끝까지 안 풀리면">차례의 맨 뒤로 보내고, 성공이 0인 회차는 실패로 끝냄</td></tr>
-<tr><td data-label="상황">수집용 브라우저가 꺼짐</td><td data-label="알아채는 법">회차 시작 때 상태 확인</td><td data-label="1차">먼저 살림</td><td data-label="끝까지 안 풀리면">회차를 실패로 끝내고 알림</td></tr>
-<tr><td data-label="상황">수집이 막힘</td><td data-label="알아채는 법">막힘이나 빈 결과가 이어진 횟수</td><td data-label="1차">3번 이어지면 그날 멈춤</td><td data-label="끝까지 안 풀리면">다음 날 다시</td></tr>
-<tr><td data-label="상황">광고비가 비현실적으로 큼</td><td data-label="알아채는 법">키워드마다 클릭 합 ÷ 월 검색량</td><td data-label="1차">상한으로 묶음</td><td data-label="끝까지 안 풀리면">추정 근거에 줄인 사실을 남김</td></tr>
-<tr><td data-label="상황">광고비를 못 잼</td><td data-label="알아채는 법">검색량이 너무 작거나 노출 기록이 없음</td><td data-label="1차">90일 안의 마지막 노출로 다시 잼</td><td data-label="끝까지 안 풀리면">값 없이 이유만 두고 리스트에서 숨김</td></tr>
-<tr><td data-label="상황">주소 주인을 모름</td><td data-label="알아채는 법">규칙과 AI 모두 근거 없음</td><td data-label="1차">판단 보류</td><td data-label="끝까지 안 풀리면">보내지 않음</td></tr>
-<tr><td data-label="상황">발송 응답이 끊김</td><td data-label="알아채는 법">「보내는 중」 줄이 닫히지 않음</td><td data-label="1차">「확인 필요」로 둠</td><td data-label="끝까지 안 풀리면">다시 보내지 않고 사람이 확인</td></tr>
-<tr><td data-label="상황">하루 한도를 넘김</td><td data-label="알아채는 법">발송 장부에서 오늘 보낸 수를 셈</td><td data-label="1차">남은 곳은 다음 날로</td><td data-label="끝까지 안 풀리면">-</td></tr>
-</tbody></table></div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p9" aria-labelledby="t9" hidden>
-<div class="card">
-<h3>19. 설계 결정 기록(ADR 요약)</h3>
-<p>결정 기록 51건(2026-12-17 셈) 가운데 구조를 바꾼 것만 추렸습니다. 번호는 이 쪽에서 다시 매겼습니다.</p>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 19. 설계 결정 기록(ADR 요약) · 11행 · 번호 / 결정 / 고려한 대안 / 이유 / 결과</summary><table class="stack">
-<thead><tr><th>번호</th><th>결정</th><th>고려한 대안</th><th>이유</th><th>결과</th></tr></thead>
-<tbody>
-<tr><td data-label="번호">1</td><td data-label="결정">「없음」과 「모름」을 나눠 저장</td><td data-label="고려한 대안">못 읽은 곳을 「없음」으로, 못 잰 광고비를 0 으로</td><td data-label="이유">실패가 사실처럼 쌓이면 다시 읽지 않고 순위도 틀어짐</td><td data-label="결과">잘못 적힌 197곳을 찾아 다시 읽을 대상으로 돌림</td></tr>
-<tr><td data-label="번호">2</td><td data-label="결정">확실하지 않으면 보내지 않음</td><td data-label="고려한 대안">애매한 곳도 보내고 반송으로 확인</td><td data-label="이유">엉뚱한 곳에 보내는 손해가 더 큼</td><td data-label="결과">정답표에서 잘못 통과 0, 보류 98</td></tr>
-<tr><td data-label="번호">3</td><td data-label="결정">「발송」을 누르는 것이 곧 승인</td><td data-label="고려한 대안">한 곳씩 넘겨 보는 검토 화면</td><td data-label="이유">실무자가 이미 고른 곳을 다시 묻는 단계였음</td><td data-label="결과">4번 → 1번(코드의 화면 순서로 센 값). 1분 취소와 직전 재검사를 더함</td></tr>
-<tr><td data-label="번호">4</td><td data-label="결정">한 키워드의 유료 클릭 합에 상한</td><td data-label="고려한 대안">순위별 몫으로 나눈 값까지만 쓰기</td><td data-label="이유">렌탈 키워드는 나눈 뒤에도 검색량의 110% 였음</td><td data-label="결과">추정 합 52 → 36. 상한 12.7% 는 정한 가정</td></tr>
-<tr><td data-label="번호">5</td><td data-label="결정">종량 과금 API 를 쓰지 않음</td><td data-label="고려한 대안">잔액을 채워 계속 쓰기</td><td data-label="이유">잔액이 떨어지면 수집이 조용히 멈춤. 이미 쓰는 구독이 있음</td><td data-label="결과">경로가 하나로 줄고 이 경로의 추가 청구가 없음</td></tr>
-<tr><td data-label="번호">6</td><td data-label="결정">수집에서 영업 리스트까지 한 줄기(pipeline)</td><td data-label="고려한 대안">단계마다 메시지 큐, 영업마다 저장소 나누기</td><td data-label="이유">서버 한 대와 DB 한 파일에 큐를 더할 이유가 없음</td><td data-label="결과">단계는 DB 표의 줄로 이어짐</td></tr>
-<tr><td data-label="번호">7</td><td data-label="결정">Python 과 Next.js 를 유지</td><td data-label="고려한 대안">Spring Boot 로 다시 짜기</td><td data-label="이유">일의 대부분이 예약 수집과 데이터 처리</td><td data-label="결과">동시 저장이 늘면 DB 부터 바꾸기로 함</td></tr>
-<tr><td data-label="번호">8</td><td data-label="결정">제외 장부는 덧붙이기만</td><td data-label="고려한 대안">표시 칸을 고쳐 쓰기</td><td data-label="이유">왜 뺐는지와 언제 풀었는지가 남아야 함</td><td data-label="결과">고치기와 지우기를 DB 가 막음</td></tr>
-<tr><td data-label="번호">9</td><td data-label="결정">묶음 발송은 다른 기기의 서명으로 승인</td><td data-label="고려한 대안">서버의 설정 값으로 승인 표시</td><td data-label="이유">설정 값은 서버 안의 프로그램도 만들 수 있었음</td><td data-label="결과">서명 · 날짜 · 묶음이 다르면 거절, 승인은 한 번만 씀</td></tr>
-<tr><td data-label="번호">10</td><td data-label="결정">캡차 도구를 공용 패키지로</td><td data-label="고려한 대안">저장소마다 복사해 쓰기</td><td data-label="이유">한 곳을 고치면 나머지가 낡음</td><td data-label="결과">저장소 다섯 곳의 캡차 처리 코드를 패키지 하나로 통합</td></tr>
-<tr><td data-label="번호">11</td><td data-label="결정">더 깊이 읽기 대신 다른 원천을 늘림</td><td data-label="고려한 대안">홈페이지의 더 많은 쪽을 읽기</td><td data-label="이유">표본 50곳 중 3곳만 새로 나옴</td><td data-label="결과">블로그의 하루 몫을 400곳에서 800곳으로</td></tr>
-</tbody></table></details></div>
-</div>
-</div>
-
-<div class="panel" role="tabpanel" id="p10" aria-labelledby="t10" hidden>
-<div class="card">
-<h3>20. AI 사용 단계 · 비용</h3>
-<p>규칙으로 되는 판정은 규칙이 하고, 글의 뜻을 읽어야 하는 자리에만 AI 를 씁니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>추정과 발송 검사는 코드가 맡습니다. 이 절은 판정에 쓰는 AI 를 다룹니다.</p></details>
-<h4 class="stage-h">단계별 선택<span>결정적 코드 → 비생성 모델 → 로컬 LLM → API LLM 순으로 내려가며 골랐습니다</span></h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>단계</th><th>기능</th><th>고른 방식</th><th>이유</th></tr></thead>
-<tbody>
-<tr><td data-label="단계">결정적 코드</td><td data-label="기능">광고비 추정</td><td data-label="고른 방식">공식 값과 순위별 클릭 몫의 계산식</td><td data-label="이유">검산하려면 같은 입력에 같은 값이 나와야 함</td></tr>
-<tr><td data-label="단계">결정적 코드</td><td data-label="기능">주소 · 업체의 1차 판정</td><td data-label="고른 방식">도메인 · 표시 글 · 이름 규칙</td><td data-label="이유">분명한 경우는 규칙이 싸고 확실함</td></tr>
-<tr><td data-label="단계">결정적 코드</td><td data-label="기능">발송 직전 검사</td><td data-label="고른 방식">장부 대조와 지문 비교</td><td data-label="이유">나간 메일은 되돌릴 수 없음</td></tr>
-<tr><td data-label="단계">비생성 모델</td><td data-label="기능">해당 없음</td><td data-label="고른 방식">분류기를 검토한 뒤 규칙을 고름</td><td data-label="이유">한 줄짜리 표시 글의 패턴이라 규칙으로 충분하다고 판단함</td></tr>
-<tr><td data-label="단계">로컬 LLM</td><td data-label="기능">해당 없음</td><td data-label="고른 방식">구독 경로를 고름</td><td data-label="이유">AI 호출을 구독 경로 하나로 정함</td></tr>
-<tr><td data-label="단계">LLM</td><td data-label="기능">규칙이 모르는 주소와 업체</td><td data-label="고른 방식">Claude, 정해진 판정값과 근거 문장을 받음</td><td data-label="이유">주소 옆 글의 뜻을 읽어야 함</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">규모 · 비용</h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>항목</th><th>값</th><th>설명</th></tr></thead>
-<tbody>
-<tr><td data-label="항목">판정 호출</td><td data-label="값">하루 업체 200곳 · 재료 200건까지</td><td data-label="설명">넘은 것은 다음 날로</td></tr>
-<tr><td data-label="항목">월 비용</td><td data-label="값">이미 쓰는 구독 안</td><td data-label="설명">판정 호출은 구독 사용량 안에서 돎</td></tr>
-</tbody></table></div>
-<h4 class="stage-h">AI 가 막히거나 틀릴 때<span>fallback</span></h4>
-<div class="tscroll wide"><table>
-<thead><tr><th>상황</th><th>동작</th></tr></thead>
-<tbody>
-<tr><td>AI 를 부를 수 없음</td><td>판정이 없는 곳으로 남고, 판정이 없으면 보내지 않음</td></tr>
-<tr><td>근거 문장이 원문에 없음</td><td>판단 보류</td></tr>
-<tr><td>판정 기준이나 지시문을 바꿈</td><td>정답표를 다시 풀어 잘못 통과 0 을 확인한 뒤 씀</td></tr>
-<tr><td>사람이 다르게 판정함</td><td>사람 판정이 이기고, 뒤의 AI 판정이 덮지 못함</td></tr>
-</tbody></table></div>
-</div>
-
-<div class="card">
-<h3>21. 흐름 그래프</h3>
-<p>하루 흐름을 노드와 조건으로 그렸습니다.</p><details class="fold"><summary>자세히 · 측정 조건 · 근거</summary><p>노란 상자는 AI, 파란 상자는 사람, 보라 상자는 멈추거나 쌓이는 자리입니다. 수집에서 발송까지의 단계는 선언 파일로도 적어 단계마다 시험을 돌리고, 실제 실행은 예약 작업이 합니다.</p></details>
-<figure class="afig" data-archify="광고주발굴영업-흐름그래프"><div class="afig-scroll"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%ED%9D%90%EB%A6%84%EA%B7%B8%EB%9E%98%ED%94%84.svg" alt="하루 흐름 그래프: 키워드 고르기, 광고 노출 수집, 막힘이면 그날 멈춤, 광고비 추정, 메일 찾기, 규칙 판정, AI 판정, 판단 보류, 영업 리스트, 사람이 발송을 누름, 직전 재검사, 발송, 회신 분류" width="1040" height="992" style="--w:1040px" loading="lazy" decoding="async"></div></figure>
-<h4 class="stage-h">반복 · 상한 · 사람 호출</h4>
-<div class="tscroll wide"><table class="stack">
-<thead><tr><th>반복</th><th>돌아가는 조건</th><th>끝나는 상한</th><th>사람 호출</th></tr></thead>
-<tbody>
-<tr><td data-label="반복">광고 노출 수집</td><td data-label="돌아가는 조건">차례가 온 키워드가 남음</td><td data-label="끝나는 상한">하루 몫, 막힘 3번</td><td data-label="사람 호출">없음</td></tr>
-<tr><td data-label="반복">메일 다시 읽기</td><td data-label="돌아가는 조건">못 읽음 · 사이트 오류</td><td data-label="끝나는 상한">홈페이지는 3번까지</td><td data-label="사람 호출">없음</td></tr>
-<tr><td data-label="반복">AI 판정</td><td data-label="돌아가는 조건">규칙이 모르는 것</td><td data-label="끝나는 상한">하루 상한. 모르면 보류로 닫음</td><td data-label="사람 호출">표본만 사람이 점검</td></tr>
-<tr><td data-label="반복">발송</td><td data-label="돌아가는 조건">사람이 누른 것만</td><td data-label="끝나는 상한">하루 한도</td><td data-label="사람 호출">누르는 사람, 묶음은 승인 서명</td></tr>
-</tbody></table></div>
-</div>
-</div>
-</section>
 
 <section aria-labelledby="s-problem">
-<h2 id="s-problem">업무와 기존 방식</h2>
-<div class="ba">
-<div class="a"><h3>업무</h3><ul>
-<li>검색광고를 하고 있는 업체를 찾아 영업 리스트를 만듭니다.</li>
-<li>광고비가 큰 업체부터 공개된 메일로 연락합니다.</li>
-<li>회신과 수신거부를 챙겨 다음 연락에 반영합니다.</li>
-</ul></div>
-<div class="b"><h3>기존 방식</h3><ul>
-<li>업체를 손으로 찾았고, 누가 얼마나 쓰는지는 한곳에 없었습니다.</li>
-<li>연락하면 안 되는 이유가 다섯 곳에 흩어져 있었습니다.</li>
-</ul></div>
-</div>
+<h2 id="s-problem">문제</h2>
+<p class="closing">검색광고를 하는 업체는 검색 결과에 보입니다. 하지만 누가 얼마나 쓰는지, 어디로 연락할지는 한곳에 없었습니다. 웹에서 찾은 메일에는 홈페이지 제작사나 개인정보 책임자 주소가 섞여 있었습니다.</p>
 </section>
 
-<section aria-labelledby="s-limit">
-<h2 id="s-limit">제약</h2>
-<div class="grid2">
-<div class="mini"><b>정답을 알 수 없는 추정</b><p>업체의 실제 광고비는 볼 수 없습니다. 맞았는지 대신 말이 되는지를 검산해야 합니다.</p></div>
-<div class="mini"><b>언제든 막히는 수집</b><p>읽는 쪽이 꺼지거나 막혀도 프로그램은 끝까지 돕니다. 실패가 결과로 보이지 않게 해야 합니다.</p></div>
-<div class="mini"><b>나간 메일은 되돌릴 수 없음</b><p>엉뚱한 곳에 보내지 않는 것이 많이 보내는 것보다 먼저입니다.</p></div>
-<div class="mini"><b>서버 한 대와 DB 한 파일</b><p>적은 장비로 매일 돌아야 해서 큐나 서버 DB 를 더하지 않았습니다.</p></div>
-</div>
-</section>
-
-<section aria-labelledby="s-built">
-<h2 id="s-built">만든 것</h2>
-<p>광고주를 찾는 일부터 보내는 일까지 판정과 발송의 기준을 설계했습니다. 틀린 숫자의 원인을 찾아 고치고 운영했습니다.</p>
-<ul class="built">
-<li><b>광고 노출 수집과 키워드 큐</b>차례가 온 키워드를 돌며 노출과 순위를 쌓고, 막힘이 이어지면 멈춥니다.</li>
-<li><b>광고비 추정과 검산</b>순위별 몫과 키워드 상한으로 추정하고, 못 잰 곳은 이유를 남깁니다.</li>
-<li><b>캡차 도구 공용 패키지</b>저장소 다섯 곳에 흩어진 캡차 처리 코드를 공용 패키지 하나로 통합하도록 설계했습니다. 다섯 곳에 모두 적용했습니다.</li>
-<li><b>메일 · 업체 판정과 정답표</b>규칙, AI, 보류의 순서로 판정하고 270건으로 다시 시험합니다.</li>
-<li><b>제외 장부</b>수신거부 · 반송 · 대행사 · 플랫폼 · 폐업을 덧붙이기만 하는 장부 하나로 모았습니다.</li>
-<li><b>영업 보드와 발송기</b>한 번 눌러 접수하고, 1분 취소와 직전 재검사를 거쳐 보냅니다.</li>
-</ul>
-<div class="role">
-<div class="card"><h3>판정에서 내가 정한 것</h3><ul>
-<li>확실하지 않으면 보내지 않음</li>
-<li>광고 대행사는 수집부터 보고까지 모두 제외</li>
-<li>광고비가 빈 업체는 숨기고 값이 생기면 다시 표시</li>
-</ul></div>
-<div class="card"><h3>발송 · 비용에서 내가 정한 것</h3><ul>
-<li>묶음 발송은 사람이 보고 승인한 것만</li>
-<li>확인 창을 없애고 「발송」을 누르면 바로 접수</li>
-<li>종량 과금 API 대신 이미 쓰는 구독 하나로 통일</li>
-</ul></div>
-</div>
-</section>
-
-<section aria-labelledby="s-ba">
-<h2 id="s-ba">22. 결과 숫자</h2>
-<p>광고주 발굴과 발송 대상 판정은 실제 데이터로 시험했습니다.</p>
-<p>광고비는 추정값이고, 클릭 합이 월 검색량을 넘지 않는지로 검산했습니다.</p>
-<h4 class="stage-h">수치 정의와 센 기준<span>무엇을 어떻게 센 값인지, 표본인지 전수인지</span></h4>
-<div class="tscroll wide"><details class="fold tbl"><summary>표 보기 · 수치 정의와 센 기준 · 11행 · 숫자 / 정의 · 분모 / 센 방법 · 날짜 / 센 기준</summary><table class="stack">
-<thead><tr><th>숫자</th><th>정의 · 분모</th><th>센 방법 · 날짜</th><th>센 기준</th></tr></thead>
-<tbody>
-<tr><td data-label="숫자">866,927건</td><td data-label="정의 · 분모">광고 영역 세 곳에서 쌓은 노출</td><td data-label="센 방법 · 날짜">DB 사본의 줄 수, 2026-12-14</td><td data-label="센 기준">같은 업체의 반복 노출 포함</td></tr>
-<tr><td data-label="숫자">39,620곳</td><td data-label="정의 · 분모">도메인으로 묶은 광고주</td><td data-label="센 방법 · 날짜">DB 사본의 줄 수, 2026-12-14</td><td data-label="센 기준">나중에 제외한 업체 포함</td></tr>
-<tr><td data-label="숫자">19,885 / 36,973곳</td><td data-label="정의 · 분모">공개된 메일을 찾은 곳 ÷ 그때까지 모은 광고주</td><td data-label="센 방법 · 날짜">메일 읽기 상태로 셈, 2026-12-11</td><td data-label="센 기준">판정하기 전의 수</td></tr>
-<tr><td data-label="숫자">2,168줄</td><td data-label="정의 · 분모">제외 장부에 덧붙인 제외와 해제</td><td data-label="센 방법 · 날짜">DB 사본의 줄 수, 2026-12-14</td><td data-label="센 기준">한 업체에 여러 줄이 있을 수 있음</td></tr>
-<tr><td data-label="숫자">2,206곳</td><td data-label="정의 · 분모">2026-11-02 ~ 12-03 에 첫 메일을 보낸 업체</td><td data-label="센 방법 · 날짜">발송 장부, 2026-12-11</td><td data-label="센 기준">새 화면 전의 묶음 승인 발송</td></tr>
-<tr><td data-label="숫자">197 / 200곳</td><td data-label="정의 · 분모">쇼핑몰 사업자 정보를 읽은 한 회차에서 메일을 찾은 곳</td><td data-label="센 방법 · 날짜">실행 기록, 2026-12-10 첫 회차</td><td data-label="센 기준">한 회차에서 판정하기 전의 수</td></tr>
-<tr><td data-label="숫자">60.8% → 14.2%</td><td data-label="정의 · 분모">전문직 키워드 하나의 광고주 83곳 추정 클릭 합 ÷ 월 검색량</td><td data-label="센 방법 · 날짜">같은 회차의 값으로 고치기 전후를 다시 계산, 2026-12-04</td><td data-label="센 기준">키워드 하나의 추정 클릭</td></tr>
-<tr><td data-label="숫자">100 → 52 → 36</td><td data-label="정의 · 분모">A 등급 업체의 월 추정 광고비 합, 첫 추정을 100 으로 둠</td><td data-label="센 방법 · 날짜">겹침 수정 뒤와 키워드 상한 뒤, 2026-12-04</td><td data-label="센 기준">추정값끼리 비교. 측정 조건은 12절</td></tr>
-<tr><td data-label="숫자">잘못 통과 0건</td><td data-label="정의 · 분모">정답표 270건에서 보내면 안 되는 곳을 통과시킨 수</td><td data-label="센 방법 · 날짜">정답표 시험, 2026-12-09</td><td data-label="센 기준">측정 조건은 11절</td></tr>
-<tr><td data-label="숫자">1,648 → 463곳</td><td data-label="정의 · 분모">광고비가 비어 영업 리스트에서 숨은 업체</td><td data-label="센 방법 · 날짜">채우기 한 번의 전후, 2026-12-10</td><td data-label="센 기준">마지막 노출 시점의 순위로 잼</td></tr>
-<tr><td data-label="숫자">4번 → 1번</td><td data-label="정의 · 분모">한 곳을 보낼 때 누르는 횟수</td><td data-label="센 방법 · 날짜">코드의 화면 순서로 셈, 2026-12-10</td><td data-label="센 기준">목록이 열린 화면에서 접수까지</td></tr>
-</tbody></table></details></div>
-<div class="note"><b>오류의 방향(FP · FN).</b> 보내면 안 되는 곳에 보내는 쪽은 정답표에서 0건입니다. 보낼 수 있는 곳을 놓치는 쪽은 메일 24건, 업체 20건입니다. 둘을 같이 줄이지 못할 때는 앞쪽을 먼저 지키도록 정했습니다.</div>
-<h4 class="stage-h">전 · 후</h4>
-<div class="tscroll"><table class="ba-t stack">
-<thead><tr><th>항목</th><th>고치기 전</th><th>고친 뒤</th></tr></thead>
-<tbody>
-<tr><td data-label="항목">사업자 정보 회차</td><td data-label="고치기 전">최근 8회 중 6회가 0통</td><td data-label="고친 뒤">100곳 중 96곳, 200곳 중 197곳에서 찾음</td></tr>
-<tr><td data-label="항목">못 읽은 곳</td><td data-label="고치기 전">197곳이 「메일 없음」으로 적힘</td><td data-label="고친 뒤">「못 읽음」으로 나눠 다시 읽음</td></tr>
-<tr><td data-label="항목">광고비 추정 합</td><td data-label="고치기 전">100</td><td data-label="고친 뒤">겹침 수정 뒤 52, 키워드 상한 뒤 36</td></tr>
-<tr><td data-label="항목">광고비가 비어 숨은 업체</td><td data-label="고치기 전">1,648곳</td><td data-label="고친 뒤">463곳</td></tr>
-<tr><td data-label="항목">한 곳 보내기(코드의 화면 순서로 센 값)</td><td data-label="고치기 전">4번 누름</td><td data-label="고친 뒤">1번 누름, 1분 안 취소</td></tr>
-<tr><td data-label="항목">연락하면 안 되는 이유</td><td data-label="고치기 전">다섯 곳에 흩어짐</td><td data-label="고친 뒤">제외 장부 하나</td></tr>
-</tbody></table></div>
-</section>
-
-<section aria-labelledby="s-learn">
-<h2 id="s-learn">고친 것</h2>
-<ol class="learn">
-<li><b>실패의 이름을 원인으로 믿지 않습니다.</b>「캡차 실패」로 쌓인 기록의 원인은 꺼진 브라우저와 떨어진 API 잔액이었습니다. 실패 이유의 원문을 남기고 날짜별로 셉니다.</li>
-<li><b>모르는 것은 모른다고 저장합니다.</b>못 읽은 곳과 못 잰 광고비를 따로 두고 이유를 같이 적습니다. 그래서 다음 회차가 다시 볼 수 있습니다.</li>
-<li><b>정답이 없으면 말이 되는지 검산합니다.</b>실제 광고비는 몰라도, 추정 클릭 합을 월 검색량과 대 보면 잘못된 추정이 드러났습니다.</li>
-<li><b>확인은 보내기 직전에 코드가 다시 합니다.</b>확인 창을 줄이고, 같은 검사를 발송 직전의 코드로 옮겼습니다.</li>
+<section aria-labelledby="s-algo">
+<h2 id="s-algo">알고리즘</h2>
+<figure class="flow"><picture><source media="(max-width:1099px)" srcset="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%ED%94%8C%EB%A1%9C%EC%9A%B0-%EB%AA%A8%EB%B0%94%EC%9D%BC.svg" width="344" height="1511"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%ED%94%8C%EB%A1%9C%EC%9A%B0.svg" alt="플로우 차트. 광고주를 찾아 영업 메일을 보내기까지의 흐름. 단계마다 하는 일은 아래 번호 목록에 있습니다." width="1082" height="758" decoding="async"></picture></figure>
+<ol class="steps">
+<li>차례가 된 키워드를 SQLite 대기열에서 꺼내 검색 결과의 광고와 순위를 읽습니다. 차단이나 빈 결과가 3번 이어지면 그날 수집을 멈춥니다. 광고 링크는 열지 않습니다. 광고주에게 비용이 생기기 때문입니다.</li>
+<li>실제 광고비는 공개되지 않아 추정합니다. 검색광고 API 의 순위별 예상 비용을 클릭률 비율로 나누고, 한 키워드의 클릭 합을 월 검색량의 12.7% 로 묶습니다. 처음에는 업체마다 단독 비용을 더해 너무 컸고, 검색량과 대조해 찾아 고쳤습니다.</li>
+<li>페이지에 적힌 주소만 모읍니다. 「메일 없음」과 「못 읽음」은 다른 상태로 저장하고, 못 읽은 곳은 30일 뒤 다시 읽습니다. 최근 8회 중 6회가 0통이던 때 꺼진 수집 브라우저를 찾아, 시작할 때 먼저 살리게 고쳤습니다.</li>
+<li>주소 앞뒤의 글을 정규식으로 먼저 봅니다. 규칙이 모르는 것만 Claude 가 읽고 근거 문장을 같이 적습니다. 그 문장이 원문에 없으면 코드가 답을 버리고 「모름」으로 둡니다.</li>
+<li>업체도 따로 판정해 광고 대행사와 플랫폼을 뺍니다. 주소나 업체 중 하나라도 모르면 보내지 않습니다. 한 곳을 놓치는 것보다 엉뚱한 곳에 보내는 손해가 크기 때문입니다.</li>
+<li>수신거부 · 반송 · 폐업은 제외 장부에 줄을 더하기만 합니다. 왜 뺐고 언제 풀었는지 남기려는 것입니다. 실무자가 「발송」을 누르면 90초를 기다렸다가 처리합니다.</li>
+<li>그 사이 바뀐 것이 있을 수 있어 발송 직전에 다시 검사합니다. 본문 해시(글의 지문), 제외 장부, 이미 보낸 이력을 대조하고 하나라도 걸리면 닫습니다.</li>
 </ol>
 </section>
 
-<footer><span>다음 배치: 허위 콘텐츠 대응 엔진</span><span><a href="https://social.wanted.co.kr/community/profile/BY3FERhTHGhuUtcimdLW9B">원티드로 연락</a> · <a href="index.html">포트폴리오로 돌아가기</a></span></footer>
+<section aria-labelledby="s-result">
+<h2 id="s-result">결과</h2>
+<div class="stats">
+<div class="stat lead"><div class="v">197<small>/200곳</small></div><p class="k">한 회차에서 메일을 찾은 업체</p></div>
+<div class="stat"><div class="v">0<small>/270건</small></div><p class="k">정답표에서 잘못 통과시킨 수</p></div>
+<div class="stat"><div class="v">14.2<small>%</small></div><p class="k">추정 클릭 합 ÷ 월 검색량. 고치기 전 60.8%</p></div>
 </div>
+<p class="measured">메일 수는 <span class="nb">2026-12-10</span> 의 한 회차입니다. 정답표는 <span class="nb">2026-12-09</span> 값이며, 기준을 다듬을 때 쓴 표본이고 98건은 보류했습니다. 클릭 비율은 <span class="nb">2026-12-04</span> 전문직 키워드 하나의 값입니다. 광고비는 모두 추정입니다.</p>
+<figure class="shot"><img src="assets/%EC%9A%B4%EC%98%81%ED%99%94%EB%A9%B4-%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4-%EB%AA%A9%EB%A1%9D.webp" width="1440" height="900" loading="lazy" alt="영업 보드의 영업 리스트 화면. 왼쪽 메뉴, 필터, 예시 업체 목록, 오른쪽에 고른 업체의 상세가 보이며 광고비 금액은 회색 막대로 가려져 있습니다"><figcaption>영업 보드. 업체는 예시이고 금액은 가렸습니다.</figcaption></figure>
+</section>
 
-<script>
-(function(){
-  var tabs=[].slice.call(document.querySelectorAll('.tab'));
-  function show(i,focus){tabs.forEach(function(t,j){var on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});if(focus)tabs[i].focus();
-    try{history.replaceState(null,'','#'+tabs[i].id);}catch(e){}}
-  tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i)});t.addEventListener('keydown',function(e){
-    if(e.key==='ArrowRight'){e.preventDefault();show((i+1)%tabs.length,true)}if(e.key==='ArrowLeft'){e.preventDefault();show((i-1+tabs.length)%tabs.length,true)}});});
-  var h=(location.hash||'').slice(1);var k=tabs.findIndex?tabs.findIndex(function(t){return t.id===h}):-1;if(k>0)show(k);
-})();
-</script>
+<footer><span>다른 대표작: <a href="index.html">포트폴리오 목록</a></span><span><a href="https://social.wanted.co.kr/community/profile/BY3FERhTHGhuUtcimdLW9B">원티드로 연락</a></span></footer>
+</div>
 </body>
 </html>
