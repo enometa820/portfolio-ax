@@ -85,9 +85,11 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offse
 .dep h3{font-size:var(--fs-sub);line-height:1.4;margin:0 0 var(--s1);font-weight:700}
 .dep p{margin:0 0 var(--s1);color:var(--muted)}
 .dep .result{color:var(--ink);font-weight:600;margin:0}
-.ev{display:inline-block;margin-top:var(--s2);font-size:var(--fs-small);font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:#15171c;border-radius:999px;padding:0 var(--s2);line-height:32px}
-/* 눌리는 자리를 사례 칸 전체로 넓힌다. 버튼은 하나다 */
+.ev,.try{display:inline-block;margin-top:var(--s2);font-size:var(--fs-small);font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:#15171c;border-radius:999px;padding:0 var(--s2);line-height:32px}
+/* 사례 보기의 눌리는 자리를 칸 전체로 넓힌다. 체험하기는 그 위에 올린다 */
 .ev::after{content:"";position:absolute;inset:0}
+.try{position:relative;z-index:1;margin-left:var(--s1);color:var(--btn-ink);background:var(--btn);border-color:var(--btn)}
+.try:hover{opacity:.86}
 .ev:hover,.dep:hover .ev{border-color:var(--accent);color:var(--accent)}
 /* 라벨 줄 (대표작 쪽): WHAT / WHY / IMPACT */
 .lbl-row{display:grid;grid-template-columns:96px 1fr;gap:var(--s2);padding:var(--s2) 0;border-top:1px solid var(--line)}
