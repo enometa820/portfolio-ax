@@ -97,10 +97,10 @@
     <h2 id="work-h">업무 자동화 프로젝트</h2>
   </div>
   <div class="deck">
-<article class="card wide sky">
+<article class="card wide stack sky">
   <div class="txt"><h3>영업 리드 발굴 CRM</h3>
   <p>검색광고를 집행하는 업체를 찾아 영업 메일을 보내는 업무입니다. 업체 수집, 월 광고비 추정, 이메일 검증을 자동화했고 영업 담당자는 리스트에서 골라 발송합니다.</p>
-  <p class="res">표본 200곳 중 197곳의 이메일 확보</p>
+  <p class="res">광고주 38,763곳 수집, 18,802곳의 이메일 확보</p>
   <h4>알고리즘</h4>
 <ol class="flow" aria-label="영업 리드 발굴 CRM 플로우 차트"><li class="p"><span class="nd"><span>키워드별 검색 결과에서 광고 업체 수집</span></span></li>
 <li class="p"><span class="nd"><span>검색광고 API로 월 광고비 추정</span></span></li>
@@ -109,9 +109,9 @@
 <li class="q" data-go="아니오"><span class="nd"><span>수신거부 · 발송 이력이 있는가?</span></span><span class="ex"><small>예</small>발송 취소</span></li>
 <li class="p"><span class="nd"><span>메일 발송</span></span></li></ol>
   <a class="go" href="대표작-광고주발굴영업.html" aria-label="자세히 보기: 영업 리드 발굴 CRM">자세히 보기</a></div>
-  <figure class="shot"><figcaption>실제 운영 화면 · 업체 정보는 예시</figcaption><div class="img crm"><img src="assets/운영화면-광고주발굴-목록.webp" width="1440" height="900" alt="영업 리드 목록 화면. 업체명, 이메일, 발송 버튼이 있는 표"></div></figure>
+  <figure class="shot"><figcaption>실제 운영 화면 · 업체명과 이메일은 가림</figcaption><div class="img full"><picture><source media="(max-width:860px)" srcset="assets/실제화면-영업보드-모바일.webp"><img src="assets/실제화면-영업보드.webp" width="2160" height="1458" loading="lazy" alt="영업 보드의 광고주 발굴 화면. 수집한 광고주 수, 업종과 광고비 필터, 업체별 키워드 수와 월 광고비, 발송 버튼"></picture></div></figure>
 </article>
-<article class="card half sand">
+<article class="card wide stack sand">
   <div class="txt"><h3>허위 게시물 대응 시스템</h3>
   <p>커뮤니티와 SNS의 허위 게시물을 찾아 삭제를 요청하고 결과를 추적하는 업무입니다. 검색, 심각도 분류, 증거 캡처, 삭제 확인을 자동화했습니다.</p>
   <p class="res">대상 372건 중 295건 삭제 · 비공개</p>
@@ -123,9 +123,9 @@
 <li class="q" data-go="예"><span class="nd"><span>HTTP와 브라우저 모두 삭제 안내인가?</span></span><span class="ex"><small>로그인 창 · 403 · 429</small>판정 불가</span></li>
 <li class="p"><span class="nd"><span>OCR로 캡처 확인 후 삭제 기록</span></span></li></ol>
   <a class="go" href="대표작-허위콘텐츠대응.html" aria-label="자세히 보기: 허위 게시물 대응 시스템">자세히 보기</a></div>
-  <figure class="shot"><figcaption>실제 운영 화면</figcaption><div class="img rep"><img src="assets/운영화면-허위콘텐츠-삭제진행.webp" width="1440" height="1162" loading="lazy" alt="삭제 진행 대시보드. 대상 372건 중 295건 처리, 경로별 처리 건수"></div></figure>
+  <figure class="shot"><figcaption>실제 운영 화면</figcaption><div class="img full"><picture><source media="(max-width:860px)" srcset="assets/실제화면-허위게시물-모바일.webp"><img src="assets/실제화면-허위게시물.webp" width="1240" height="716" loading="lazy" alt="삭제 진행 대시보드. 대상 372건 중 295건 처리, 경로별 처리 건수"></picture></div></figure>
 </article>
-<article class="card half sage">
+<article class="card wide stack sage">
   <div class="txt"><h3>부정 기사 모니터링</h3>
   <p>브랜드 검색 결과에 새로 올라온 부정 기사를 확인하는 업무입니다. PC와 모바일 검색 결과를 30분마다 수집하고, 새 부정 기사와 원문이 삭제된 기사만 메신저로 알립니다.</p>
   <p class="res">원문이 삭제된 기사 4건을 검색 결과에서 제외</p>
@@ -137,15 +137,9 @@
 <li class="q" data-go="예"><span class="nd"><span>전체 이력에 없던 기사인가?</span></span><span class="ex"><small>아니오</small>알림 생략</span></li>
 <li class="p"><span class="nd"><span>메신저 알림 발송</span></span></li></ol>
   <a class="go" href="대표작-검색부정기사감시.html" aria-label="자세히 보기: 부정 기사 모니터링">자세히 보기</a></div>
-  <figure class="shot"><figcaption>예시 데이터로 재현한 화면</figcaption><div class="ui news" role="img" aria-label="검색 결과의 기사를 분류하고 신규 부정 기사를 메신저로 알리는 화면">
- <div class="main"><div class="bar2"><span class="q">예시바이오</span><em>14:30 수집</em></div>
- <ul><li><i>1</i><div><b>예시바이오, 신규 임상 1상 승인</b><small>예시경제 · 2시간 전</small></div><u>중립</u></li>
- <li class="hot"><i>2</i><div><b>예시바이오 제품 품질 논란 확산</b><small>예시일보 · 12분 전</small></div><u class="neg">부정 · 신규</u></li>
- <li><i>3</i><div><b>예시바이오 「사실과 다르다」 해명</b><small>예시뉴스 · 1시간 전</small></div><u>해명</u></li>
- <li><i>4</i><div><b>바이오 업계 3분기 실적 정리</b><small>예시매일 · 5시간 전</small></div><u>중립</u></li></ul></div>
- <div class="chat"><p>모니터링 알림</p><div class="msg"><b>신규 부정 기사 1건</b>예시바이오 제품 품질 논란 확산<br>PC 2위 · 모바일 3위<span>원문 보기</span></div><time>오후 2:31</time></div></div></figure>
+  <figure class="shot"><figcaption>실제 모니터링 화면 · 이름과 기사 내용은 가림</figcaption><div class="img full"><picture><source media="(max-width:860px)" srcset="assets/실제화면-부정기사-모바일.webp"><img src="assets/실제화면-부정기사.webp" width="1960" height="1654" loading="lazy" alt="검색어 세 개의 첫 페이지 부정 기사 수와 새로 나타난 기사 수, AI 분석 요약을 보여 주는 화면"></picture></div></figure>
 </article>
-<article class="card wide flip lilac">
+<article class="card wide stack lilac">
   <div class="txt"><h3>유튜브 섭외 CRM</h3>
   <p>전문가가 출연할 유튜브 채널을 찾아 제안 메일을 보내는 업무입니다. 채널 발굴, 메일 초안, 회신 분류, 일정 등록을 웹앱 하나로 통합했고 마케터는 채널과 초안을 검토합니다.</p>
   <p class="res">메일 초안의 근거 정확도 44% → 74%</p>
@@ -158,11 +152,7 @@
 <li class="m"><span class="nd"><span><b>담당자</b>승인 후 발송</span></span></li>
 <li class="p"><span class="nd"><span>회신 분류 · 촬영 일정 등록</span></span></li></ol>
   <a class="go" href="대표작-유튜브섭외.html" aria-label="자세히 보기: 유튜브 섭외 CRM">자세히 보기</a></div>
-  <figure class="shot"><figcaption>예시 데이터로 재현한 화면</figcaption><div class="ui yt" role="img" aria-label="섭외 메일 발송 준비 화면. 채널 목록, 메일 초안, 추천 근거와 승인 버튼">
- <div class="nav"><b>섭외 CRM</b><span>후보</span><span class="on">발송</span><span>메일</span><span>일정</span></div>
- <div class="cols"><ul><li class="on"><i>A</i><div><b>예시 경제 토크</b><small>구독자 12만 · 대담</small></div></li><li><i>B</i><div><b>예시 직장 상담소</b><small>구독자 8만 · 인터뷰</small></div></li><li><i>C</i><div><b>예시 법률 라디오</b><small>구독자 5만 · 대담</small></div></li></ul>
- <div class="mailbox"><small>제목</small><b>다음 소재로 전문가 게스트를 제안드립니다</b><p>안녕하세요, 예시 경제 토크 담당자님.</p><p>최근 전세 계약 편에 시청자 질문이 많았습니다. 후속편에서 계약 분쟁 사례를 직접 다룬 전문가의 답변을 전해 드릴 수 있습니다.</p><p>촬영 일정은 편하신 날짜에 맞추겠습니다.</p></div>
- <div class="side"><small>추천 근거</small><p>최근 영상에 게스트 대담 다수</p><p>관련 주제 댓글 질문 다수</p><span class="b1">승인</span><span class="b2">수정</span></div></div></div></figure>
+  <figure class="shot"><figcaption>실제 운영 화면 · 고객 · 채널 · 영상 정보는 가림</figcaption><div class="img full"><picture><source media="(max-width:860px)" srcset="assets/실제화면-유튜브섭외-모바일.webp"><img src="assets/실제화면-유튜브섭외.webp" width="1440" height="900" loading="lazy" alt="섭외 후보 채널 목록과 선택한 채널의 점수, 섭외 판단 버튼, 추천 근거 영상과 추천 사유"></picture></div></figure>
 </article>
 <article class="card wide butter">
   <div class="txt"><h3>보도자료 발송 자동화</h3>

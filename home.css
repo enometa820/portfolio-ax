@@ -178,3 +178,12 @@ footer{background:var(--hot);padding:0 var(--pad) 36px;font-size:15px}
 @media (max-width:1100px){.card.wide,.card.flip{grid-template-columns:minmax(0,1fr)}.card.flip .shot{order:0}.card.wide .shot{padding:0 var(--p)}.card.flip figcaption{padding-left:0}.card.wide .img,.card.wide .ui{border-radius:12px 12px 0 0;aspect-ratio:1.5}}
 @media (max-width:860px){.deck{grid-template-columns:minmax(0,1fr)}.card{border-radius:18px}.card .img,.card .ui,.card.wide .img,.card.wide .ui{aspect-ratio:1.15}.card .ui.yt,.card .ui.cap{aspect-ratio:1}.card .ui>*,.card.wide .ui>*,.card.wide .yt>*,.card.wide .press>*{font-size:3.35cqw}.card .crm img{width:330%}.flow li{grid-template-columns:minmax(0,1fr) 36%;column-gap:24px}.flow .ex:before{width:22px}.flow .nd{padding:9px 12px}.flow .q .nd{padding:9px 20px}.flow .ex{padding:6px 9px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+/* 실제 화면 카드: 위에 설명과 차트, 아래에 화면 전체 */
+.card.wide.stack{grid-template-columns:minmax(0,1fr)}
+.card.stack .txt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto auto auto 1fr;column-gap:clamp(32px,5vw,88px)}
+.card.stack .txt>*{grid-column:1}.card.stack .txt>.go{justify-self:start;align-self:start}
+.card.stack .txt>h4{grid-column:2;grid-row:1;margin:0 0 12px;align-self:end}.card.stack .txt>.flow{grid-column:2;grid-row:2/6}
+.card.wide.stack .shot{padding:0 var(--p) var(--p)}
+.card.wide .img.full{aspect-ratio:auto;border-radius:12px}.card .img.full img{display:block;width:100%;height:auto;margin:0}
+@media (max-width:1100px){.card.stack .txt{display:block}.card.stack .txt>h4{margin-top:28px}}
+@media (max-width:860px){.card.wide.stack .shot{padding:0 12px 12px}.card.stack .shot figcaption{padding:0 calc(var(--p) - 12px)}}

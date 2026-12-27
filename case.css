@@ -11,6 +11,7 @@
 .card.wide.screen .img,.card.wide.screen .ui{border-radius:14px 14px 0 0;aspect-ratio:1.8}
 .card.wide.screen .crm img{width:100%}.card.wide.screen .rep img{width:100%;margin:0}
 .card.wide.screen figcaption{padding-left:0}
+.card.wide.screen .img.full{aspect-ratio:auto;border-radius:14px 14px 0 0}.card.wide.screen .img.full img{width:100%}
 .card.wide.screen .ui>*,.card.wide.screen .yt>*,.card.wide.screen .press>*{font-size:1.72cqw}
 .card.wide.screen .cap .grid9{width:38%}
 .screen .full{display:block;width:100%;height:auto;border-radius:14px 14px 0 0}.screen figcaption{font-size:14px;color:var(--ink);margin:0 0 10px}
