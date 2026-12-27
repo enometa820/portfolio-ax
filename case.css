@@ -1,0 +1,48 @@
+/* 상세 쪽. 토큰 · 버튼 · 제품 화면 · 카드 색은 home.css 를 쓴다 */
+.case-page{background:var(--white)}
+.hot{--c:var(--hot)}.pale{--c:var(--pale)}
+.top{background:var(--c);padding:0 var(--pad);overflow:clip}
+.bar b{font-weight:800}
+.lead-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:var(--gap);align-items:end;padding:clamp(28px,6vw,88px) 0 clamp(36px,5vw,72px)}
+.case-page h1{font-size:clamp(40px,6vw,88px)}
+.lead-in p{font-size:18px}.lead-in .era{font-size:17px;margin-bottom:18px}.lead-in .meta{font-size:15px;margin-top:10px}
+.screen{display:block;background:none;border-radius:0;max-width:1120px;margin:0 auto}
+.card.wide.screen{display:block}.card.wide.screen .shot,.screen .shot{padding:0}
+.card.wide.screen .img,.card.wide.screen .ui{border-radius:14px 14px 0 0;aspect-ratio:1.8}
+.card.wide.screen .crm img{width:100%}.card.wide.screen .rep img{width:100%;margin:0}
+.card.wide.screen figcaption{padding-left:0}
+.card.wide.screen .ui>*,.card.wide.screen .yt>*,.card.wide.screen .press>*{font-size:1.72cqw}
+.card.wide.screen .cap .grid9{width:38%}
+.screen .full{display:block;width:100%;height:auto;border-radius:14px 14px 0 0}.screen figcaption{font-size:14px;color:var(--ink);margin:0 0 10px}
+main section{padding:clamp(56px,8vw,120px) var(--pad) 0}
+main h2{font-size:clamp(30px,3.6vw,52px);margin-bottom:clamp(18px,2vw,28px)}
+.closing{font-size:clamp(19px,1.7vw,24px);line-height:1.65;max-width:36em}
+#s-problem+*{text-wrap:pretty}.note{margin-top:18px;font-size:16px;color:var(--sub);max-width:44em}
+.case-page .flow{background:var(--c);border-radius:22px;padding:clamp(18px,3.4vw,52px)}
+.flow img{display:block;width:100%;max-width:1160px;height:auto;margin:0 auto}
+@media (max-width:1099px){.flow img{max-width:420px}}
+/* 390 폭에서 차트 글자가 12px 아래로 줄지 않게 패널을 화면 끝까지 넓힌다 */
+@media (max-width:480px){.case-page .flow{margin:0 calc(-1*var(--pad));border-radius:0;padding:20px 10px}}
+.case-page .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3vw,44px) clamp(28px,5vw,88px);margin-top:clamp(36px,4.5vw,64px);counter-reset:s}
+.case-page .steps li{counter-increment:s;position:relative;border:0;padding:0 0 0 48px;color:var(--ink);font-size:17px;line-height:1.7}
+.case-page .steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:700 15px/30px var(--disp);text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.stat{border-top:3px solid var(--ink);padding-top:16px}
+.stat .v{white-space:nowrap;font-weight:800;font-size:clamp(48px,5.4vw,84px);line-height:1.05;letter-spacing:-.045em}.stat small{font-size:.36em;font-weight:700;letter-spacing:-.02em;margin-left:.12em}
+.stat .k{font-weight:600;margin-top:10px}.stat .n{font-size:15px;color:var(--sub)}
+.measured{margin-top:32px;font-size:15px;color:var(--sub);max-width:52em}.nb{white-space:nowrap}
+.more{padding:32px var(--pad) 0}
+.next{display:block;margin-top:clamp(64px,9vw,130px);background:var(--c);padding:clamp(40px,5vw,72px) var(--pad);text-decoration:none}
+.next small{display:block;font-size:16px;font-weight:600;margin-bottom:8px}.next b{font-size:clamp(30px,4.6vw,66px);line-height:1.2;letter-spacing:-.035em;font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.16em;transition:text-underline-offset .3s var(--ease)}.next:hover b{text-underline-offset:.26em}
+.foot{display:flex;flex-wrap:wrap;gap:4px 28px;background:var(--ink);color:#fff;padding:22px var(--pad)}.foot a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+/* 일하는 방식 쪽 */
+.pair2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}.pair2 h3{border-top:3px solid var(--ink);padding-top:16px;margin-bottom:10px}.pair2 li,.plain li{padding:6px 0}.plain{max-width:48em}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,3vw,44px) var(--gap)}.rules b{display:block;font-size:20px;line-height:1.4;margin-bottom:6px}
+@media (max-width:860px){
+  .lead-in{grid-template-columns:minmax(0,1fr);gap:20px}.case-page h1{font-size:clamp(38px,10.6vw,72px)}
+  .case-page .steps,.stats,.pair2,.rules{grid-template-columns:minmax(0,1fr)}
+  .stat{display:grid;grid-template-columns:1fr;gap:0}
+  .card.wide.screen .img,.card.wide.screen .ui{aspect-ratio:1.15}.card.wide.screen .crm img{width:300%}.card.wide.screen .rep img{width:188%;margin:-71% 0 0 -35%}
+  .card.wide.screen .ui.yt,.card.wide.screen .ui.cap{aspect-ratio:1}.card.wide.screen .ui>*,.card.wide.screen .yt>*,.card.wide.screen .press>*{font-size:3.35cqw}.card.wide.screen .cap .grid9{width:78%}
+}
+.closing+.flow{margin-top:28px}
