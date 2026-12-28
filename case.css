@@ -83,10 +83,12 @@ main h2{font-size:clamp(30px,3.6vw,52px);margin-bottom:clamp(18px,2vw,28px)}
 .case-page main section>.flow,.case-page main section>.struct{border-top:0}
 .case-page .flow{border-radius:0;padding:clamp(18px,2.4vw,36px)}.case-page .steps{gap:0 var(--gap);margin-top:12px}.case-page .step{border-top:1px solid var(--ink);padding:20px 0 26px 48px}.case-page .step:before{top:20px}
 .stats{gap:clamp(20px,3vw,48px)}.stat{border-top:0;padding-top:0}.stat .v{font-size:clamp(42px,4.8vw,78px)}.measured{border-top:1px solid var(--ink);padding-top:16px}
-.pair2 h3,.trio h3{border-top-width:1px}.rules li{border-top:1px solid var(--ink);padding-top:16px}
+.pair2 h3,.trio h3{border-top-width:1px}.rules>li{border-top:1px solid var(--ink);padding-top:16px}.case-page main section>.rules,.case-page main section>.pair2{border-top:0;padding-top:0}
 .cover-box{aspect-ratio:16/9;max-height:calc(100svh - 40px);background:#000}.snow .cover{height:100%}.struct,.film figure img{border-radius:0}.snow{--c:#dfe8f1}
 .next{margin-top:clamp(56px,7vw,110px)}
 @media (max-width:860px){.case-page main section{display:block}.case-page main section>h2{margin-bottom:18px}.case-page .step{padding-left:44px}.lead-in .spec{grid-template-columns:minmax(0,1fr);gap:14px}.lead-in .spec li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px}}
 .snow h1{font-family:'Times New Roman',Times,serif;font-style:italic;font-weight:400;letter-spacing:-.03em}
 .pairs li:first-child{border-top:0;padding-top:0}.case-page main section>.pts.big{max-width:none}
 @media (max-width:480px){.cycle{font-size:12px;letter-spacing:-.03em}}
+.pale{--c:#e9dfca}.lead-in p.mast{font-size:15px}
+@media (max-width:860px){.lead-in p.mast{font-size:14px}.screen{overflow-x:auto}.screen .shot>img.full{width:820px;max-width:none}}

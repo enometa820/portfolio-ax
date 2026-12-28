@@ -204,16 +204,18 @@ footer{background:var(--hot);padding:0 var(--pad) 36px;font-size:15px}
 /* 작품 칸: 영상 위 재생 버튼, 제작 과정 다섯 장 */
 .stage{position:relative;width:min(calc(100% - 2*var(--pad)),calc((100svh - 40px - 76px)*16/9));aspect-ratio:16/9;margin:0 auto}
 .first .top-amb .stage video,.stage iframe{display:block;width:100%;height:100%;border:0}
-.watch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:16px;min-height:72px;padding:0 34px 0 28px;border-radius:999px;background:var(--hot);color:var(--ink);font-weight:800;font-size:clamp(17px,1.6vw,23px);text-decoration:none;white-space:nowrap;box-shadow:0 10px 34px #0006;transition:transform .25s var(--ease),background .2s}
-.watch i{border:12px solid transparent;border-left:19px solid currentColor;border-right:0}.watch:hover{transform:translate(-50%,-50%) scale(1.05);background:#fff}
-.stage .toggle{position:absolute;right:16px;bottom:16px;min-height:44px;padding:0 16px;font-size:14px;background:#000a;color:#fff}
+/* 링크가 영상 전체를 덮어 어디를 눌러도 재생된다. 보이는 것은 왼쪽 아래의 작은 글씨뿐이다 */
+.watch{position:absolute;inset:0;display:flex;align-items:flex-end;padding:clamp(18px,2.4vw,34px);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.watch span{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:#0009;backdrop-filter:blur(8px);transition:background .2s,color .2s}
+.watch i{border:5px solid transparent;border-left:8px solid currentColor;border-right:0}.watch:hover span,.watch:focus-visible span{background:#fff;color:var(--ink)}
+.stage .toggle{position:absolute;right:clamp(18px,2.4vw,34px);bottom:clamp(18px,2.4vw,34px);min-height:44px;padding:0 16px;border-radius:0;font-size:15px;font-weight:600;background:#0009;color:#fff}
 .film-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px var(--gap);align-items:end;padding:clamp(28px,3vw,44px) var(--pad) 0}.film-head h2{font-size:clamp(38px,5.6vw,88px);letter-spacing:-.045em;line-height:1.08;margin:6px 0 14px}.film-head p{color:#d9dce1}.film-head .era{color:var(--hot)}
 .cta{display:flex;gap:12px}.cta .btn{min-height:64px;padding:0 34px;font-size:19px}.hotbtn{background:var(--hot);color:var(--ink)}.hotbtn:hover{background:#fff}.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}.ghost:hover{background:#fff;color:var(--ink)}
 .making{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;padding:clamp(28px,3vw,44px) var(--pad) 0;counter-reset:m}
 .making a{display:block;color:#d9dce1;text-decoration:none;font-size:15px;line-height:1.5}.making img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:#fff;transition:transform .35s var(--ease)}.making li:first-child img,.making li:nth-child(3) img{object-fit:contain}
 .making a:hover img{transform:translateY(-6px)}.making b{display:block;color:#fff;font-size:18px;margin-top:14px;counter-increment:m}.making b:before{content:counter(m);display:inline-grid;place-items:center;width:24px;height:24px;margin-right:9px;border-radius:50%;background:var(--hot);color:var(--ink);font-size:14px}
 .legal{padding:28px var(--pad) 52px;font-size:14px;color:#a9afb8}
-@media (max-width:860px){.stage{width:100%}.watch{min-height:52px;padding:0 22px 0 18px;gap:11px}.watch i{border-width:9px;border-left-width:14px}.stage .toggle{right:10px;bottom:10px;padding:0 12px;font-size:13px}.film-head{grid-template-columns:minmax(0,1fr)}.cta .btn{flex:1;min-height:58px;padding:0 14px;font-size:17px}.making{grid-template-columns:repeat(5,62vw);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:var(--pad);padding-bottom:6px}.making li{scroll-snap-align:start}}
+@media (max-width:860px){.stage{width:100%}.watch{padding:10px;font-size:13px}.watch span{padding:0 12px;gap:8px}.stage .toggle{right:10px;bottom:10px;padding:0 12px;font-size:13px}.film-head{grid-template-columns:minmax(0,1fr)}.cta .btn{flex:1;min-height:58px;padding:0 14px;font-size:17px}.making{grid-template-columns:repeat(5,62vw);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:var(--pad);padding-bottom:6px}.making li{scroll-snap-align:start}}
 /* 로또: 잡지 펼침면. 머리줄, 큰 제목, 이야기와 화면 세 장, 직접 뽑는 휴대폰 */
 .lotto{background:#f5efe2;color:var(--ink);padding:clamp(40px,4vw,64px) var(--pad) clamp(64px,7vw,110px);overflow:clip}
 .spread{position:relative;padding:clamp(28px,4vw,60px) 0 clamp(28px,3.6vw,52px)}
@@ -250,3 +252,6 @@ footer{background:var(--hot);padding:0 var(--pad) 36px;font-size:15px}
 @media (max-width:860px){.photo{grid-template-columns:minmax(0,1fr)}.photo .compare{grid-row:auto;grid-column:auto}.mast{font-size:14px;border-top-width:5px}.mast>:nth-child(2):not(:last-child){display:none}}
 .cuts li:hover img{transform:none}
 .amb .mast h2{font-size:inherit;line-height:inherit;margin:0;flex:none}
+.end h2{font-size:clamp(44px,9.6vw,172px);line-height:1.02;letter-spacing:-.06em}
+.card .ui,.card.wide.stack .ui,.card.wide .img.full,.making img{border-radius:0}
+@media (min-width:1101px){.card.stack .txt>.go{grid-row:5;align-self:end}}
