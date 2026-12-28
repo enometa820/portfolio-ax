@@ -195,14 +195,18 @@ footer{background:var(--hot);padding:0 var(--pad) 36px;font-size:15px}
 .pts li:before{content:'';position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:currentColor}
 .photo-copy .spec{margin:24px 0 12px}.lotto .pts{margin-top:18px}.card .note{margin-top:16px;font-size:16px}
 .nb{white-space:nowrap}
-/* 크리에이티브: The Winter I Kept */
-.winter{background:#dfe8f1;padding:clamp(64px,8vw,120px) var(--pad)}
-.winter h2{font-size:clamp(42px,8.4vw,136px);letter-spacing:-.05em;line-height:1;margin:14px 0 clamp(24px,3vw,44px)}
-.winter video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#cfd9e3}
-.winter figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;font-size:15px}
-.winter .about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px var(--gap);margin-top:clamp(24px,3vw,44px)}
-.winter .btn{margin-top:24px}
-@media (max-width:860px){.winter .about{grid-template-columns:minmax(0,1fr)}.winter video{border-radius:0;width:calc(100% + 2*var(--pad));margin:0 calc(-1*var(--pad))}}
 .bar b,.bar a{white-space:nowrap}
 @media (max-width:480px){.bar span{gap:14px}.bar a,.bar b{font-size:15px}.bar{gap:12px}}
 @media (max-width:360px){.bar span{gap:10px}.bar a,.bar b{font-size:14px;letter-spacing:-.03em}}
+/* 소개 다음: 작품 영상을 자르지 않고 16:9 로 한 화면에 다 보인다 */
+.first{background:#0b0d10;color:#fff;padding-top:clamp(20px,3vw,40px)}
+.first .top-amb{margin:0;background:none}.first .top-amb video{width:min(calc(100% - 2*var(--pad)),calc((100svh - 40px - 76px)*16/9));height:auto;aspect-ratio:16/9;object-fit:contain;margin:0 auto}
+.hero{min-height:0}.hero-copy{padding:clamp(48px,9vw,132px) 0 clamp(56px,8vw,112px)}
+.strip h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;font-size:24px;letter-spacing:-.03em}.strip h2 small{font-size:15px;font-weight:400;letter-spacing:0;color:#b5b5b5}
+.work-note{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.3fr);gap:24px var(--gap);padding:28px var(--pad) 0;font-size:16px;line-height:1.6;color:#d9dce1}
+.work-note b{display:block;color:#fff;font-size:15px;margin-bottom:4px}
+.legal{padding:22px var(--pad) 48px;font-size:14px;color:#9aa0a8}
+@media (max-width:1000px){.work-note{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.work-note{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media (max-width:860px){.first .top-amb video{width:100%}}
+@media (max-width:860px){.first{padding-top:0}}

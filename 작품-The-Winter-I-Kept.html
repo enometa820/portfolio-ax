@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Winter I Kept · 이용진</title>
+<meta name="description" content="Claude Code로 기획부터 제작까지 한 60초 영상의 설계와 제작 구조입니다.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="case.css">
+</head>
+<body class="case-page snow">
+<header class="top">
+<nav class="bar" aria-label="위치"><a href="index.html"><b>이용진</b></a><span><a href="index.html#personal">개인 프로젝트</a><a href="index.html#work">업무 자동화</a></span></nav>
+<div class="lead-in"><div>
+<p class="era">크리에이티브 · 개인 작업</p>
+<h1>The Winter I Kept</h1>
+</div><div>
+<ul class="spec"><li><b>작품</b><span>인텔리전트 아이웨어를 기억을 간직하는 물건으로 해석한 60초 영상입니다.</span></li><li><b>이야기</b><span>그녀가 혼자 묻고, 안경이 대답합니다.</span></li><li><b>질감</b><span>현재는 오래된 필름, 기억은 VHS로 나눴습니다.</span></li></ul>
+<p class="meta">Claude Code · Blender · Python · OpenCV · JavaScript · FLUX.2 klein · Stable Audio 3 · Magenta RealTime 2</p>
+<p class="acts"><a class="btn" href="https://youtu.be/wAdOT3WrhLY">YouTube에서 전체 보기</a></p>
+</div></div>
+<img class="cover" src="film/winter.jpg" width="1600" height="900" alt="엔딩 장면. 제목 The Winter I Kept 아래에 푸른 렌즈의 안경이 놓여 있고, 렌즈 안에 두 사람이 서 있습니다">
+</header>
+<main class="film">
+<section aria-labelledby="w-scene">
+<h2 id="w-scene">장면</h2>
+<div class="scenes"><figure><img src="film/s1.webp" width="1100" height="619" loading="lazy" alt="닮은 뒷모습이 눈보라 속으로 멀어집니다"><figcaption>닮은 뒷모습이 눈보라 속으로 멀어집니다</figcaption></figure><figure><img src="film/s2.webp" width="1100" height="619" loading="lazy" alt="“Was that you?” 방금, 너였어?"><figcaption>“Was that you?” 방금, 너였어?</figcaption></figure><figure><img src="film/s3.webp" width="1100" height="619" loading="lazy" alt="안경을 쓰면 렌즈 안에 두 사람이 있습니다"><figcaption>안경을 쓰면 렌즈 안에 두 사람이 있습니다</figcaption></figure><figure><img src="film/s4.webp" width="1100" height="619" loading="lazy" alt="기억이 함께였던 순간으로 거슬러 갑니다"><figcaption>기억이 함께였던 순간으로 거슬러 갑니다</figcaption></figure><figure><img src="film/s5.webp" width="1100" height="619" loading="lazy" alt="“I kept it for you.” 내가 간직해 뒀어"><figcaption>“I kept it for you.” 내가 간직해 뒀어</figcaption></figure><figure><img src="film/s6.webp" width="1100" height="619" loading="lazy" alt="안경 속에 함께였던 두 사람이 남아 있습니다"><figcaption>안경 속에 함께였던 두 사람이 남아 있습니다</figcaption></figure></div>
+</section>
+<section aria-labelledby="w-design">
+<h2 id="w-design">문제 정의와 설계</h2>
+<ul class="pairs"><li><p>이미지 AI는 컷마다 제품의 형태와 로고를 다르게 그릴 수 있습니다.</p><p>제품은 3D 모델 하나로 만들어 모든 컷에 씁니다.</p></li><li><p>소리와 화면을 따로 만들면 편집에서 하나씩 맞춰야 합니다.</p><p>곡에서 나온 신호가 화면을 직접 움직입니다.</p></li><li><p>재료마다 질감이 달라 한 영상으로 보이지 않습니다.</p><p>필름과 VHS 처리를 마지막에 한 번에 입힙니다.</p></li><li><p>완성 화질로는 수정할 때마다 오래 걸립니다.</p><p>저해상도로 구성을 정한 뒤 완성 화질로 렌더링합니다.</p></li></ul>
+</section>
+<section aria-labelledby="w-build">
+<h2 id="w-build">제작 구조</h2>
+<div class="struct"><ul class="lanes"><li><b>제품</b><ol><li>상품 사진 수집<small>공식 웹페이지</small></li><li>치수 측정<small>OpenCV</small></li><li>3D 모델링<small>Blender</small></li></ol></li><li><b>음악</b><ol><li>음원 생성<small>Magenta · Stable Audio</small></li><li>샘플 편집<small>CC0 녹음 포함</small></li><li>작곡<small>JavaScript</small></li></ol></li><li><b>데이터</b><ol><li>날씨 기록 수집<small>Open-Meteo</small></li><li>신호 추출<small>바람 · 눈 · 킥</small></li><li>움직임 계산<small>Python</small></li></ol></li><li><b>인물</b><ol><li>가상 인물 생성<small>FLUX.2 klein</small></li><li>컷 선택<small>인원 · 옷 · 구도 확인</small></li><li>3D 안경 합성<small>Blender · Python</small></li></ol></li></ul><div class="join"><p><b>합성</b>렌더링한 장면에 눈, 필름, VHS 질감을 입힙니다.</p><p><b>검증</b>자동 검사 뒤 사람이 보고 확정합니다.</p></div></div><div class="trio"><div><h3>사람</h3><ul class="pts"><li>주제, 이야기, 대사를 정합니다.</li><li>곡과 장면을 고르고 연출을 확정합니다.</li></ul></div><div><h3>Claude Code</h3><ul class="pts"><li>모델링, 작곡, 움직임, 합성 코드를 작성합니다.</li><li>대화로 받은 수정 사항을 코드에 반영합니다.</li></ul></div><div><h3>생성 AI</h3><ul class="pts"><li>악기 음원과 가상 인물, 천의 질감을 만듭니다.</li><li>결과를 자르고 가공해 재료로 씁니다.</li></ul></div></div>
+</section>
+<section aria-labelledby="w-model">
+<h2 id="w-model">모델링</h2>
+<div class="duo"><figure><img src="film/outline.webp" width="1400" height="928" loading="lazy" alt="사진에서 추출한 윤곽"><figcaption>사진에서 추출한 윤곽</figcaption></figure><figure><img src="film/model.webp" width="1100" height="618" loading="lazy" alt="Blender 모델"><figcaption>Blender 모델</figcaption></figure><figure><img src="film/cam.webp" width="1100" height="619" loading="lazy" alt="영상에 쓴 장면 · 카메라"><figcaption>영상에 쓴 장면 · 카메라</figcaption></figure><figure><img src="film/top.webp" width="1100" height="619" loading="lazy" alt="영상에 쓴 장면 · 위에서 본 형태"><figcaption>영상에 쓴 장면 · 위에서 본 형태</figcaption></figure></div><ul class="pts"><li>공식 상품 페이지의 정면 · 측면 · 사선 사진을 참고했습니다.</li><li>OpenCV로 윤곽을 추출하고, 렌즈 폭과 다리 길이를 기준으로 mm로 환산했습니다.</li><li>거리 함수(SDF)로 몸통을 만들어 Blender로 옮겼습니다.</li><li>카메라, LED, 힌지, 다리 안팎의 글자는 따로 만들었습니다.</li></ul><p class="note">상품 사진은 치수를 재는 데만 썼고 영상에는 나오지 않습니다. 치수는 사진에서 잰 값이라 실물과 다를 수 있습니다.</p>
+</section>
+<section aria-labelledby="w-sound">
+<h2 id="w-sound">음악과 데이터</h2>
+<figure class="signal"><img src="film/signal.webp" width="1400" height="788" loading="lazy" alt="바람, 눈, 킥, 피아노, 오르간, 저음의 크기가 시간에 따라 변하는 그래프. 23초쯤 안경을 쓰는 순간부터 악기 소리가 커집니다"><figcaption>실제 영상에 넣은 값으로 그린 신호</figcaption></figure><ul class="pts"><li>AI로 만든 음원과 CC0 녹음을 잘라 JavaScript로 작곡했습니다.</li><li>악기별 소리 크기를 프레임마다 숫자로 뽑아 화면에 연결했습니다.</li><li>아오모리의 바람과 눈 기록이 천과 눈을 움직입니다.</li><li>안경을 쓰는 순간 비트가 시작되고 렌즈 안이 푸르고 또렷해집니다.</li></ul><p class="note">영상의 1초가 기록의 1시간입니다. 날씨는 Open-Meteo의 재분석 자료이며 관측소 실측값이 아닙니다.</p>
+</section>
+<section aria-labelledby="w-comp">
+<h2 id="w-comp">합성</h2>
+<div class="scenes"><figure><img src="film/face.webp" width="1100" height="619" loading="lazy" alt="가상 인물에 3D 안경을 씌운 장면"><figcaption>가상 인물에 3D 안경을 씌운 장면</figcaption></figure><figure><img src="film/lens.webp" width="1100" height="619" loading="lazy" alt="렌즈 안에만 보이는 두 사람"><figcaption>렌즈 안에만 보이는 두 사람</figcaption></figure><figure><img src="film/vhs.webp" width="1100" height="619" loading="lazy" alt="VHS 질감의 기억"><figcaption>VHS 질감의 기억</figcaption></figure></div><div class="trio"><div><h3>인물</h3><ul class="pts"><li>FLUX.2 klein으로 가상 인물을 만들었습니다.</li><li>두 사람의 옷은 검은 롱코트로 통일했습니다.</li></ul></div><div><h3>안경</h3><ul class="pts"><li>이미지 AI가 그린 안경이 아니라 직접 만든 3D 모델입니다.</li><li>눈 사이 거리로 크기를 맞추고 얼굴에 지는 그늘을 더했습니다.</li></ul></div><div><h3>질감</h3><ul class="pts"><li>현재에는 필름의 입자, 먼지, 긁힘을 입혔습니다.</li><li>기억에는 VHS의 색 번짐과 줄 어긋남을 입혔습니다.</li></ul></div></div>
+</section>
+<section aria-labelledby="w-loop">
+<h2 id="w-loop">반복과 검증</h2>
+<ol class="cycle"><li>생성</li><li>자동 검사</li><li>사람이 판단</li><li>기준으로 기록</li><li>수정</li></ol><p class="note">수정한 결과는 자동 검사부터 다시 거칩니다.</p><figure class="seefig"><img src="film/see.webp" width="1400" height="510" loading="lazy" alt="검사 도구의 출력 화면"><figcaption>검사 도구의 출력 화면</figcaption></figure><div class="trio"><div><h3>자동 검사</h3><ul class="pts"><li>규격: 해상도, 프레임, 길이</li><li>안전: 화면이 번쩍이는 횟수</li><li>오류: 빈 화면, 멈춘 구간, 소리의 최대치</li></ul></div><div><h3>사람이 판단하는 것</h3><ul class="pts"><li>이야기가 이어지는가</li><li>제품의 형태가 상품 사진과 맞는가</li><li>소리와 화면이 함께 움직이는가</li></ul></div><div><h3>기준으로 기록</h3><ul class="pts"><li>피드백을 원인과 규칙으로 적어 문서로 관리합니다.</li><li>다음 작업에서 Claude Code가 이 문서를 먼저 읽습니다.</li></ul></div></div>
+</section>
+<p class="legal2">인물은 AI로 만든 가상 인물입니다. 젠틀몬스터 · Google · Samsung과 제휴하거나 의뢰받은 영상이 아닌 개인 작업입니다.</p>
+</main>
+<a class="next pale" href="index.html#personal"><small>다음 프로젝트</small><b>Ambient</b></a>
+<footer class="foot"><a href="index.html">포트폴리오 홈</a><a href="https://social.wanted.co.kr/community/profile/BY3FERhTHGhuUtcimdLW9B">원티드로 연락하기</a></footer>
+</body>
+</html>
