@@ -37,7 +37,7 @@
 <figure class="flow"><picture><source media="(max-width:1099px)" srcset="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%ED%94%8C%EB%A1%9C%EC%9A%B0-%EB%AA%A8%EB%B0%94%EC%9D%BC.svg" width="344" height="1511"><img src="assets/archify/%EA%B4%91%EA%B3%A0%EC%A3%BC%EB%B0%9C%EA%B5%B4%EC%98%81%EC%97%85-%ED%94%8C%EB%A1%9C%EC%9A%B0.svg" alt="플로우 차트. 광고주를 찾아 영업 메일을 보내기까지의 흐름. 단계마다 하는 일은 아래 번호 목록에 있습니다." width="1082" height="758" decoding="async"></picture></figure>
 <ol class="steps">
 <li class="step"><h3>광고 업체 수집</h3><ul class="pts"><li>키워드별 검색 결과에서 광고와 순위를 읽습니다.</li><li>광고 링크는 열지 않습니다. 광고주에게 비용이 생기기 때문입니다.</li><li>차단이나 빈 결과가 이어지면 그날 수집을 멈춥니다.</li></ul></li>
-<li class="step"><h3>월 광고비 추정</h3><ul class="pts"><li>검색광고 API의 순위별 예상 비용을 클릭률로 나눠 계산합니다.</li><li>업체마다 따로 더해 크게 나오던 추정값을 월 검색량에 맞춰 고쳤습니다.</li></ul></li>
+<li class="step"><h3>월 광고비 추정</h3><ul class="pts"><li>순위별 예상 비용을 구하고, 클릭 비율과 월 검색량으로 상한을 둡니다.</li><li>업체마다 따로 더해 크게 나오던 추정값을 월 검색량에 맞춰 고쳤습니다.</li></ul></li>
 <li class="step"><h3>이메일 수집</h3><ul class="pts"><li>페이지에 공개된 주소만 모읍니다.</li><li>「이메일 없음」과 「못 읽음」을 나눠 저장하고, 못 읽은 곳은 나중에 다시 읽습니다.</li></ul></li>
 <li class="step"><h3>이메일 검증</h3><ul class="pts"><li>주소 앞뒤의 글을 정규식으로 먼저 확인합니다.</li><li>규칙으로 정할 수 없는 것만 Claude가 읽고 근거 문장을 적습니다.</li><li>근거 문장이 원문에 없으면 「모름」으로 둡니다.</li></ul></li>
 <li class="step"><h3>업체 검증</h3><ul class="pts"><li>광고 대행사와 플랫폼을 뺍니다.</li><li>주소나 업체 중 하나라도 확실하지 않으면 보내지 않습니다.</li></ul></li>
@@ -50,7 +50,7 @@
 <h2 id="s-result">결과</h2>
 <div class="stats">
 <div class="stat lead"><div class="v">18,802<small>곳</small></div><p class="k">이메일을 확보한 광고주. 수집한 광고주는 38,763곳</p></div>
-<div class="stat"><div class="v">0<small>/270건</small></div><p class="k">사람이 확인한 표본에서 잘못 통과시킨 이메일</p></div>
+<div class="stat"><div class="v">0<small>/270건</small></div><p class="k">정답표에서 잘못 통과시킨 메일 · 업체</p></div>
 <div class="stat"><div class="v">14.2<small>%</small></div><p class="k">월 검색량 대비 추정 클릭 비율. 중복 합산을 고쳐 60.8%에서 낮아짐</p></div>
 </div>
 <div class="measured"><h3>측정 조건</h3><ul class="pts"><li>광고주와 이메일 수: 2026년 10월부터 12월까지 모은 자료를 영업 보드에서 센 값</li><li>정답표: <span class="nb">2026-12-09</span> 값. 기준을 다듬을 때 쓴 표본이고, 98건은 보류</li><li>클릭 비율: <span class="nb">2026-12-04</span> 전문직 키워드 하나의 값</li><li>광고비: 모두 추정값</li></ul></div>
