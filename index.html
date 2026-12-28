@@ -24,46 +24,54 @@
     <div class="hero-side">
       <p class="role">AI 업무 자동화 엔지니어 (AX)</p>
       <ul class="spec">
-        <li><b>경력</b><span>개발 2026.06 ~</span></li>
+        <li><b>경력</b><span>광고대행사 AX 엔지니어 2026.08 ~<br>개발 시작 2026.06</span></li>
         <li><b>업무</b><span>영업 리드 발굴, 온라인 평판 모니터링, 보도자료 발송, 유튜브 섭외</span></li>
-        <li><b>기술</b><span>LLM, 데이터 파이프라인</span></li>
+        <li><b>창작</b><span>데이터와 소리로 움직이는 영상, <span class="nb">라이브 비주얼 앱</span></span></li>
         <li><b>학력</b><span>고등학교 졸업<br>학점은행제 컴퓨터공학 과정 <span class="nb">(2026.12 ~)</span></span></li>
       </ul>
-      <p class="acts"><a class="btn" href="#work">업무 자동화 프로젝트</a><a class="btn line" href="https://social.wanted.co.kr/community/profile/BY3FERhTHGhuUtcimdLW9B">원티드로 연락하기</a></p>
+      <p class="acts"><a class="btn" href="#creative">작품 보기</a><a class="btn" href="#work">업무 자동화 보기</a><a class="btn line" href="https://social.wanted.co.kr/community/profile/BY3FERhTHGhuUtcimdLW9B">원티드로 연락하기</a></p>
     </div>
   </div>
 </header>
 
 <div class="first" id="creative">
-  <section class="top-amb" aria-label="크리에이티브 The Winter I Kept">
-    <video data-auto src="film/winter.mp4" poster="film/winter.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="눈보라 속으로 멀어지는 뒷모습, 안경 렌즈 안에 서 있는 두 사람, 함께였던 겨울의 기억이 이어지는 장면"></video>
-    <div class="strip"><h2>The Winter I Kept<small>내가 간직한 겨울 · 60초 영상 · 개인 작업</small></h2>
-    <p class="links"><button type="button" class="toggle">재생</button><a class="go" href="작품-The-Winter-I-Kept.html">제작 과정 보기</a><a class="go" href="https://youtu.be/wAdOT3WrhLY">YouTube에서 전체 보기</a></p></div>
-    <ul class="work-note">
-      <li><b>작품</b>기억을 간직하는 안경의 이야기입니다.</li>
-      <li><b>대사</b>“Was that you?” 방금, 너였어?<br>“I kept it for you.” 내가 간직해 뒀어.</li>
-      <li><b>데이터</b>아오모리의 바람 · 눈 기록과 곡의 소리가 화면을 움직입니다.</li>
-      <li><b>제작</b>Claude Code · Blender · Python · FLUX.2 klein · <span class="nb">Stable Audio 3</span> · <span class="nb">Magenta RealTime 2</span></li>
-    </ul>
-    <p class="legal">인물은 AI로 만든 가상 인물입니다. 젠틀몬스터 · Google · Samsung과 무관한 개인 작업입니다.</p>
+  <section class="top-amb" aria-labelledby="film-h">
+    <div class="stage" id="film-stage">
+      <video data-auto src="film/winter.mp4" poster="film/winter.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="눈보라 속으로 멀어지는 뒷모습, 안경 렌즈 안에 서 있는 두 사람, 함께였던 겨울의 기억이 이어지는 장면"></video>
+      <a class="watch" id="film-watch" href="https://youtu.be/wAdOT3WrhLY"><i aria-hidden="true"></i>소리와 함께 보기</a>
+      <button type="button" class="toggle">재생</button>
+    </div>
+    <p class="mast"><span>크리에이티브</span><span>개인 작업</span><span>Claude Code · Blender · Python · JavaScript · FLUX.2 klein</span></p>
+    <div class="film-head">
+      <div><h2 id="film-h">The Winter I Kept</h2>
+      <p class="lede">“Was that you?” 방금, 너였어?<br>“I kept it for you.” 내가 간직해 뒀어.</p><p>기억을 간직하는 안경의 이야기, 60초 영상</p></div>
+      <p class="cta"><a class="btn hotbtn" href="작품-The-Winter-I-Kept.html">제작 과정 보기</a><a class="btn ghost" href="https://youtu.be/wAdOT3WrhLY">YouTube</a></p>
+    </div>
+    <ol class="making">
+      <li><a href="작품-The-Winter-I-Kept.html#w-model"><img src="film/outline.webp" width="1400" height="928" loading="lazy" alt=""><b>치수 측정</b><span>상품 사진에서 윤곽과 치수를 추출</span></a></li>
+      <li><a href="작품-The-Winter-I-Kept.html#w-model"><img src="film/model.webp" width="1100" height="618" loading="lazy" alt=""><b>3D 모델링</b><span>Blender로 안경 제작</span></a></li>
+      <li><a href="작품-The-Winter-I-Kept.html#w-sound"><img src="film/signal.webp" width="1400" height="788" loading="lazy" alt=""><b>음악과 데이터</b><span>곡과 날씨 기록을 움직임에 연결</span></a></li>
+      <li><a href="작품-The-Winter-I-Kept.html#w-comp"><img src="film/face.webp" width="1100" height="619" loading="lazy" alt=""><b>인물과 안경</b><span>가상 인물에 3D 안경을 합성</span></a></li>
+      <li><a href="작품-The-Winter-I-Kept.html#w-loop"><img src="film/vhs.webp" width="1100" height="619" loading="lazy" alt=""><b>질감과 검증</b><span>필름과 VHS를 입히고 자동 검사</span></a></li>
+    </ol>
+    <p class="legal">Claude Code와 대화하며 만들었습니다. 인물은 AI로 만든 가상 인물이고, 젠틀몬스터 · Google · Samsung과 무관한 개인 작업입니다.</p>
   </section>
 </div>
 
 <main>
 <section class="amb" id="personal" aria-labelledby="personal-h">
-  <h2 id="personal-h">개인 프로젝트</h2>
+  <div class="mast"><h2 id="personal-h">개인 프로젝트</h2><span>Mac 앱 · 개발 중</span><span>Electron · Web Audio · WebGL · Web MIDI</span></div>
   <h3>Ambient</h3>
   <figure class="play"><video data-auto src="ambient/data.mp4" poster="ambient/data.jpg" width="1440" height="810" muted loop playsinline preload="none" aria-label="Ambient 연주 화면. 왼쪽에서 지진 데이터를 노브에 연결하면 오른쪽 입자 영상이 움직이는 화면"></video>
   <figcaption>지진 데이터로 영상을 움직이는 화면<button type="button" class="toggle">재생</button></figcaption></figure>
   <div class="intro">
-    <p class="lead">음악을 만들면<br>영상이 된다</p>
+    <p class="lede">음악을 만들면<br>영상이 된다</p>
     <div><ul class="pts">
       <li>앰비언트 음악을 만들면서 라이브 비주얼까지 연주하는 Mac 앱입니다.</li>
       <li>소리와 화면이 같은 이벤트를 받아 동시에 반응합니다.</li>
       <li>지진 · 태양풍 · 조석 · 날씨 데이터를 노브에 연결할 수 있습니다.</li>
       <li>앱은 개발 중이고, 웹에서 체험판을 써 볼 수 있습니다.</li>
     </ul>
-    <p class="tech">Electron · Web Audio AudioWorklet · WebGL(Three.js) · Web MIDI</p>
     <p class="acts"><a class="btn" href="https://ambient-instrument.vercel.app/play/">체험판 웹버전</a><a class="btn line" id="amb-intro" href="https://youtu.be/OEmT4gtwqMc">소개 영상 보기</a><a class="go" href="https://ambient-instrument.vercel.app">소개 페이지</a></p>
     <p class="note">체험판은 컴퓨터의 Chrome에서 열어 주세요. 소개 영상의 내레이션은 AI 음성입니다.</p></div>
   </div>
@@ -79,36 +87,68 @@
   </div>
 </section>
 
-<section class="lotto" aria-labelledby="lotto-h">
-  <div class="txt">
-    <h3 id="lotto-h">로또 번호 추천 · 당첨 확인 앱</h3>
-    <ul class="pts">
-      <li>추첨통에서 공이 튀어나오며 번호를 추천하는 모바일 웹앱입니다.</li>
-      <li>용지 마킹 가이드를 따라 실제 용지를 칠합니다.</li>
-      <li>QR로 당첨을 확인하고 기록을 남깁니다.</li>
+<section class="photo" id="photo" aria-labelledby="creative-h">
+  <p class="mast"><span>이전 경력</span><span>2015 ~ 2026</span><span>Photoshop · Capture One</span></p>
+  <div class="photo-copy">
+    <h2 id="creative-h">제품 사진<br>촬영 · 보정</h2>
+    <p class="lede">형태와 색을 맞추고 기준과 다른 곳을 찾아 고쳤습니다.</p>
+    <ul class="spec">
+      <li><b>경력</b><span>스튜디오 2015 ~ 2018, 프리랜서 2020 ~ 2026</span></li>
+      <li><b>작업</b><span>의류 제품 사진 촬영과 보정</span></li>
     </ul>
-    <p class="tech">Next.js · TypeScript · Canvas · Supabase · PWA</p><p class="acts"><a class="btn" href="https://family-lotto-demo.vercel.app">데모 체험</a><a class="go" href="대표작-종이용지로또앱.html" aria-label="자세히 보기: 로또 번호 추천 · 당첨 확인 앱">자세히 보기</a></p>
+    <a class="go" href="https://enometa820.github.io/retouch-portfolio/">사진 포트폴리오 보기</a>
   </div>
-  <div class="live" id="lotto">
-    <div class="face" data-view="idle">
-      <canvas aria-hidden="true"></canvas>
-      <div class="top"><p class="t" id="lotto-title">오늘의 추천 번호</p><p id="lotto-round"></p></div>
-      <p class="cheer" id="lotto-cheer" aria-hidden="true"></p>
-      <ol id="lotto-games" aria-label="추천 번호 다섯 게임"></ol>
-      <button type="button" id="lotto-draw">번호 뽑기</button>
+  <div class="compare" id="compare">
+    <img src="photo/before.webp" width="600" height="1200" alt="촬영 원본: 마네킹에 입힌 흰 니트">
+    <img class="after" src="photo/after.webp" width="600" height="1200" alt="보정 뒤: 마네킹을 지우고 흰 배경에 분리한 흰 니트">
+    <span class="lab l">보정 뒤</span><span class="lab r">촬영 원본</span>
+    <input type="range" min="0" max="100" value="50" aria-label="촬영 원본과 보정 뒤 비교하기">
+    <span class="handle" aria-hidden="true"></span>
+  </div>
+  <ul class="cuts">
+    <li><img src="photo/2.webp" width="500" height="500" loading="lazy" alt="겨자색 반팔 셔츠 상품 사진"></li>
+    <li><img src="photo/3.webp" width="500" height="500" loading="lazy" alt="검은색 재킷 상품 사진"></li>
+    <li><img src="photo/4.webp" width="500" height="500" loading="lazy" alt="남색 파자마 세트 상품 사진"></li>
+  </ul>
+</section>
+
+<section class="lotto" aria-labelledby="lotto-h">
+  <p class="mast"><span>개인 프로젝트</span><span>모바일 웹앱</span><span>Next.js · TypeScript · Canvas · Supabase · PWA</span></p>
+  <div class="spread">
+    <h3 id="lotto-h">로또 번호 추천<br>당첨 확인 앱</h3>
+    <p class="balls" aria-hidden="true"><i>7</i><i>14</i><i>23</i><i>34</i><i>45</i></p>
+  </div>
+  <div class="mag">
+    <div class="story">
+      <p class="lede">매주 판매점에서 용지를 칠하는 가족을 위해 만들었습니다.</p>
+      <ul class="pts">
+        <li>추첨통에서 공이 튀어나오며 번호를 추천합니다.</li>
+        <li>당첨 예측은 넣지 않았습니다.</li>
+      </ul>
+      <p class="acts"><a class="btn hotbtn" href="https://family-lotto-demo.vercel.app">데모 체험</a><a class="btn line" href="대표작-종이용지로또앱.html" aria-label="자세히 보기: 로또 번호 추천 · 당첨 확인 앱">자세히 보기</a></p>
+      <ol class="plates"><li><i role="img" aria-label="실제 용지와 같은 배열로 번호를 칠하는 화면"></i><b>따라 칠하기</b></li><li><i role="img" aria-label="용지의 QR을 찍어 당첨을 확인한 화면"></i><b>QR 당첨 확인</b></li><li><i role="img" aria-label="구매와 당첨 기록 화면"></i><b>구매 기록</b></li></ol>
+    </div>
+    <div class="live" id="lotto">
+      <div class="face" data-view="idle">
+        <canvas aria-hidden="true"></canvas>
+        <div class="top"><p class="t" id="lotto-title">오늘의 추천 번호</p><p id="lotto-round"></p></div>
+        <p class="cheer" id="lotto-cheer" aria-hidden="true"></p>
+        <ol id="lotto-games" aria-label="추천 번호 다섯 게임"></ol>
+        <button type="button" id="lotto-draw">번호 뽑기</button>
+      </div>
     </div>
   </div>
-  <div class="phones" role="img" aria-label="로또 앱 화면 세 장: 따라 칠하기, 당첨 확인, 기록"><i></i><i></i><i></i></div>
 </section>
 
 <section class="work" id="work" aria-labelledby="work-h">
+  <p class="mast"><span>업무</span><span>광고대행사 AX 엔지니어</span><span>Python · Next.js · Claude · Supabase</span></p>
   <div class="work-head">
-    <p class="era">2026 ~ 현재 · AX 엔지니어</p>
     <h2 id="work-h">업무 자동화 프로젝트</h2>
+    <p class="lede">수집과 분류, 확인은 시스템이 하고 고르고 승인하는 일은 담당자가 합니다.</p>
   </div>
   <div class="deck">
 <article class="card wide stack sky">
-  <div class="txt"><h3>영업 리드 발굴 CRM</h3>
+  <div class="txt"><p class="mast"><span>01</span><span>Python · SQLite · Next.js · 검색광고 API</span></p><h3>영업 리드 발굴 CRM</h3>
   <ul class="spec">
     <li><b>업무</b><span>검색광고를 집행하는 업체를 찾아 영업 메일을 보냅니다.</span></li>
     <li><b>자동화</b><span>업체 수집, 월 광고비 추정, 이메일 검증</span></li>
@@ -126,7 +166,7 @@
   <figure class="shot"><figcaption>실제 운영 화면 · 업체명과 이메일은 가림</figcaption><div class="img full"><picture><source media="(max-width:860px)" srcset="assets/실제화면-영업보드-모바일.webp"><img src="assets/실제화면-영업보드.webp" width="2160" height="1458" loading="lazy" alt="영업 보드의 광고주 발굴 화면. 수집한 광고주 수, 업종과 광고비 필터, 업체별 키워드 수와 월 광고비, 발송 버튼"></picture></div></figure>
 </article>
 <article class="card wide stack sand">
-  <div class="txt"><h3>허위 게시물 대응 시스템</h3>
+  <div class="txt"><p class="mast"><span>02</span><span>Python · Playwright · Claude · OCR</span></p><h3>허위 게시물 대응 시스템</h3>
   <ul class="spec">
     <li><b>업무</b><span>커뮤니티와 SNS의 허위 게시물을 찾아 삭제를 요청하고 결과를 추적합니다.</span></li>
     <li><b>자동화</b><span>검색, 심각도 분류, 증거 캡처, 삭제 확인</span></li>
@@ -136,7 +176,7 @@
   <h4>알고리즘</h4>
 <ol class="flow" aria-label="허위 게시물 대응 시스템 플로우 차트"><li class="p"><span class="nd"><span>Playwright로 게시물 전문 수집 · 캡처</span></span></li>
 <li class="p"><span class="nd"><span>Claude가 5개 항목 채점</span></span></li>
-<li class="q" data-go="예"><span class="nd"><span>합계 5점 이상인가?</span></span><span class="ex"><small>3 ~ 4점</small>담당자 검토</span></li>
+<li class="q" data-go="예"><span class="nd"><span>합계 5점 이상인가?</span></span><span class="ex"><small>3 ~ 4점: 담당자 검토</small>2점 이하: 제외</span></li>
 <li class="m"><span class="nd"><span><b>담당자</b>삭제 요청 승인</span></span></li>
 <li class="q" data-go="예"><span class="nd"><span>HTTP와 브라우저 모두 삭제 안내인가?</span></span><span class="ex"><small>로그인 창 · 403 · 429</small>판정 불가</span></li>
 <li class="p"><span class="nd"><span>OCR로 캡처 확인 후 삭제 기록</span></span></li></ol>
@@ -144,12 +184,12 @@
   <figure class="shot"><figcaption>실제 운영 화면</figcaption><div class="img full"><picture><source media="(max-width:860px)" srcset="assets/실제화면-허위게시물-모바일.webp"><img src="assets/실제화면-허위게시물.webp" width="1240" height="716" loading="lazy" alt="삭제 진행 대시보드. 대상 372건 중 295건 처리, 경로별 처리 건수"></picture></div></figure>
 </article>
 <article class="card wide stack sage">
-  <div class="txt"><h3>부정 기사 모니터링</h3>
+  <div class="txt"><p class="mast"><span>03</span><span>Python · Headless Chrome · Claude · 스케줄러</span></p><h3>부정 기사 모니터링</h3>
   <ul class="spec">
     <li><b>업무</b><span>브랜드 검색 결과에 새로 올라온 부정 기사를 확인합니다.</span></li>
     <li><b>자동화</b><span>30분마다 PC · 모바일 검색 결과 수집, 기사 논조 분류</span></li>
     <li><b>알림</b><span>새 부정 기사와 원문이 삭제된 기사만 메신저로 보냅니다.</span></li>
-    <li class="res"><b>결과</b><span>원문이 삭제된 기사 4건을 검색 결과에서 제외</span></li>
+    <li class="res"><b>결과</b><span>원문이 삭제된 기사 4건을 신고해 검색 결과에서 제외</span></li>
   </ul>
   <h4>알고리즘</h4>
 <ol class="flow" aria-label="부정 기사 모니터링 플로우 차트"><li class="p"><span class="nd"><span>Headless Chrome으로 검색 결과 수집</span></span></li>
@@ -162,12 +202,12 @@
   <figure class="shot"><figcaption>실제 모니터링 화면 · 이름과 기사 내용은 가림</figcaption><div class="img full"><picture><source media="(max-width:860px)" srcset="assets/실제화면-부정기사-모바일.webp"><img src="assets/실제화면-부정기사.webp" width="1960" height="1654" loading="lazy" alt="검색어 세 개의 첫 페이지 부정 기사 수와 새로 나타난 기사 수, AI 분석 요약을 보여 주는 화면"></picture></div></figure>
 </article>
 <article class="card wide stack lilac">
-  <div class="txt"><h3>유튜브 섭외 CRM</h3>
+  <div class="txt"><p class="mast"><span>04</span><span>Python · Next.js · Supabase · Claude</span></p><h3>유튜브 섭외 CRM</h3>
   <ul class="spec">
     <li><b>업무</b><span>전문가가 출연할 유튜브 채널을 찾아 제안 메일을 보냅니다.</span></li>
     <li><b>자동화</b><span>채널 발굴, 메일 초안, 회신 분류, 일정 등록</span></li>
     <li><b>담당자</b><span>웹앱에서 채널과 메일 초안을 검토합니다.</span></li>
-    <li class="res"><b>결과</b><span>메일 초안의 근거 정확도 <span class="nb">44% → 74%</span></span></li>
+    <li class="res"><b>결과</b><span>근거가 정확한 메일 초안 <span class="nb">44% → 74%</span></span></li>
   </ul>
   <h4>알고리즘</h4>
 <ol class="flow" aria-label="유튜브 섭외 CRM 플로우 차트"><li class="p"><span class="nd"><span>YouTube Data API로 채널 수집</span></span></li>
@@ -180,8 +220,8 @@
   <a class="go" href="대표작-유튜브섭외.html" aria-label="자세히 보기: 유튜브 섭외 CRM">자세히 보기</a></div>
   <figure class="shot"><figcaption>실제 운영 화면 · 고객 · 채널 · 영상 정보는 가림</figcaption><div class="img full"><picture><source media="(max-width:860px)" srcset="assets/실제화면-유튜브섭외-모바일.webp"><img src="assets/실제화면-유튜브섭외.webp" width="1440" height="900" loading="lazy" alt="섭외 후보 채널 목록과 선택한 채널의 점수, 섭외 판단 버튼, 추천 근거 영상과 추천 사유"></picture></div></figure>
 </article>
-<article class="card wide butter">
-  <div class="txt"><h3>보도자료 발송 자동화</h3>
+<article class="card wide stack butter">
+  <div class="txt"><p class="mast"><span>05</span><span>Python · Gmail API · SMTP · IMAP · 구글 시트</span></p><h3>보도자료 발송 자동화</h3>
   <ul class="spec">
     <li><b>업무</b><span>고객사의 보도자료를 기자에게 메일로 보냅니다.</span></li>
     <li><b>자동화</b><span>기자 연락처 수집, 주소 검증, 개별 발송, 반송 모니터링, 결과 리포트</span></li>
@@ -205,10 +245,11 @@
 </section>
 
 <section class="core" id="core" aria-labelledby="core-h">
+  <p class="mast"><span>기반 도구</span><span>공용 패키지</span><span>Node.js · Python · Chrome DevTools Protocol</span></p>
   <h2 id="core-h">브라우저 자동화 · 데이터 수집</h2>
   <div class="deck">
 <article class="card half ice">
-  <div class="txt"><h3>캡차 처리 모듈</h3>
+  <div class="txt"><p class="mast"><span>06</span><span>Node.js · Python · Chrome DevTools Protocol · Claude 비전</span></p><h3>캡차 처리 모듈</h3>
   <ul class="spec">
     <li><b>문제</b><span>로그인과 데이터 수집 자동화가 캡차에서 멈췄습니다.</span></li>
     <li><b>해결</b><span>저장소 다섯 곳에 중복돼 있던 코드를 공용 패키지로 통합했습니다.</span></li>
@@ -226,7 +267,7 @@
  <ol><li><b>감지</b>이미지 선택형</li><li><b>인식</b>4번, 7번, 9번</li><li><b>입력</b>3칸 선택</li><li class="ok"><b>검증</b>통과 확인</li></ol></div></figure>
 </article>
 <article class="card half teal">
-  <div class="txt"><h3>공용 데이터 수집 엔진</h3>
+  <div class="txt"><p class="mast"><span>07</span><span>Python · SQLite · Next.js · YouTube Data API</span></p><h3>공용 데이터 수집 엔진</h3>
   <ul class="spec">
     <li><b>문제</b><span>재시도, API 할당량 관리, 중단 지점 재개를 수집기마다 따로 구현했습니다.</span></li>
     <li><b>해결</b><span>세 기능을 엔진 하나로 표준화했습니다.</span></li>
@@ -249,30 +290,6 @@
  <li><span>영상 댓글</span><s style="--v:0%"></s><u>대기</u></li></ul></div></figure>
 </article>
   </div>
-</section>
-
-<section class="photo" id="photo" aria-labelledby="creative-h">
-  <div class="photo-copy">
-    <p class="era">2015 ~ 2026 · 이전 경력</p>
-    <h2 id="creative-h">제품 사진<br>촬영 · 보정</h2>
-    <ul class="spec">
-      <li><b>경력</b><span>스튜디오 3년, 프리랜서 6년</span></li>
-      <li><b>작업</b><span>의류 제품 사진 촬영과 보정</span></li>
-    </ul>
-    <a class="go" href="https://enometa820.github.io/retouch-portfolio/">사진 포트폴리오 보기</a>
-  </div>
-  <div class="compare" id="compare">
-    <img src="photo/before.webp" width="600" height="1200" alt="촬영 원본: 마네킹에 입힌 흰 니트">
-    <img class="after" src="photo/after.webp" width="600" height="1200" alt="보정 뒤: 마네킹을 지우고 흰 배경에 분리한 흰 니트">
-    <span class="lab l">보정 뒤</span><span class="lab r">촬영 원본</span>
-    <input type="range" min="0" max="100" value="50" aria-label="촬영 원본과 보정 뒤 비교하기">
-    <span class="handle" aria-hidden="true"></span>
-  </div>
-  <ul class="cuts">
-    <li><img src="photo/2.webp" width="500" height="500" loading="lazy" alt="겨자색 반팔 셔츠 상품 사진"></li>
-    <li><img src="photo/3.webp" width="500" height="500" loading="lazy" alt="검은색 재킷 상품 사진"></li>
-    <li><img src="photo/4.webp" width="500" height="500" loading="lazy" alt="남색 파자마 세트 상품 사진"></li>
-  </ul>
 </section>
 
 <section class="end" id="contact">

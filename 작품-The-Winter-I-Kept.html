@@ -13,15 +13,13 @@
 <body class="case-page snow">
 <header class="top">
 <nav class="bar" aria-label="위치"><a href="index.html"><b>이용진</b></a><span><a href="index.html#personal">개인 프로젝트</a><a href="index.html#work">업무 자동화</a></span></nav>
-<div class="lead-in"><div>
-<p class="era">크리에이티브 · 개인 작업</p>
+<div class="lead-in">
+<p class="mast"><span>크리에이티브</span><span>개인 작업 · 60초 영상</span><span>Claude Code · Blender · Python · OpenCV · JavaScript</span></p>
 <h1>The Winter I Kept</h1>
-</div><div>
-<ul class="spec"><li><b>작품</b><span>인텔리전트 아이웨어를 기억을 간직하는 물건으로 해석한 60초 영상입니다.</span></li><li><b>이야기</b><span>그녀가 혼자 묻고, 안경이 대답합니다.</span></li><li><b>질감</b><span>현재는 오래된 필름, 기억은 VHS로 나눴습니다.</span></li></ul>
-<p class="meta">Claude Code · Blender · Python · OpenCV · JavaScript · FLUX.2 klein · Stable Audio 3 · Magenta RealTime 2</p>
-<p class="acts"><a class="btn" href="https://youtu.be/wAdOT3WrhLY">YouTube에서 전체 보기</a></p>
-</div></div>
-<img class="cover" src="film/winter.jpg" width="1600" height="900" alt="엔딩 장면. 제목 The Winter I Kept 아래에 푸른 렌즈의 안경이 놓여 있고, 렌즈 안에 두 사람이 서 있습니다">
+<p class="lede">그녀가 혼자 묻고, 안경이 대답합니다.</p>
+<ul class="spec"><li><b>작품</b><span>인텔리전트 아이웨어를 기억을 간직하는 물건으로 해석했습니다.</span></li><li><b>대사</b><span>“Was that you?” 방금, 너였어?<br>“I kept it for you.” 내가 간직해 뒀어.</span></li><li><b>질감</b><span>현재는 오래된 필름, 기억은 VHS로 나눴습니다.</span></li><li><b>생성 AI</b><span>FLUX.2 klein · Stable Audio 3 · Magenta RealTime 2</span></li></ul>
+</div>
+<div class="cover-box"><video class="cover" id="film" src="film/full.mp4" poster="film/winter.jpg" width="1600" height="900" controls playsinline preload="metadata" aria-label="The Winter I Kept 전체 영상, 60초"></video></div>
 </header>
 <main class="film">
 <section aria-labelledby="w-scene">
@@ -42,7 +40,7 @@
 </section>
 <section aria-labelledby="w-sound">
 <h2 id="w-sound">음악과 데이터</h2>
-<figure class="signal"><img src="film/signal.webp" width="1400" height="788" loading="lazy" alt="바람, 눈, 킥, 피아노, 오르간, 저음의 크기가 시간에 따라 변하는 그래프. 23초쯤 안경을 쓰는 순간부터 악기 소리가 커집니다"><figcaption>실제 영상에 넣은 값으로 그린 신호</figcaption></figure><ul class="pts"><li>AI로 만든 음원과 CC0 녹음을 잘라 JavaScript로 작곡했습니다.</li><li>악기별 소리 크기를 프레임마다 숫자로 뽑아 화면에 연결했습니다.</li><li>아오모리의 바람과 눈 기록이 천과 눈을 움직입니다.</li><li>안경을 쓰는 순간 비트가 시작되고 렌즈 안이 푸르고 또렷해집니다.</li></ul><p class="note">영상의 1초가 기록의 1시간입니다. 날씨는 Open-Meteo의 재분석 자료이며 관측소 실측값이 아닙니다.</p>
+<div class="synced"><figure class="signal"><div class="graph" id="graph"><img src="film/signal.webp" width="1400" height="788" loading="lazy" alt="바람, 눈, 킥, 피아노, 오르간, 저음의 크기가 시간에 따라 변하는 그래프. 23초쯤 안경을 쓰는 순간부터 악기 소리가 커집니다"><i id="head" aria-hidden="true"></i></div><figcaption>실제 영상에 넣은 값으로 그린 신호. 그래프를 누르면 그 장면부터 재생합니다.</figcaption></figure></div><p class="acts"><button type="button" class="btn hotbtn" id="wear">안경을 쓰는 순간부터 보기</button></p><ul class="pts"><li>AI로 만든 음원과 CC0 녹음을 잘라 JavaScript로 작곡했습니다.</li><li>악기별 소리 크기를 프레임마다 숫자로 뽑아 화면에 연결했습니다.</li><li>아오모리의 바람과 눈 기록이 천과 눈을 움직입니다.</li><li>안경을 쓰는 순간 비트가 또렷해지고 렌즈 안이 푸르고 또렷해집니다.</li></ul><p class="note">영상의 1초가 기록의 1시간입니다. 날씨는 Open-Meteo의 재분석 자료이며 관측소 실측값이 아닙니다.</p>
 </section>
 <section aria-labelledby="w-comp">
 <h2 id="w-comp">합성</h2>
@@ -56,5 +54,19 @@
 </main>
 <a class="next pale" href="index.html#personal"><small>다음 프로젝트</small><b>Ambient</b></a>
 <footer class="foot"><a href="index.html">포트폴리오 홈</a><a href="https://social.wanted.co.kr/community/profile/BY3FERhTHGhuUtcimdLW9B">원티드로 연락하기</a></footer>
+<script>
+(() => {
+  // 그래프 그림에서 0초와 60초가 놓인 가로 자리(1400 폭 기준)
+  const A = 407 / 1400, B = 1356 / 1400;
+  const v = document.getElementById('film'), g = document.getElementById('graph'), h = document.getElementById('head');
+  const draw = () => { h.style.left = `${(A + (B - A) * (v.currentTime / 60)) * 100}%`; if (!v.paused) requestAnimationFrame(draw); };
+  const go = (s) => { v.currentTime = Math.min(59.5, Math.max(0, s)); v.play().catch(() => {}); };
+  v.addEventListener('play', draw); v.addEventListener('seeked', draw); draw();
+  const pip = () => document.body.classList.toggle('mini', !v.paused && v.parentElement.getBoundingClientRect().bottom < 0);
+  addEventListener('scroll', pip, { passive: true }); v.addEventListener('play', pip); v.addEventListener('pause', pip);
+  g.addEventListener('click', (e) => { const r = g.getBoundingClientRect(); go((((e.clientX - r.left) / r.width) - A) / (B - A) * 60); });
+  document.getElementById('wear').addEventListener('click', () => go(22.5));
+})();
+</script>
 </body>
 </html>

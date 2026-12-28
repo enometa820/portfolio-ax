@@ -19,6 +19,19 @@
     }, { threshold: 0.3 }).observe(v);
   });
 
+  /* 작품 영상: 누르면 그 자리에서 소리와 함께 전체를 재생한다. 새 탭 열기는 그대로 둔다 */
+  $('film-watch').addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/wAdOT3WrhLY?autoplay=1&rel=0';
+    f.title = 'The Winter I Kept 전체 영상';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    $('film-stage').replaceChildren(f);
+    f.focus({ preventScroll: true });
+  });
+
   /* 소개 영상: 누르면 큰 화면 자리에서 소리와 함께 재생한다. 새 탭 열기는 그대로 둔다 */
   $('amb-intro').addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
