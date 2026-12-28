@@ -195,3 +195,14 @@ footer{background:var(--hot);padding:0 var(--pad) 36px;font-size:15px}
 .pts li:before{content:'';position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:currentColor}
 .photo-copy .spec{margin:24px 0 12px}.lotto .pts{margin-top:18px}.card .note{margin-top:16px;font-size:16px}
 .nb{white-space:nowrap}
+/* 크리에이티브: The Winter I Kept */
+.winter{background:#dfe8f1;padding:clamp(64px,8vw,120px) var(--pad)}
+.winter h2{font-size:clamp(42px,8.4vw,136px);letter-spacing:-.05em;line-height:1;margin:14px 0 clamp(24px,3vw,44px)}
+.winter video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#cfd9e3}
+.winter figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;font-size:15px}
+.winter .about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px var(--gap);margin-top:clamp(24px,3vw,44px)}
+.winter .btn{margin-top:24px}
+@media (max-width:860px){.winter .about{grid-template-columns:minmax(0,1fr)}.winter video{border-radius:0;width:calc(100% + 2*var(--pad));margin:0 calc(-1*var(--pad))}}
+.bar b,.bar a{white-space:nowrap}
+@media (max-width:480px){.bar span{gap:14px}.bar a,.bar b{font-size:15px}.bar{gap:12px}}
+@media (max-width:360px){.bar span{gap:10px}.bar a,.bar b{font-size:14px;letter-spacing:-.03em}}

@@ -13,7 +13,7 @@
 <body>
 
 <header class="hero">
-  <nav class="bar"><b>이용진</b><span><a href="#personal">개인 프로젝트</a><a href="#work">업무 자동화</a></span></nav>
+  <nav class="bar"><b>이용진</b><span><a href="#creative">크리에이티브</a><a href="#personal">개인 프로젝트</a><a href="#work">업무 자동화</a></span></nav>
   <div class="hero-copy">
     <h1>반복 업무를<br>AI로 자동화합니다</h1>
     <div class="hero-side">
@@ -36,7 +36,29 @@
 </header>
 
 <main>
-<section class="photo" id="creative" aria-labelledby="creative-h">
+<section class="winter" id="creative" aria-labelledby="winter-h">
+  <p class="era">2026 · 크리에이티브 · 개인 작업</p>
+  <h2 id="winter-h">The Winter I Kept</h2>
+  <figure class="play"><video data-auto src="film/winter.mp4" poster="film/winter.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="눈밭에 놓인 안경. 렌즈 안에 두 사람이 서 있고, 함께였던 겨울의 기억이 스쳐 지나가는 장면"></video>
+  <figcaption>일부 장면<button type="button" class="toggle">재생</button></figcaption></figure>
+  <div class="about">
+    <ul class="spec">
+      <li><b>작품</b><span>겨울을 간직한 안경의 이야기, 60초</span></li>
+      <li><b>데이터</b><span>아오모리의 바람 · 눈 기록이 화면을 움직입니다.</span></li>
+      <li><b>음악</b><span>소리마다 맡은 움직임이 있습니다.</span></li>
+      <li><b>제작</b><span>Blender · Python · FLUX.2 klein · Stable Audio 3 · Magenta RealTime 2</span></li>
+    </ul>
+    <div>
+      <ul class="pts">
+        <li>등장인물은 AI로 만든 가상 인물입니다.</li>
+        <li>젠틀몬스터 · Google · Samsung과 제휴하지 않은 개인 작업입니다.</li>
+      </ul>
+      <a class="btn" href="https://youtu.be/wAdOT3WrhLY">YouTube에서 전체 보기</a>
+    </div>
+  </div>
+</section>
+
+<section class="photo" id="photo" aria-labelledby="creative-h">
   <div class="photo-copy">
     <p class="era">2015 ~ 2026 · 이전 경력</p>
     <h2 id="creative-h">제품 사진<br>촬영 · 보정</h2>
@@ -75,14 +97,13 @@
     </ul>
     <p class="tech">Electron · Web Audio AudioWorklet · WebGL(Three.js) · Web MIDI</p>
     <p class="acts"><a class="btn" href="https://ambient-instrument.vercel.app/play/">체험판 웹버전</a><a class="btn line" id="amb-intro" href="https://youtu.be/OEmT4gtwqMc">소개 영상 보기</a><a class="go" href="https://ambient-instrument.vercel.app">소개 페이지</a></p>
-    <p class="note">체험판은 컴퓨터의 Chrome에서 열어 주세요. 소개 영상은 3분 19초이고, 내레이션은 AI 음성입니다.</p></div>
+    <p class="note">체험판은 컴퓨터의 Chrome에서 열어 주세요. 소개 영상의 내레이션은 AI 음성입니다.</p></div>
   </div>
   <div class="piece">
     <a class="still" href="https://youtu.be/xV7ViSnyrhU" tabindex="-1" aria-hidden="true"><img src="ambient/piece.jpg" alt="" loading="lazy"></a>
     <div><h4>나를 깨우러 내가 왔다</h4><p class="en" lang="en">I Came to Wake Myself</p>
     <ul class="pts">
-      <li>Ambient와 함께 만든 첫 작품입니다.</li>
-      <li>10분 길이의 전자음악과 데이터 아트 필름입니다.</li>
+            <li>Ambient와 만든 10분 길이의 전자음악 · 데이터 아트 필름입니다.</li>
       <li>곡에서 추출한 신호가 육면체를 움직입니다.</li>
       <li>Blender Cycles로 렌더링했습니다.</li>
     </ul>
