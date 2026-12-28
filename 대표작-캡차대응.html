@@ -17,7 +17,10 @@
 <p class="era">브라우저 자동화</p>
 <h1>캡차 처리 모듈</h1>
 </div><div>
-<p>로그인과 데이터 수집 자동화가 캡차에서 멈추는 문제를 해결한 모듈입니다. 저장소 다섯 곳에 중복돼 있던 코드를 공용 패키지로 통합했습니다.</p>
+<ul class="spec">
+    <li><b>문제</b><span>로그인과 데이터 수집 자동화가 캡차에서 멈췄습니다.</span></li>
+    <li><b>해결</b><span>저장소 다섯 곳에 중복돼 있던 코드를 공용 패키지로 통합했습니다.</span></li>
+    </ul>
 <p class="meta">Node.js · Python · Chrome DevTools Protocol · Claude 비전</p>
 <p class="meta">2026.11 ~ 12 설계 · 운영</p>
 
@@ -29,7 +32,7 @@
 <main>
 <section aria-labelledby="s-problem">
 <h2 id="s-problem">문제</h2>
-<p class="closing">로그인과 수집 자동화가 캡차에서 멈췄습니다. 캡차 도구는 저장소 다섯 곳에 복사돼 있어, 한 곳을 고치면 나머지가 낡았습니다. 그래서 설치형 패키지 하나로 모으고 푸는 순서를 다시 설계했습니다.</p>
+<ul class="pts big"><li>로그인과 데이터 수집 자동화가 캡차에서 멈췄습니다.</li><li>캡차 도구가 저장소 다섯 곳에 복사돼 있어, 한 곳을 고쳐도 나머지는 그대로였습니다.</li><li>설치형 패키지 하나로 모으고 처리 순서를 다시 설계했습니다.</li></ul>
 <p class="note">대상은 우리 계정과 승인된 자동화입니다. 본인 확인과 2단계 인증은 사람이 합니다.</p>
 </section>
 
@@ -37,13 +40,13 @@
 <h2 id="s-algo">알고리즘</h2>
 <figure class="flow"><picture><source media="(max-width:1099px)" srcset="assets/archify/%EC%BA%A1%EC%B0%A8%EB%8C%80%EC%9D%91-%ED%94%8C%EB%A1%9C%EC%9A%B0-%EB%AA%A8%EB%B0%94%EC%9D%BC.svg" width="344" height="1181"><img src="assets/archify/%EC%BA%A1%EC%B0%A8%EB%8C%80%EC%9D%91-%ED%94%8C%EB%A1%9C%EC%9A%B0.svg" alt="플로우 차트. 캡차를 만났을 때의 처리 흐름. 단계마다 하는 일은 아래 번호 목록에 있습니다." width="1082" height="664" decoding="async"></picture></figure>
 <ol class="steps">
-<li>CDP(크롬을 밖에서 조종하는 통로)로 탭 안의 iframe 주소와 위젯을 조회합니다. 캡차를 찾은 탭의 주소를 풀이 단계에 그대로 넘깁니다. 찾은 탭과 푼 탭이 달라 통과로 잘못 끝나던 오류를 이렇게 고쳤습니다.</li>
-<li>슬라이더는 다른 단계와 섞지 않습니다. AI 비전(그림을 읽는 모델)이 빈자리를 읽고, 코드가 마우스를 누른 채 옮깁니다. 안 맞으면 3번까지 다시 끌고 사람에게 넘깁니다. 슬라이더 화면에 체크박스 단계를 돌리면 「캡차 없음」을 통과로 셀 수 있기 때문입니다.</li>
-<li>JavaScript 의 click() 은 코드가 만든 합성 이벤트입니다. 브라우저가 isTrusted 값을 false 로 적어 캡차가 무시합니다. 그래서 CDP 로 브라우저의 입력 단계에서 마우스 이벤트를 만듭니다. 이렇게 만든 클릭은 사람이 누른 것과 같은 신뢰 이벤트가 됩니다.</li>
-<li>이미지 문제는 역할을 나눴습니다. Claude 비전은 고를 칸 번호만 답하고, 좌표 계산과 클릭은 Node.js 코드가 맡습니다. 모델은 라운드마다 한 번만 부르고, 누르는 동작은 늘 같습니다.</li>
-<li>통과는 캡차가 페이지에 적는 응답값으로 판정합니다. 슬라이더는 성공 표시를 봅니다. 실행이 정상으로 끝난 것과 캡차가 풀린 것은 다릅니다. 안 풀린 화면을 통과로 세던 오류를 찾아 이 기준으로 고쳤습니다.</li>
-<li>안 풀리면 다음 단으로 넘어가되 자동 시도는 3단에서 멈춥니다. 유료 풀이 서비스는 하루 비용 상한이나 연속 실패 3회에서 호출을 끊습니다. 막힌 화면에서 시간과 비용을 계속 쓰지 않게 하려는 것입니다.</li>
-<li>자동 단이 다 실패하면 사람에게 알리고, 캡차가 화면에서 사라지는지 주기로 확인합니다. 풀리면 하던 작업을 잇고, 시간이 넘으면 멈춥니다.</li>
+<li class="step"><h3>캡차 감지</h3><ul class="pts"><li>CDP(크롬을 밖에서 조종하는 통로)로 탭 안의 iframe과 위젯을 조회합니다.</li><li>캡차를 찾은 탭의 주소를 풀이 단계에 그대로 넘깁니다.</li><li>찾은 탭과 푼 탭이 달라 통과로 잘못 끝나던 오류를 고쳤습니다.</li></ul></li>
+<li class="step"><h3>슬라이더 처리</h3><ul class="pts"><li>AI 비전(그림을 읽는 모델)이 빈자리를 찾고, 코드가 마우스를 끌어 옮깁니다.</li><li>맞지 않으면 다시 시도하고, 그래도 안 되면 사람에게 넘깁니다.</li></ul></li>
+<li class="step"><h3>체크박스 처리</h3><ul class="pts"><li>JavaScript의 click()은 캡차가 사람의 클릭으로 인정하지 않습니다.</li><li>CDP로 브라우저의 입력 단계에서 마우스 이벤트를 만듭니다.</li></ul></li>
+<li class="step"><h3>이미지 문제 처리</h3><ul class="pts"><li>Claude 비전은 고를 칸 번호만 답합니다.</li><li>좌표 계산과 클릭은 Node.js 코드가 맡습니다.</li></ul></li>
+<li class="step"><h3>통과 확인</h3><ul class="pts"><li>캡차가 페이지에 적는 응답값으로 판정합니다. 슬라이더는 성공 표시를 봅니다.</li><li>안 풀린 화면을 통과로 세던 오류를 이 기준으로 고쳤습니다.</li></ul></li>
+<li class="step"><h3>재시도 제한</h3><ul class="pts"><li>안 풀리면 다음 방법으로 넘어가고, 자동 시도는 3단계에서 멈춥니다.</li><li>유료 풀이 서비스는 비용 상한에 닿거나 실패가 이어지면 호출을 끊습니다.</li></ul></li>
+<li class="step"><h3>담당자 호출</h3><ul class="pts"><li>자동 처리가 모두 실패하면 담당자에게 알립니다.</li><li>캡차가 풀리면 멈췄던 작업을 이어서 합니다.</li></ul></li>
 </ol>
 </section>
 
@@ -54,7 +57,7 @@
 <div class="stat"><div class="v">3<small>종류</small></div><p class="k">통과로 잘못 세던 오류를 찾아 고침</p></div>
 <div class="stat"><div class="v">0.2<small>px</small></div><p class="k">시험 페이지에서 슬라이더를 놓은 위치의 오차</p></div>
 </div>
-<p class="measured">복사본 수는 <span class="nb">2026-12-15</span> 기준입니다. 위치 오차는 <span class="nb">2026-12-20</span> 에 시험 페이지를 headless Chrome 으로 열어 잰 값입니다.</p>
+<div class="measured"><h3>측정 조건</h3><ul class="pts"><li>저장소 수: <span class="nb">2026-12-15</span> 기준</li><li>위치 오차: <span class="nb">2026-12-20</span>에 시험 페이지를 headless Chrome으로 열어 잰 값</li></ul></div>
 </section>
 
 </main>

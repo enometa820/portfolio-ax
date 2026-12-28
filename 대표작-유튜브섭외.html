@@ -17,7 +17,11 @@
 <p class="era">섭외 자동화 · LLM 메일 초안</p>
 <h1>유튜브 섭외 CRM</h1>
 </div><div>
-<p>전문가가 출연할 유튜브 채널을 찾아 제안 메일을 보내는 업무입니다. 채널 발굴, 메일 초안, 회신 분류, 일정 등록을 웹앱 하나로 통합했고 마케터는 채널과 초안을 검토합니다.</p>
+<ul class="spec">
+    <li><b>업무</b><span>전문가가 출연할 유튜브 채널을 찾아 제안 메일을 보냅니다.</span></li>
+    <li><b>자동화</b><span>채널 발굴, 메일 초안, 회신 분류, 일정 등록</span></li>
+    <li><b>담당자</b><span>웹앱에서 채널과 메일 초안을 검토합니다.</span></li>
+    </ul>
 <p class="meta">Python · Next.js · Supabase · Claude · SMTP · POP3</p>
 <p class="meta">2026.10 ~ 12 운영 · 운영 문서와 함께 인계 중</p>
 
@@ -27,20 +31,20 @@
 <main>
 <section aria-labelledby="s-problem">
 <h2 id="s-problem">문제</h2>
-<p class="closing">실무자가 채널을 손으로 찾아 같은 메일을 돌렸습니다. 시트에 적은 134곳 중 섭외가 진행된 곳은 6곳이었습니다. 왜 골랐고 왜 거절됐는지 남지 않아 다음 섭외에 쓸 수 없었습니다.</p>
+<ul class="pts big"><li>실무자가 채널을 손으로 찾아 같은 메일을 돌렸습니다.</li><li>고른 이유와 거절된 이유가 남지 않아 다음 섭외에 쓸 수 없었습니다.</li></ul>
 </section>
 
 <section aria-labelledby="s-algo">
 <h2 id="s-algo">알고리즘</h2>
 <figure class="flow"><picture><source media="(max-width:1099px)" srcset="assets/archify/%EC%9C%A0%ED%8A%9C%EB%B8%8C%EC%84%AD%EC%99%B8-%ED%94%8C%EB%A1%9C%EC%9A%B0-%EB%AA%A8%EB%B0%94%EC%9D%BC.svg" width="344" height="1633"><img src="assets/archify/%EC%9C%A0%ED%8A%9C%EB%B8%8C%EC%84%AD%EC%99%B8-%ED%94%8C%EB%A1%9C%EC%9A%B0.svg" alt="플로우 차트. 채널 하나를 섭외하는 흐름. 단계마다 하는 일은 아래 번호 목록에 있습니다." width="1082" height="692" decoding="async"></picture></figure>
 <ol class="steps">
-<li>YouTube Data API 로 채널을 찾고, 최근 영상의 조회수와 출연 형식으로 거릅니다. 쇼츠 위주이거나 혼자 진행하는 채널은 게스트로 나갈 수 없어 먼저 뺍니다.</li>
-<li>Claude 는 확신이 0.9 이상인 「섭외 안 함」만 거릅니다. 섭외 대상까지 고르게 한 시험에서는 사람과의 일치도(kappa)가 0.42로, 통과선 0.6에 못 미쳤습니다. 그래서 고르는 일은 맡기지 않았습니다.</li>
-<li>실무자의 선택과 이유는 라벨로 저장합니다. 이 라벨로 로지스틱 회귀(계수를 읽을 수 있는 단순한 분류 모델)를 다시 학습해 다음 추천 점수에 씁니다.</li>
-<li>초안은 Claude 가 쓰고, 경력과 소개는 코드가 설정 파일에서 넣습니다. AI 가 없는 사건 경험을 지어낸 초안이 나온 뒤 이렇게 고쳤습니다. 코드가 필수 칸 · 금지어 · 근거 개수를 보고, 걸리면 3번까지 다시 쓰게 합니다.</li>
-<li>제안 메일은 실무자가 승인해야 나갑니다. 웹 화면에는 발송 코드를 두지 않고, 따로 도는 처리기만 SMTP 로 보냅니다. 승인을 거치지 않은 메일이 나갈 길을 없앤 것입니다.</li>
-<li>본문을 보내다 끊기면 「모름」으로 두고 다시 보내지 않습니다. 7일 동안 회신이 없으면 재발송 초안을 3번까지 만들고, 이것도 승인을 받습니다.</li>
-<li>회신에 날짜가 있을 때만 Claude Haiku 를 부릅니다. 코드는 근거 문장이 원문에 있고 그 날짜를 담았는지, 제안하는 말투가 아닌지 다시 봅니다. 처음 방식은 10건 중 5건이 틀려서 이 검사를 넣어 고쳤습니다.</li>
+<li class="step"><h3>채널 수집</h3><ul class="pts"><li>YouTube Data API로 채널을 찾습니다.</li><li>쇼츠 위주이거나 혼자 진행하는 채널은 먼저 뺍니다.</li></ul></li>
+<li class="step"><h3>후보 정리</h3><ul class="pts"><li>Claude는 섭외 대상이 아닌 것이 확실한 채널만 뺍니다.</li><li>섭외할 채널을 고르는 시험은 통과선에 못 미쳐, 선택은 담당자에게 맡겼습니다.</li></ul></li>
+<li class="step"><h3>담당자 선택</h3><ul class="pts"><li>담당자의 선택과 이유를 저장합니다.</li><li>이 기록으로 로지스틱 회귀(단순한 분류 모델)를 다시 학습해 다음 추천 점수에 씁니다.</li></ul></li>
+<li class="step"><h3>메일 초안 작성</h3><ul class="pts"><li>초안은 Claude가 쓰고, 경력과 소개는 코드가 설정 파일에서 넣습니다.</li><li>필수 항목 · 금지어 · 근거를 검사하고, 걸리면 다시 쓰게 합니다.</li><li>AI가 없는 사건 경험을 지어낸 뒤 이렇게 고쳤습니다.</li></ul></li>
+<li class="step"><h3>발송 승인</h3><ul class="pts"><li>담당자가 승인한 메일만 나갑니다.</li><li>웹 화면과 발송 처리기를 나눠, 승인 없이 보낼 길을 없앴습니다.</li></ul></li>
+<li class="step"><h3>재발송 관리</h3><ul class="pts"><li>발송 중에 끊기면 「모름」으로 두고 다시 보내지 않습니다.</li><li>일주일 동안 회신이 없으면 재발송 초안을 만들고, 이것도 승인을 받습니다.</li></ul></li>
+<li class="step"><h3>회신 분류와 일정 등록</h3><ul class="pts"><li>회신에 날짜가 있을 때만 Claude Haiku가 읽습니다.</li><li>코드가 원문의 날짜와 말투를 다시 확인해, 일정을 잘못 등록하던 오류를 고쳤습니다.</li></ul></li>
 </ol>
 </section>
 
@@ -51,7 +55,7 @@
 <div class="stat"><div class="v">0<small>건</small></div><p class="k">회신 54통 시험에서 잘못 등록한 일정</p></div>
 <div class="stat"><div class="v">104→30<small>초</small></div><p class="k">초안이 화면에 뜨기까지</p></div>
 </div>
-<p class="measured">초안은 <span class="nb">2026-10-28</span> 에 같은 50편으로 비교했고 AI 가 채점했습니다. 일정은 <span class="nb">2026-11-11</span> 시험이며 확정 회신은 8건입니다. 초안 시간은 <span class="nb">2026-10-27</span> 에 한 건을 잰 값입니다.</p>
+<div class="measured"><h3>측정 조건</h3><ul class="pts"><li>초안: <span class="nb">2026-10-28</span>에 같은 50편으로 비교하고 AI가 채점</li><li>일정: <span class="nb">2026-11-11</span> 시험, 확정 회신은 8건</li><li>초안 시간: <span class="nb">2026-10-27</span>에 한 건을 잰 값</li></ul></div>
 </section>
 
 </main>

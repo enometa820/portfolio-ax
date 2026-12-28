@@ -17,7 +17,11 @@
 <p class="era">평판 관리 · 게시물 분류</p>
 <h1>허위 게시물 대응 시스템</h1>
 </div><div>
-<p>커뮤니티와 SNS의 허위 게시물을 찾아 삭제를 요청하고 결과를 추적하는 업무입니다. 검색, 심각도 분류, 증거 캡처, 삭제 확인을 자동화했습니다.</p>
+<ul class="spec">
+    <li><b>업무</b><span>커뮤니티와 SNS의 허위 게시물을 찾아 삭제를 요청하고 결과를 추적합니다.</span></li>
+    <li><b>자동화</b><span>검색, 심각도 분류, 증거 캡처, 삭제 확인</span></li>
+    <li><b>담당자</b><span>애매한 게시물을 검토하고 삭제 요청을 승인합니다.</span></li>
+    </ul>
 <p class="meta">Python · Playwright · Claude · OCR · Supabase · Vercel</p>
 <p class="meta">2026.09 ~ 12 · 운영 문서와 함께 인계 중</p>
 
@@ -27,20 +31,20 @@
 <main>
 <section aria-labelledby="s-problem">
 <h2 id="s-problem">문제</h2>
-<p class="closing">플랫폼마다 손으로 검색하고, 캡처하고, 게시자를 찾았습니다. 허위 주장과 회사 해명이 같은 검색 결과에 섞여 있었습니다. 로그인 창이나 접속 제한 화면은 글이 삭제된 것처럼 보였습니다.</p>
+<ul class="pts big"><li>플랫폼마다 손으로 검색하고, 캡처하고, 게시자를 찾았습니다.</li><li>허위 주장과 회사 해명이 같은 검색 결과에 섞여 있었습니다.</li><li>로그인 창이나 접속 제한 화면이 글이 삭제된 것처럼 보였습니다.</li></ul>
 </section>
 
 <section aria-labelledby="s-algo">
 <h2 id="s-algo">알고리즘</h2>
 <figure class="flow"><picture><source media="(max-width:1099px)" srcset="assets/archify/%ED%97%88%EC%9C%84%EC%BD%98%ED%85%90%EC%B8%A0%EB%8C%80%EC%9D%91-%ED%94%8C%EB%A1%9C%EC%9A%B0-%EB%AA%A8%EB%B0%94%EC%9D%BC.svg" width="344" height="1412"><img src="assets/archify/%ED%97%88%EC%9C%84%EC%BD%98%ED%85%90%EC%B8%A0%EB%8C%80%EC%9D%91-%ED%94%8C%EB%A1%9C%EC%9A%B0.svg" alt="플로우 차트. 허위 주장 글을 찾아 내려간 것을 확인하기까지의 흐름. 단계마다 하는 일은 아래 번호 목록에 있습니다." width="1082" height="666" decoding="async"></picture></figure>
 <ol class="steps">
-<li>로그인이 필요한 곳은 이미 로그인된 브라우저에 Playwright(브라우저 조종 도구)로 붙어 읽습니다. 사람이 보는 화면 그대로 읽고 캡처할 수 있습니다. 채널마다 이미 아는 글을 먼저 찾아, 0건과 고장을 구별합니다.</li>
-<li>표지나 요약만 보면 뒤에서 정정하는 글까지 걸립니다. 그래서 Claude 가 글 전문을 읽고 태도 · 사실 제시 · 중심성 · 핵심 주장 · 행동 촉구에 점수와 근거 문장을 적습니다.</li>
-<li>합산은 코드가 합니다. 5점 이상은 대상이고, 3 ~ 4점이거나 모델의 확신이 낮으면 사람이 봅니다. 해명 글에 삭제를 요청하면 항의로 이어져, 놓친 글보다 잘못 고른 글의 비용이 큽니다.</li>
-<li>캡처마다 SHA-256 해시(파일의 지문)를 원장에 적습니다. 캡처가 나중에 바뀌지 않았다는 것을 보이려는 것입니다.</li>
-<li>발송 도구는 확인 기록이 없으면 멈춥니다. 6시간 안에 글이 살아 있는 것을 봤는지, 같은 곳에 이미 보냈는지, 제외 대상인지 봅니다. 나간 요청은 되돌릴 수 없어 마지막 승인은 사람이 합니다.</li>
-<li>HTTP 로 먼저 열고 Playwright 로 다시 엽니다. 로그인 창 · 403 · 429 는 삭제가 아니라 「판정 불가」입니다. 접속 제한을 삭제로 읽어 살아 있는 글 13건을 잘못 센 뒤, 두 번 모두 삭제 안내일 때만 인정하게 고쳤습니다.</li>
-<li>삭제 화면을 다시 캡처하고 OCR(그림 속 글자 읽기)로 주소와 삭제 문구를 확인합니다. OCR 은 글자만 옮기고 판정은 규칙이 합니다. 하나라도 걸리면 사람이 봅니다.</li>
+<li class="step"><h3>게시물 수집</h3><ul class="pts"><li>Playwright(브라우저 조종 도구)로 게시물 전문을 읽고 캡처합니다.</li><li>채널마다 이미 아는 글을 먼저 찾아, 0건인지 수집 고장인지 구별합니다.</li></ul></li>
+<li class="step"><h3>전문 채점</h3><ul class="pts"><li>Claude가 글 전문을 읽고 다섯 항목에 점수와 근거 문장을 적습니다.</li><li>제목이나 요약만 보면 뒤에서 정정하는 글까지 걸리기 때문입니다.</li></ul></li>
+<li class="step"><h3>대상 분류</h3><ul class="pts"><li>점수 합산은 코드가 합니다.</li><li>점수가 애매하거나 모델의 확신이 낮으면 담당자가 검토합니다.</li></ul></li>
+<li class="step"><h3>증거 보관</h3><ul class="pts"><li>캡처마다 SHA-256 해시(파일의 지문)를 기록합니다.</li><li>캡처가 나중에 바뀌지 않았는지 확인할 수 있습니다.</li></ul></li>
+<li class="step"><h3>삭제 요청</h3><ul class="pts"><li>글이 살아 있는지, 이미 요청했는지, 제외 대상인지 확인합니다.</li><li>마지막 승인은 담당자가 합니다.</li></ul></li>
+<li class="step"><h3>삭제 확인</h3><ul class="pts"><li>HTTP와 브라우저로 두 번 열어 모두 삭제 안내일 때만 인정합니다.</li><li>로그인 창 · 403 · 429는 「판정 불가」로 둡니다.</li><li>접속 제한을 삭제로 잘못 세던 오류를 이렇게 고쳤습니다.</li></ul></li>
+<li class="step"><h3>삭제 기록</h3><ul class="pts"><li>삭제 화면을 다시 캡처하고 OCR(그림 속 글자 읽기)로 주소와 문구를 확인합니다.</li><li>맞지 않는 것이 있으면 담당자가 봅니다.</li></ul></li>
 </ol>
 </section>
 
@@ -50,7 +54,7 @@
 <div class="stat lead"><div class="v">295<small>/372건</small></div><p class="k">대상 글 중 삭제 · 비공개된 글</p></div>
 <div class="stat"><div class="v">350<small>/352건</small></div><p class="k">증거 점검을 통과한 글</p></div>
 </div>
-<p class="measured">삭제 · 비공개 수는 <span class="nb">2026-12-13</span> 에 다시 셌고, 승인을 거친 글만 넣었습니다. 증거 점검은 <span class="nb">2026-12-04</span> 장부 기준입니다.</p>
+<div class="measured"><h3>측정 조건</h3><ul class="pts"><li>삭제 · 비공개 수: <span class="nb">2026-12-13</span>에 다시 센 값. 승인을 거친 글만 포함</li><li>증거 점검: <span class="nb">2026-12-04</span> 장부 기준</li></ul></div>
 </section>
 
 </main>
