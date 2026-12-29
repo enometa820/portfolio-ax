@@ -19,6 +19,10 @@
     }, { threshold: 0.3 }).observe(v);
   });
 
+  /* 숏폼: 하나를 틀면 나머지는 멈춘다 */
+  const reel = [...document.querySelectorAll('.reel video')];
+  reel.forEach((v) => v.addEventListener('play', () => reel.forEach((o) => { if (o !== v) o.pause(); })));
+
   /* 작품 영상: 누르면 그 자리에서 소리와 함께 전체를 재생한다. 새 탭 열기는 그대로 둔다 */
   $('film-watch').addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;

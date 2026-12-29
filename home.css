@@ -255,3 +255,12 @@ footer{background:var(--hot);padding:0 var(--pad) 36px;font-size:15px}
 .end h2{font-size:clamp(44px,9.6vw,172px);line-height:1.02;letter-spacing:-.06em}
 .card .ui,.card.wide.stack .ui,.card.wide .img.full,.making img{border-radius:0}
 @media (min-width:1101px){.card.stack .txt>.go{grid-row:5;align-self:end}}
+/* 숏폼: 세로 영상 셋과 채널 링크[오너 2026-12-29] */
+.shorts{background:#000;color:#fff;padding:0 var(--pad) clamp(64px,8vw,120px)}
+.shorts h2{font-size:clamp(44px,8.6vw,150px);line-height:1.02;letter-spacing:-.06em;margin:clamp(24px,3vw,44px) 0 24px}
+.reel{list-style:none;margin:clamp(32px,4vw,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,40px)}
+.reel video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#111}.reel b{display:block;margin-top:12px;font-size:18px}
+.chan{margin-top:clamp(40px,5vw,72px)}.chan h3{font-size:20px;letter-spacing:0;margin:0 0 12px}
+.chan ul{list-style:none;margin:0;padding:0;border-top:1px solid #fff}.chan a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 24px;min-height:64px;padding:10px 0;border-bottom:1px solid #555;color:#fff;text-decoration:none}
+.chan a:hover b,.chan a:focus-visible b{text-decoration:underline}.chan b{font-size:clamp(20px,2vw,28px)}.chan span{color:#b5b5b5;font-size:16px}
+@media (max-width:860px){.reel{grid-template-columns:minmax(0,1fr);max-width:400px}}
